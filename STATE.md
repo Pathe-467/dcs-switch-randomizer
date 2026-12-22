@@ -10,12 +10,15 @@ Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit
 
 ## Development status
 
-The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.1**.
+The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.2**.
 The workspace contains **3.1.0-beta.2**. StartupNotice runs before MainWindow
 and DCS discovery. Only Continue after acknowledgement records NOTICE_REVISION
 in the user's local DSR/notice.ini, outside the DCS tree. Keep the disclaimer
 in README, release notes and the ED User Files draft in sync.
 The release workflow checks the tag against version.txt before building.
+The Windows build has read access only. The tag-only publishing job
+checks the ZIP digest and attaches it before publishing. Workflow edits
+on main test the build without a release. See skills/release_process.md.
 Tags with a prerelease suffix do not replace the latest stable release.
 Put English notes in release-notes/<tag>.md for both GitHub and the ZIP.
 See [MAPPINGS.md](MAPPINGS.md) for the 15 locally checked and 29 DCS-BIOS profiles.

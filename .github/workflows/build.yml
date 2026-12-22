@@ -2,42 +2,44 @@ name: Build & Release
 
 on:
   push:
+    # Test workflow changes on main without creating a release.
+    # GitHub ignores path filters for tag pushes.
+    branches: [main]
+    paths: [".github/workflows/build.yml"]
     tags:
       - "v*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
+    if: ${{ !github.event.deleted }}
     runs-on: windows-latest
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Check release tag and select release notes
+      - name: Validate version and check release tag
         id: version
         shell: pwsh
         run: |
-          $tag = $env:GITHUB_REF_NAME
+          $tag = "v$((Get-Content -Raw version.txt).Trim())"
           if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
             throw "Invalid release tag: $tag"
           }
-          if ($tag -cne "v$((Get-Content -Raw version.txt).Trim())") {
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne $tag) {
             throw "Release tag does not match version.txt"
           }
-          $preview = $tag.Contains('-')
-          $notes = "release-notes/$tag.md"
           "tag=$tag" >> $env:GITHUB_OUTPUT
-          "prerelease=$($preview.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-          "latest=$((!$preview).ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-          if (Test-Path -LiteralPath $notes -PathType Leaf) {
-            "notes=$notes" >> $env:GITHUB_OUTPUT
-          }
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11.9"
 
@@ -60,18 +62,65 @@ jobs:
             dcs-switch-randomizer-qt.py
 
       - name: Create ZIP
+        id: package
         shell: pwsh
         run: |
           $ver = "${{ steps.version.outputs.tag }}"
           $zipName = "dcs-switch-randomizer-$ver"
-          python -B tools/package_release.py "dist\$zipName.exe" "$zipName.zip"
+          New-Item -ItemType Directory -Path bundle | Out-Null
+          $zip = "bundle/$zipName.zip"
+          python -B tools/package_release.py "dist\$zipName.exe" $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $notes = "release-notes/$ver.md"
+          if (Test-Path -LiteralPath $notes -PathType Leaf) {
+            Copy-Item -LiteralPath $notes -Destination bundle/notes.md
+          }
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: Save release bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          prerelease: ${{ steps.version.outputs.prerelease }}
-          make_latest: ${{ steps.version.outputs.latest }}
-          body_path: ${{ steps.version.outputs.notes }}
-          generate_release_notes: ${{ steps.version.outputs.notes == '' }}
-          fail_on_unmatched_files: true
-          files: dcs-switch-randomizer-${{ steps.version.outputs.tag }}.zip
+          name: release-bundle
+          path: bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download this run's bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-bundle
+          path: bundle
+
+      - name: Verify ZIP and publish with assets attached
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          zip="bundle/dcs-switch-randomizer-$tag.zip"
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$(sha256sum "$zip" | cut -d' ' -f1)" == "$EXPECTED_SHA256" ]]
+          flags=(--repo "$GITHUB_REPOSITORY" --verify-tag --title "$tag")
+          if [[ "$tag" == *-* ]]; then
+            flags+=(--prerelease --latest=false)
+          else
+            flags+=(--latest)
+          fi
+          if [[ -f bundle/notes.md ]]; then
+            flags+=(--notes-file bundle/notes.md)
+          else
+            flags+=(--generate-notes)
+          fi
+          # gh creates a draft, attaches the ZIP, then publishes it.
+          gh release create "$tag" "$zip" "${flags[@]}"
