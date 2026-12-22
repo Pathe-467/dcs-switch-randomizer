@@ -1,0 +1,79 @@
+{
+  "aircraft": "Su-33",
+  "display_name": "Su-33 (lights only)",
+  "delay": 3.0,
+  "controls": [
+    {
+      "id": "cockpit_illumination",
+      "label": "Cockpit Illumination",
+      "dev": 0,
+      "cmd": 300,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UNCHANGED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80,
+          "skip_command": true
+        },
+        {
+          "label": "TOGGLE",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
+      ],
+      "interface": "LoSetCommand"
+    },
+    {
+      "id": "gear_light",
+      "label": "Gear Light",
+      "dev": 0,
+      "cmd": 328,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UNCHANGED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80,
+          "skip_command": true
+        },
+        {
+          "label": "CYCLE",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
+      ],
+      "interface": "LoSetCommand"
+    },
+    {
+      "id": "navigation_lights",
+      "label": "Navigation Lights",
+      "dev": 0,
+      "cmd": 175,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UNCHANGED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80,
+          "skip_command": true
+        },
+        {
+          "label": "TOGGLE",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
+      ],
+      "interface": "LoSetCommand"
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "aircraft": "CH-47Fbl1",
+  "display_name": "CH-47F Chinook",
+  "delay": 3.0,
+  "bios_module": "CH-47F",
+  "controls": [
+    {
+      "id": "plt_lpcap_n3_knob",
+      "label": "ADF volume",
+      "dev": 55,
+      "cmd": 3048,
+      "arg": 609,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "arc_186_volume",
+      "label": "ARC-186 volume",
+      "dev": 51,
+      "cmd": 3005,
+      "arg": 1219,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "heat_cabin_temp",
+      "label": "Cabin temperature",
+      "dev": 22,
+      "cmd": 3136,
+      "arg": 543,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "misc_canted_cdu_1_brt",
+      "label": "CDU 1 brightness",
+      "dev": 24,
+      "cmd": 3038,
+      "arg": 580,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "misc_canted_cdu_2_brt",
+      "label": "CDU 2 brightness",
+      "dev": 24,
+      "cmd": 3041,
+      "arg": 581,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_center_console_dim",
+      "label": "Center console lights",
+      "dev": 22,
+      "cmd": 3048,
+      "arg": 505,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "plt_light_center_dim",
+      "label": "Center light",
+      "dev": 22,
+      "cmd": 3094,
+      "arg": 522,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "chronometer_dim",
+      "label": "Clock dimmer",
+      "dev": 37,
+      "cmd": 3003,
+      "arg": 1208,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "compass_brightness",
+      "label": "Compass lighting",
+      "dev": 37,
+      "cmd": 3006,
+      "arg": 1216,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "int_light_dim",
+      "label": "Flood lights",
+      "dev": 22,
+      "cmd": 3064,
+      "arg": 511,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r1_knob",
+      "label": "FM 1 volume",
+      "dev": 55,
+      "cmd": 3003,
+      "arg": 591,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r5_knob",
+      "label": "FM 2 volume",
+      "dev": 55,
+      "cmd": 3023,
+      "arg": 599,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ext_light_form_dim",
+      "label": "Formation lighting",
+      "dev": 22,
+      "cmd": 3081,
+      "arg": 517,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r4_knob",
+      "label": "HF volume",
+      "dev": 55,
+      "cmd": 3018,
+      "arg": 597,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_light_instrument_dim",
+      "label": "Instrument lighting",
+      "dev": 22,
+      "cmd": 3097,
+      "arg": 523,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "ext_light_anticollision_ir_dim",
+      "label": "IR beacon intensity",
+      "dev": 22,
+      "cmd": 3073,
+      "arg": 514,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_n4_knob",
+      "label": "Marker volume",
+      "dev": 55,
+      "cmd": 3053,
+      "arg": 611,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_master_volume",
+      "label": "Master volume",
+      "dev": 55,
+      "cmd": 3056,
+      "arg": 614,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "anti_ice_pitot_heat",
+      "label": "Pitot heat",
+      "dev": 22,
+      "cmd": 3114,
+      "arg": 530,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "rad_alt_dimmer",
+      "label": "Radar altimeter dimmer",
+      "dev": 24,
+      "cmd": 3016,
+      "arg": 739,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rwr_dim",
+      "label": "RWR dimmer",
+      "dev": 24,
+      "cmd": 3073,
+      "arg": 1332,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r7_knob",
+      "label": "RWR monitor volume",
+      "dev": 55,
+      "cmd": 3033,
+      "arg": 603,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_stick_position_dim",
+      "label": "Stick position lights",
+      "dev": 22,
+      "cmd": 3051,
+      "arg": 506,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_n2_knob",
+      "label": "TACAN volume",
+      "dev": 55,
+      "cmd": 3043,
+      "arg": 607,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r2_knob",
+      "label": "UHF volume",
+      "dev": 55,
+      "cmd": 3008,
+      "arg": 593,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_r3_knob",
+      "label": "VHF volume",
+      "dev": 55,
+      "cmd": 3013,
+      "arg": 595,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_lpcap_n1_knob",
+      "label": "VOR volume",
+      "dev": 55,
+      "cmd": 3038,
+      "arg": 605,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

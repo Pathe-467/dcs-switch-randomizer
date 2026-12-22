@@ -1,0 +1,298 @@
+{
+  "aircraft": "Mirage-F1CE",
+  "display_name": "Mirage F1",
+  "delay": 3.0,
+  "bios_module": "MirageF1",
+  "aliases": [
+    "Mirage-F1EE",
+    "Mirage-F1BE"
+  ],
+  "controls": [
+    {
+      "id": "p_ac_temp",
+      "label": "Cabin temperature",
+      "dev": 1,
+      "cmd": 3329,
+      "arg": 527,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "p_il_con_brt_integ_knb",
+      "label": "Console backlight",
+      "dev": 1,
+      "cmd": 3291,
+      "arg": 388,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_il_con_brt_flood_knb",
+      "label": "Console flood lighting",
+      "dev": 1,
+      "cmd": 3289,
+      "arg": 387,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_il_incidence_brt_knb",
+      "label": "Incidence indicator light",
+      "dev": 1,
+      "cmd": 3196,
+      "arg": 201,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_il_inst_brt_integ_knb",
+      "label": "Instrument backlight",
+      "dev": 1,
+      "cmd": 3287,
+      "arg": 386,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_il_inst_brt_flood_knb",
+      "label": "Instrument flood lighting",
+      "dev": 1,
+      "cmd": 3285,
+      "arg": 385,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_cl_map_brt_knb",
+      "label": "Map light",
+      "dev": 1,
+      "cmd": 3276,
+      "arg": 66,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_cl_misc_brt_knb",
+      "label": "Miscellaneous lighting",
+      "dev": 1,
+      "cmd": 3278,
+      "arg": 68,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_radio_miss",
+      "label": "Missile tone volume",
+      "dev": 1,
+      "cmd": 3107,
+      "arg": 306,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "p_il_light_brt_knb",
+      "label": "Panel lighting",
+      "dev": 1,
+      "cmd": 3081,
+      "arg": 383,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_adi_probe_heat",
+      "label": "Probe heater",
+      "dev": 1,
+      "cmd": 3206,
+      "arg": 477,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "p_radio_tac",
+      "label": "TACAN volume",
+      "dev": 1,
+      "cmd": 3109,
+      "arg": 307,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "p_radio_u_v_knb",
+      "label": "U/VHF volume",
+      "dev": 1,
+      "cmd": 3115,
+      "arg": 311,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "p_radio_u_knb",
+      "label": "UHF volume",
+      "dev": 1,
+      "cmd": 3118,
+      "arg": 314,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "p_il_uv_brt_knb",
+      "label": "UV lighting",
+      "dev": 1,
+      "cmd": 3283,
+      "arg": 384,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p_vuhf_sil",
+      "label": "V/UHF silence",
+      "dev": 1,
+      "cmd": 3131,
+      "arg": 273,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "p_radio_vor",
+      "label": "VOR volume",
+      "dev": 1,
+      "cmd": 3111,
+      "arg": 308,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

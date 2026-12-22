@@ -23,7 +23,8 @@
           "is_default": false,
           "weight": 50
         }
-      ]
+      ],
+      "arg": 164
     },
     {
       "id": "anti_coll_lights",
@@ -45,7 +46,8 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 225
     },
     {
       "id": "arm_switch_chaff",
@@ -59,15 +61,16 @@
           "label": "SAFE",
           "delta": 0,
           "is_default": true,
-          "weight": 95
+          "weight": 99
         },
         {
           "label": "ARM",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 456
     },
     {
       "id": "armament_selector",
@@ -95,7 +98,8 @@
           "is_default": false,
           "weight": 33
         }
-      ]
+      ],
+      "arg": 256
     },
     {
       "id": "armament_switch",
@@ -109,21 +113,22 @@
           "label": "ARMED",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         },
         {
           "label": "SAFE",
           "delta": 0,
           "is_default": false,
-          "weight": 10
+          "weight": 4
         },
         {
           "label": "OFF",
           "delta": -1,
           "is_default": true,
-          "weight": 85
+          "weight": 95
         }
-      ]
+      ],
+      "arg": 252
     },
     {
       "id": "battery_switch",
@@ -136,16 +141,17 @@
         {
           "label": "ON",
           "delta": 0,
-          "is_default": true,
-          "weight": 97
+          "is_default": false,
+          "weight": 1
         },
         {
           "label": "OFF",
           "delta": 1,
-          "is_default": false,
-          "weight": 3
+          "is_default": true,
+          "weight": 99
         }
-      ]
+      ],
+      "arg": 219
     },
     {
       "id": "bfo_switch",
@@ -167,7 +173,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 41
     },
     {
       "id": "bleed_air_switch",
@@ -207,14 +214,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 236
     },
     {
       "id": "cargo_safety",
       "label": "Cargo Safety",
       "dev": 52,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -229,7 +237,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 228
     },
     {
       "id": "cb_28v_trans_n_f",
@@ -251,7 +260,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 429
     },
     {
       "id": "cb_anticollision_light_n_f",
@@ -273,7 +283,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 313
     },
     {
       "id": "cb_arc_102_hf_static_invtr_n_f",
@@ -295,7 +306,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 349
     },
     {
       "id": "cb_cabin_heater_air_valve_n_f",
@@ -317,7 +329,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 325
     },
     {
       "id": "cb_cabin_heater_outlet_valve_n_f",
@@ -339,7 +352,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 323
     },
     {
       "id": "cb_cargo_hook_release_n_f",
@@ -361,7 +375,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 379
     },
     {
       "id": "cb_caution_lights_n_f",
@@ -383,7 +398,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 371
     },
     {
       "id": "cb_cockpit_lights_n_f",
@@ -405,7 +421,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 369
     },
     {
       "id": "cb_console_lights_n_f",
@@ -427,7 +444,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 373
     },
     {
       "id": "cb_copilot_attd1_n_f",
@@ -449,7 +467,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 425
     },
     {
       "id": "cb_copilot_attd2_n_f",
@@ -471,7 +490,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 426
     },
     {
       "id": "cb_course_ind_n_f",
@@ -493,7 +513,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 435
     },
     {
       "id": "cb_dome_lights_n_f",
@@ -515,7 +536,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 367
     },
     {
       "id": "cb_engine_anti_ice_n_f",
@@ -537,7 +559,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 329
     },
     {
       "id": "cb_ext_stores_jettison_n_f",
@@ -559,7 +582,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 381
     },
     {
       "id": "cb_fail_relay_n_f",
@@ -581,7 +605,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 430
     },
     {
       "id": "cb_fire_detector_n_f",
@@ -603,7 +628,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 331
     },
     {
       "id": "cb_fm_2_radio_n_f",
@@ -625,7 +651,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 359
     },
     {
       "id": "cb_fm_radio",
@@ -647,7 +674,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 355
     },
     {
       "id": "cb_force_trim_n_f",
@@ -669,7 +697,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 341
     },
     {
       "id": "cb_fuel_quantity_n_f",
@@ -691,7 +720,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 428
     },
     {
       "id": "cb_fuel_trans_n_f",
@@ -713,7 +743,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 399
     },
     {
       "id": "cb_fuel_valves_n_f",
@@ -735,7 +766,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 401
     },
     {
       "id": "cb_fuselage_lights_n_f",
@@ -757,7 +789,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 363
     },
     {
       "id": "cb_generator_&_bus_reset_n_f",
@@ -779,7 +812,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 389
     },
     {
       "id": "cb_governor_control_n_f",
@@ -801,7 +835,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 393
     },
     {
       "id": "cb_gyro_cmps_n_f",
@@ -823,7 +858,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 427
     },
     {
       "id": "cb_heated_blanket_1_n_f",
@@ -845,7 +881,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 315
     },
     {
       "id": "cb_heated_blanket_2_n_f",
@@ -867,7 +904,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 317
     },
     {
       "id": "cb_hf_ant_couplr_n_f",
@@ -889,7 +927,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 351
     },
     {
       "id": "cb_hf_arc_102_n_f",
@@ -911,7 +950,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 353
     },
     {
       "id": "cb_hyd_control_n_f",
@@ -933,7 +973,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 339
     },
     {
       "id": "cb_idle_stop_release",
@@ -955,7 +996,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 395
     },
     {
       "id": "cb_iff_apx_1_n_f",
@@ -977,7 +1019,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 285
     },
     {
       "id": "cb_iff_apx_2_n_f",
@@ -999,7 +1042,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 287
     },
     {
       "id": "cb_ignition_system_n_f",
@@ -1021,7 +1065,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 405
     },
     {
       "id": "cb_inst_panel_lights_n_f",
@@ -1043,7 +1088,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 375
     },
     {
       "id": "cb_inst_sec_lights_n_f",
@@ -1065,7 +1111,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 377
     },
     {
       "id": "cb_intercom_cplt_n_f",
@@ -1087,7 +1134,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 297
     },
     {
       "id": "cb_intercom_plt",
@@ -1109,7 +1157,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 299
     },
     {
       "id": "cb_inverter_ctrl_n_f",
@@ -1131,7 +1180,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 385
     },
     {
       "id": "cb_ky_28_voice_security_n_f",
@@ -1153,7 +1203,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 305
     },
     {
       "id": "cb_landing_&_search_light_control_n_f",
@@ -1175,7 +1226,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 311
     },
     {
       "id": "cb_landing_light_power_n_f",
@@ -1197,7 +1249,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 309
     },
     {
       "id": "cb_lf_nav_arn_83",
@@ -1219,7 +1272,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 295
     },
     {
       "id": "cb_lh_fuel_boost_pump_n_f",
@@ -1241,7 +1295,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 333
     },
     {
       "id": "cb_main_inverter_pwr_n_f",
@@ -1263,7 +1318,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 387
     },
     {
       "id": "cb_marker_beacon",
@@ -1285,7 +1341,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 291
     },
     {
       "id": "cb_navigation_lights_n_f",
@@ -1307,7 +1364,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 365
     },
     {
       "id": "cb_pilot_attd1_n_f",
@@ -1329,7 +1387,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 423
     },
     {
       "id": "cb_pilot_attd2_n_f",
@@ -1351,7 +1410,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 424
     },
     {
       "id": "cb_pitot_tube_n_f",
@@ -1373,7 +1433,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 321
     },
     {
       "id": "cb_pressure_eng_n_f",
@@ -1395,7 +1456,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 434
     },
     {
       "id": "cb_pressure_fuel_n_f",
@@ -1417,13 +1479,14 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 431
     },
     {
       "id": "cb_pressure_torque_n_f",
       "label": "CB Pressure Torque(N/F)",
       "dev": 1,
-      "cmd": 30295,
+      "cmd": 3095,
       "enabled": true,
       "type": "discrete",
       "positions": [
@@ -1439,7 +1502,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 432
     },
     {
       "id": "cb_pressure_xmsn_n_f",
@@ -1461,7 +1525,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 433
     },
     {
       "id": "cb_prox_warn_n_f",
@@ -1483,7 +1548,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 289
     },
     {
       "id": "cb_rescue_hoist_cable_cutter_n_f",
@@ -1505,7 +1571,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 347
     },
     {
       "id": "cb_rescue_hoist_ctl_n_f",
@@ -1527,7 +1594,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 345
     },
     {
       "id": "cb_rescue_hoist_pwr_n_f",
@@ -1549,7 +1617,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 343
     },
     {
       "id": "cb_rh_fuel_boost_pump_n_f",
@@ -1571,7 +1640,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 397
     },
     {
       "id": "cb_rpm_warning_system_n_f",
@@ -1593,7 +1663,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 327
     },
     {
       "id": "cb_search_light_power_n_f",
@@ -1615,7 +1686,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 307
     },
     {
       "id": "cb_spare_inverter_pwr_n_f",
@@ -1637,7 +1709,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 383
     },
     {
       "id": "cb_starter_relay_n_f",
@@ -1659,7 +1732,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 403
     },
     {
       "id": "cb_stby_generator_field_n_f",
@@ -1681,7 +1755,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 391
     },
     {
       "id": "cb_temp_indicator_n_f",
@@ -1703,7 +1778,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 337
     },
     {
       "id": "cb_turn_&_slip_indicator",
@@ -1725,7 +1801,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 335
     },
     {
       "id": "cb_uhf_radio",
@@ -1747,7 +1824,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 357
     },
     {
       "id": "cb_vhf_am_radio",
@@ -1769,7 +1847,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 361
     },
     {
       "id": "cb_vhf_nav_arn_82",
@@ -1791,7 +1870,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 293
     },
     {
       "id": "cb_voltmeter_non_ess_bus_n_f",
@@ -1813,7 +1893,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 319
     },
     {
       "id": "cb_wind_wiper_cplt",
@@ -1835,7 +1916,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 301
     },
     {
       "id": "cb_wind_wiper_plt",
@@ -1857,7 +1939,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 303
     },
     {
       "id": "chaff_mode_switch",
@@ -1879,7 +1962,8 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 459
     },
     {
       "id": "copilot_lights_rheostat",
@@ -1887,7 +1971,15 @@
       "dev": 7,
       "cmd": 3019,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 234,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "de_ice_switch",
@@ -1909,7 +2001,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 84
     },
     {
       "id": "dome_light_switch",
@@ -1937,7 +2030,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 226
     },
     {
       "id": "engine_lights_rheostat",
@@ -1945,7 +2039,15 @@
       "dev": 7,
       "cmd": 3018,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 233,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "force_trim_switch",
@@ -1967,14 +2069,15 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 89
     },
     {
       "id": "governor_switch",
       "label": "Governor Switch, EMER/AUTO",
       "dev": 3,
       "cmd": 3014,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1989,7 +2092,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 85
     },
     {
       "id": "gun_selector_switch",
@@ -2017,7 +2121,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 253
     },
     {
       "id": "gyro_mode_switch",
@@ -2039,7 +2144,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 241
     },
     {
       "id": "hyd_control_switch",
@@ -2053,15 +2159,16 @@
           "label": "ON",
           "delta": 1,
           "is_default": true,
-          "weight": 95
+          "weight": 99
         },
         {
           "label": "OFF",
           "delta": 0,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 90
     },
     {
       "id": "iff_master_knob",
@@ -2101,7 +2208,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 59
     },
     {
       "id": "iff_mode4_switch",
@@ -2123,7 +2231,8 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 67
     },
     {
       "id": "intercom_rcvr_int",
@@ -2145,7 +2254,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 27
     },
     {
       "id": "intercom_volume",
@@ -2153,7 +2263,22 @@
       "dev": 21,
       "cmd": 3007,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 29,
+      "values": [
+        0.3,
+        0.475,
+        0.65,
+        0.825,
+        1.0
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "inverter_switch",
@@ -2181,19 +2306,20 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 215
     },
     {
       "id": "jettison_cover",
       "label": "Jettison Switch Cover, OPEN/CLOSE",
       "dev": 9,
       "cmd": 3013,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
           "label": "CLOSE",
-          "delta": -1,
+          "delta": 0,
           "is_default": true,
           "weight": 97
         },
@@ -2203,7 +2329,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 259
     },
     {
       "id": "landing_light_ctrl",
@@ -2231,7 +2358,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 205
     },
     {
       "id": "landing_light",
@@ -2253,7 +2381,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 202
     },
     {
       "id": "low_rpm_warn",
@@ -2267,15 +2396,16 @@
           "label": "AUDIO",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "OFF",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 80
     },
     {
       "id": "main_fuel_switch",
@@ -2288,16 +2418,17 @@
         {
           "label": "ON",
           "delta": 1,
-          "is_default": true,
-          "weight": 97
+          "is_default": false,
+          "weight": 1
         },
         {
           "label": "OFF",
           "delta": 0,
-          "is_default": false,
-          "weight": 3
+          "is_default": true,
+          "weight": 99
         }
-      ]
+      ],
+      "arg": 81
     },
     {
       "id": "main_gen_cover",
@@ -2319,7 +2450,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 217
     },
     {
       "id": "marker_beacon_sensing",
@@ -2341,7 +2473,8 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 55
     },
     {
       "id": "marker_beacon_volume",
@@ -2349,7 +2482,15 @@
       "dev": 26,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 57,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "nav_lights_switch",
@@ -2395,7 +2536,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 222
     },
     {
       "id": "non_ess_bus_switch",
@@ -2417,7 +2559,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 221
     },
     {
       "id": "overhead_console_lights",
@@ -2425,7 +2568,15 @@
       "dev": 7,
       "cmd": 3015,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 230,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "pedestal_lights_rheostat",
@@ -2433,7 +2584,15 @@
       "dev": 7,
       "cmd": 3016,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 231,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "pilot_lights_rheostat",
@@ -2441,7 +2600,15 @@
       "dev": 7,
       "cmd": 3020,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 235,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "pilot_sight_intensity",
@@ -2449,7 +2616,15 @@
       "dev": 49,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 440,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "pitot_heater",
@@ -2463,15 +2638,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 80
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 20
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 238
     },
     {
       "id": "position_lights_dim_brt",
@@ -2493,7 +2669,8 @@
           "is_default": false,
           "weight": 40
         }
-      ]
+      ],
+      "arg": 224
     },
     {
       "id": "position_lights_switch",
@@ -2521,7 +2698,8 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 223
     },
     {
       "id": "radar_alt_lo_set",
@@ -2529,7 +2707,15 @@
       "dev": 13,
       "cmd": 3002,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 445,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "radar_alt_power",
@@ -2551,7 +2737,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 449
     },
     {
       "id": "intercom_rcvr4",
@@ -2573,7 +2760,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 26
     },
     {
       "id": "intercom_rcvr_nav",
@@ -2595,7 +2783,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 28
     },
     {
       "id": "ripple_fire_cover",
@@ -2609,15 +2798,16 @@
           "label": "CLOSE",
           "delta": 0,
           "is_default": true,
-          "weight": 95
+          "weight": 99
         },
         {
           "label": "OPEN",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 450
     },
     {
       "id": "ripple_fire_switch",
@@ -2631,15 +2821,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 451
     },
     {
       "id": "search_light_switch",
@@ -2667,7 +2858,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 201
     },
     {
       "id": "sec_instrument_lights",
@@ -2675,7 +2867,15 @@
       "dev": 7,
       "cmd": 3017,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 232,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "flex_sight_intensity",
@@ -2683,7 +2883,15 @@
       "dev": 32,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 281,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "starter_gen_switch",
@@ -2697,15 +2905,16 @@
           "label": "GENERATOR",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "STARTER",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 220
     },
     {
       "id": "uhf_freq_mode_dial",
@@ -2716,24 +2925,25 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "MNL",
-          "delta": 0.0,
+          "label": "MAN",
+          "delta": 0.1,
           "is_default": false,
           "weight": 20
         },
         {
           "label": "PRESET",
-          "delta": 0.1,
+          "delta": 0,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "GUARD",
+          "label": "GD XMIT",
           "delta": 0.2,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 15
     },
     {
       "id": "uhf_function_dial",
@@ -2762,12 +2972,13 @@
           "weight": 5
         },
         {
-          "label": "DF",
+          "label": "ADF",
           "delta": 0.3,
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 17
     },
     {
       "id": "intercom_rcvr2",
@@ -2789,7 +3000,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 24
     },
     {
       "id": "uhf_squelch_disable",
@@ -2811,7 +3023,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 22
     },
     {
       "id": "uhf_volume",
@@ -2819,7 +3032,15 @@
       "dev": 22,
       "cmd": 3008,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 21,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "intercom_rcvr3",
@@ -2841,7 +3062,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 25
     },
     {
       "id": "vhf_fm_mode_switch",
@@ -2875,7 +3097,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 35
     },
     {
       "id": "intercom_rcvr1",
@@ -2897,7 +3120,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 23
     },
     {
       "id": "vhf_fm_squelch",
@@ -2925,7 +3149,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 36
     },
     {
       "id": "vhf_fm_volume",
@@ -2933,7 +3158,22 @@
       "dev": 23,
       "cmd": 3006,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 37,
+      "values": [
+        0.3,
+        0.475,
+        0.65,
+        0.825,
+        1.0
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "wiper_selector",
@@ -2961,7 +3201,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 227
     }
   ]
 }

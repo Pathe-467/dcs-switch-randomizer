@@ -400,10 +400,11 @@
     {
       "id": "defog_handle",
       "label": "Defog Handle",
-      "dev": 87,
-      "cmd": 3018,
+      "dev": 26,
+      "cmd": 3019,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 1359
     },
     {
       "id": "emergency_release_cockpit_pressure",
@@ -547,35 +548,36 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": 0.0,
           "is_default": true,
-          "weight": 87
+          "weight": 70
         },
         {
           "label": "SBY",
-          "delta": 0.1,
+          "delta": 0.25,
           "is_default": false,
-          "weight": 7
-        },
-        {
-          "label": "NOR",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "EMER",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 1
+          "weight": 15
         },
         {
           "label": "LOW",
-          "delta": 0.2,
+          "delta": 0.5,
           "is_default": false,
-          "weight": 1
+          "weight": 5
+        },
+        {
+          "label": "NOR",
+          "delta": 0.75,
+          "is_default": false,
+          "weight": 8
+        },
+        {
+          "label": "EMER",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 1521
     },
     {
       "id": "instrument_floodlight",
@@ -1220,46 +1222,6 @@
           "delta": 1,
           "is_default": false,
           "weight": 10
-        }
-      ]
-    },
-    {
-      "id": "select_master_mode",
-      "label": "Select Master Mode",
-      "dev": 4,
-      "cmd": 3005,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 70
-        },
-        {
-          "label": "SBY",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 15
-        },
-        {
-          "label": "NOR",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 8
-        },
-        {
-          "label": "LOW",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "EMER",
-          "delta": 1.0,
-          "is_default": false,
-          "weight": 2
         }
       ]
     },

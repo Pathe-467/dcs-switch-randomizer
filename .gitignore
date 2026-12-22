@@ -13,3 +13,6 @@ gui_config.json
 # CockpitRandomizer/ içindekiler repo'da kalır
 /*.json
 dcs-cockpit-randomizer-qt1.py
+
+# Local cockpit mapping audit and test dependencies
+/.dsr-work/

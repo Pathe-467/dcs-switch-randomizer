@@ -1,6 +1,6 @@
 {
   "aircraft": "F-14B",
-  "display_name": "F-14B Tomcat",
+  "display_name": "F-14A/B Tomcat",
   "delay": 3.1,
   "controls": [
     {
@@ -23,7 +23,8 @@
           "is_default": false,
           "weight": 8
         }
-      ]
+      ],
+      "arg": 1049
     },
     {
       "id": "afcs_sas_pitch",
@@ -35,7 +36,7 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": -1,
           "is_default": true,
           "weight": 95
         },
@@ -45,7 +46,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 2106
     },
     {
       "id": "afcs_sas_roll",
@@ -57,7 +59,7 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": -1,
           "is_default": true,
           "weight": 95
         },
@@ -67,7 +69,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 2107
     },
     {
       "id": "afcs_sas_yaw",
@@ -79,7 +82,7 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": -1,
           "is_default": true,
           "weight": 95
         },
@@ -89,15 +92,24 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 2108
     },
     {
       "id": "alr67_volume",
       "label": "ALR-67 Volume",
       "dev": 2,
-      "cmd": 3398,
+      "cmd": 3395,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 2040,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "anti_collision_lights",
@@ -119,7 +131,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 923
     },
     {
       "id": "anti_skid_spoiler_bk",
@@ -131,23 +144,24 @@
       "positions": [
         {
           "label": "BOTH",
-          "delta": 0,
+          "delta": 1,
           "is_default": true,
           "weight": 85
         },
         {
           "label": "OFF",
-          "delta": 1,
+          "delta": 0,
           "is_default": false,
           "weight": 10
         },
         {
           "label": "SPOILER BK",
-          "delta": 2,
+          "delta": -1,
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 1072
     },
     {
       "id": "asym_thrust_limiter_cover",
@@ -169,7 +183,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 16005
     },
     {
       "id": "autopilot_altitude_hold",
@@ -181,7 +196,7 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": -1,
           "is_default": true,
           "weight": 90
         },
@@ -191,29 +206,31 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 2110
     },
     {
       "id": "autopilot_engage",
       "label": "Autopilot - Engage",
       "dev": 22,
-      "cmd": 3041,
+      "cmd": 3040,
       "enabled": true,
       "type": "discrete",
       "positions": [
         {
           "label": "OFF",
-          "delta": 0,
+          "delta": -1,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 2112
     },
     {
       "id": "autopilot_heading_gt",
@@ -241,7 +258,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 2111
     },
     {
       "id": "autopilot_vector_acl",
@@ -269,7 +287,8 @@
           "is_default": false,
           "weight": 6
         }
-      ]
+      ],
+      "arg": 2109
     },
     {
       "id": "console_light_intensity",
@@ -277,7 +296,15 @@
       "dev": 12,
       "cmd": 3180,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 15008,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "emerg_gen_switch_cover",
@@ -299,7 +326,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 927
     },
     {
       "id": "formation_light_intensity",
@@ -307,29 +335,38 @@
       "dev": 12,
       "cmd": 3181,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 15009,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "hook_bypass",
       "label": "Hook Bypass",
-      "dev": 12,
+      "dev": 26,
       "cmd": 3211,
       "enabled": true,
       "type": "discrete",
       "positions": [
         {
-          "label": "OFF",
+          "label": "CARRIER",
           "delta": 0,
           "is_default": true,
           "weight": 90
         },
         {
-          "label": "ON",
+          "label": "FIELD",
           "delta": 1,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 915
     },
     {
       "id": "hsd_display_mode",
@@ -340,24 +377,25 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "CENTER",
+          "label": "TID",
           "delta": 0,
           "is_default": true,
           "weight": 87
         },
         {
-          "label": "LEFT",
+          "label": "ECM",
           "delta": -1,
           "is_default": false,
           "weight": 7
         },
         {
-          "label": "RIGHT",
+          "label": "NAV",
           "delta": 1,
           "is_default": false,
           "weight": 6
         }
-      ]
+      ],
+      "arg": 1016
     },
     {
       "id": "hsd_ecm_power",
@@ -369,17 +407,18 @@
       "positions": [
         {
           "label": "ON",
-          "delta": 0,
+          "delta": 1,
           "is_default": true,
           "weight": 90
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 1008
     },
     {
       "id": "hud_awl_mode",
@@ -390,18 +429,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "OFF",
+          "label": "ACL",
           "delta": 0,
           "is_default": true,
           "weight": 87
         },
         {
-          "label": "ON",
+          "label": "ILS",
           "delta": 1,
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 1020
     },
     {
       "id": "hud_mode_select",
@@ -414,31 +454,36 @@
           "label": "Take-off",
           "cmd": 3216,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1015
         },
         {
           "label": "Cruise",
           "cmd": 3217,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1014
         },
         {
           "label": "Air-to-Air",
           "cmd": 3218,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1013
         },
         {
           "label": "Air-to-Ground",
           "cmd": 3219,
           "is_default": false,
-          "weight": 10
+          "weight": 10,
+          "arg": 1012
         },
         {
           "label": "Landing",
           "cmd": 3220,
           "is_default": true,
-          "weight": 54
+          "weight": 54,
+          "arg": 1011
         }
       ]
     },
@@ -452,24 +497,25 @@
       "positions": [
         {
           "label": "ON",
-          "delta": 0,
+          "delta": 1,
           "is_default": true,
           "weight": 90
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 1009
     },
     {
       "id": "hyd_emerg_flt_cover",
       "label": "Hydraulic Emergency Flight Control Switch Cover",
       "dev": 13,
       "cmd": 3004,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -484,7 +530,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 615
     },
     {
       "id": "hyd_transfer_pump_cover",
@@ -506,7 +553,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 630
     },
     {
       "id": "instrument_light_intensity",
@@ -514,7 +562,15 @@
       "dev": 12,
       "cmd": 3179,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 15007,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "left_engine_mode",
@@ -525,18 +581,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "NORM",
+          "label": "PRI",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
-          "label": "OFF-IDLE",
-          "delta": -1,
+          "label": "SEC",
+          "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 16007
     },
     {
       "id": "master_arm_cover",
@@ -550,15 +607,16 @@
           "label": "CLOSED",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "OPEN",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 1046
     },
     {
       "id": "nav_steer_select",
@@ -569,33 +627,38 @@
       "positions": [
         {
           "label": "TACAN",
-          "cmd": 3317,
+          "cmd": 3314,
           "is_default": true,
-          "weight": 54
+          "weight": 54,
+          "arg": 1002
         },
         {
           "label": "Destination",
-          "cmd": 3318,
+          "cmd": 3315,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1003
         },
         {
           "label": "AWL PCD",
-          "cmd": 3321,
+          "cmd": 3318,
           "is_default": false,
-          "weight": 10
+          "weight": 10,
+          "arg": 1004
         },
         {
           "label": "Vector",
-          "cmd": 3319,
+          "cmd": 3316,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1005
         },
         {
           "label": "Manual",
-          "cmd": 3320,
+          "cmd": 3317,
           "is_default": false,
-          "weight": 12
+          "weight": 12,
+          "arg": 1006
         }
       ]
     },
@@ -609,17 +672,18 @@
       "positions": [
         {
           "label": "ON",
-          "delta": 0,
+          "delta": 1,
           "is_default": true,
           "weight": 90
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 8114
     },
     {
       "id": "position_lights_flash",
@@ -630,18 +694,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "OFF",
+          "label": "STEADY",
           "delta": 0,
           "is_default": true,
           "weight": 87
         },
         {
-          "label": "ON",
+          "label": "FLASH",
           "delta": 1,
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 919
     },
     {
       "id": "position_lights_tail",
@@ -659,17 +724,18 @@
         },
         {
           "label": "DIM",
-          "delta": 1,
+          "delta": -1,
           "is_default": false,
           "weight": 9
         },
         {
           "label": "BRT",
-          "delta": 2,
+          "delta": 1,
           "is_default": false,
           "weight": 4
         }
-      ]
+      ],
+      "arg": 916
     },
     {
       "id": "position_lights_wing",
@@ -687,17 +753,18 @@
         },
         {
           "label": "DIM",
-          "delta": 1,
+          "delta": -1,
           "is_default": false,
           "weight": 9
         },
         {
           "label": "BRT",
-          "delta": 2,
+          "delta": 1,
           "is_default": false,
           "weight": 4
         }
-      ]
+      ],
+      "arg": 913
     },
     {
       "id": "red_flood_light",
@@ -725,7 +792,8 @@
           "is_default": false,
           "weight": 33
         }
-      ]
+      ],
+      "arg": 924
     },
     {
       "id": "right_engine_mode",
@@ -736,26 +804,35 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "NORM",
+          "label": "PRI",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
-          "label": "OFF-IDLE",
-          "delta": -1,
+          "label": "SEC",
+          "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 16008
     },
     {
       "id": "sidewinder_volume",
       "label": "Sidewinder Volume",
       "dev": 2,
-      "cmd": 3400,
+      "cmd": 3397,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 2039,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "taxi_light",
@@ -777,37 +854,47 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 918
     },
     {
       "id": "arc159_volume_pilot",
       "label": "UHF ARC-159 Volume Pilot",
       "dev": 3,
-      "cmd": 3362,
+      "cmd": 3359,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 2031,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "vdi_landing_mode",
       "label": "VDI Landing Mode",
       "dev": 42,
-      "cmd": 3226,
+      "cmd": 3225,
       "enabled": true,
       "type": "discrete",
       "positions": [
         {
-          "label": "OFF",
+          "label": "ACL",
           "delta": 0,
           "is_default": true,
           "weight": 87
         },
         {
-          "label": "ON",
+          "label": "ILS",
           "delta": 1,
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 1018
     },
     {
       "id": "vdi_power",
@@ -819,25 +906,34 @@
       "positions": [
         {
           "label": "ON",
-          "delta": 0,
+          "delta": 1,
           "is_default": true,
           "weight": 90
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 1010
     },
     {
       "id": "arc182_volume_pilot",
       "label": "VHF/UHF ARC-182 Volume Pilot",
       "dev": 4,
-      "cmd": 3406,
+      "cmd": 3403,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 2038,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "white_flood_light",
@@ -865,7 +961,8 @@
           "is_default": false,
           "weight": 33
         }
-      ]
+      ],
+      "arg": 921
     },
     {
       "id": "wing_ext_trans",
@@ -876,24 +973,30 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "NORM",
+          "label": "AUTO",
           "delta": 0,
           "is_default": true,
           "weight": 87
         },
         {
-          "label": "WING",
+          "label": "OFF",
           "delta": -1,
           "is_default": false,
           "weight": 7
         },
         {
-          "label": "EXT",
+          "label": "ORIDE",
           "delta": 1,
           "is_default": false,
           "weight": 6
         }
-      ]
+      ],
+      "arg": 1001
     }
+  ],
+  "aliases": [
+    "F-14A-135-GR",
+    "F-14A-95-GR",
+    "F-14A-135-GR-Early"
   ]
 }

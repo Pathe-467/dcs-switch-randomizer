@@ -1,0 +1,325 @@
+{
+  "aircraft": "MiG-15bis",
+  "display_name": "MiG-15bis",
+  "delay": 3.0,
+  "bios_module": "MiG-15bis",
+  "controls": [
+    {
+      "id": "arc5_light",
+      "label": "ARC-5 scale lighting",
+      "dev": 29,
+      "cmd": 3007,
+      "arg": 181,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "arc5_vol",
+      "label": "ARC-5 volume",
+      "dev": 29,
+      "cmd": 3001,
+      "arg": 180,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "cockpit_ait",
+      "label": "Cabin air",
+      "dev": 8,
+      "cmd": 3001,
+      "arg": 187,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ext_lights",
+      "label": "Exterior lights",
+      "dev": 14,
+      "cmd": 3001,
+      "arg": 111,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "instr_lights",
+      "label": "Instrument lighting",
+      "dev": 2,
+      "cmd": 3022,
+      "arg": 116,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "l_uv_light",
+      "label": "Left UV lamp",
+      "dev": 22,
+      "cmd": 3001,
+      "arg": 184,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.23,
+        0.3775,
+        0.525,
+        0.6725,
+        0.82
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "nose_light",
+      "label": "Nose light",
+      "dev": 14,
+      "cmd": 3002,
+      "arg": 80,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "nose_light_master",
+      "label": "Nose light master",
+      "dev": 2,
+      "cmd": 3013,
+      "arg": 151,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "panels_light",
+      "label": "Panel lights",
+      "dev": 22,
+      "cmd": 3003,
+      "arg": 220,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "pitot_clock_heater",
+      "label": "Pitot and clock heat",
+      "dev": 2,
+      "cmd": 3011,
+      "arg": 81,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "Radio power",
+      "dev": 2,
+      "cmd": 3014,
+      "arg": 158,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "r_uv_light",
+      "label": "Right UV lamp",
+      "dev": 22,
+      "cmd": 3002,
+      "arg": 185,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.23,
+        0.3775,
+        0.525,
+        0.6725,
+        0.82
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rv_radio_alt",
+      "label": "RV-2 power",
+      "dev": 2,
+      "cmd": 3016,
+      "arg": 160,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "asp3_bright",
+      "label": "Sight brightness",
+      "dev": 26,
+      "cmd": 3004,
+      "arg": 102,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ventilation",
+      "label": "Ventilation",
+      "dev": 8,
+      "cmd": 3002,
+      "arg": 86,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        -1.0,
+        -0.75,
+        -0.5,
+        -0.25,
+        0.0
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

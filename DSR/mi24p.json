@@ -1,0 +1,299 @@
+{
+  "aircraft": "Mi-24P",
+  "display_name": "Mi-24P Hind",
+  "delay": 3.0,
+  "bios_module": "Mi-24P",
+  "controls": [
+    {
+      "id": "plt_arc_vol",
+      "label": "ARC-15 volume",
+      "dev": 47,
+      "cmd": 3001,
+      "arg": 459,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_heat_clock",
+      "label": "Clock heater",
+      "dev": 11,
+      "cmd": 3047,
+      "arg": 386,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_jadro_squelch",
+      "label": "Jadro squelch",
+      "dev": 50,
+      "cmd": 3022,
+      "arg": 421,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_jadro_vol",
+      "label": "Jadro volume",
+      "dev": 50,
+      "cmd": 3019,
+      "arg": 426,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_heat_l_ppd",
+      "label": "Left PPD heater",
+      "dev": 11,
+      "cmd": 3043,
+      "arg": 387,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_r828_squelch",
+      "label": "R-828 squelch",
+      "dev": 51,
+      "cmd": 3004,
+      "arg": 341,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_r828_vol",
+      "label": "R-828 volume",
+      "dev": 51,
+      "cmd": 3002,
+      "arg": 339,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_r852_vol",
+      "label": "R-852 volume",
+      "dev": 52,
+      "cmd": 3004,
+      "arg": 517,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_r863_squelch",
+      "label": "R-863 squelch",
+      "dev": 49,
+      "cmd": 3009,
+      "arg": 510,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_r863_vol",
+      "label": "R-863 volume",
+      "dev": 49,
+      "cmd": 3012,
+      "arg": 511,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_rec_brght",
+      "label": "Recorder brightness",
+      "dev": 58,
+      "cmd": 3003,
+      "arg": 381,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_heat_r_ppd",
+      "label": "Right PPD heater",
+      "dev": 11,
+      "cmd": 3045,
+      "arg": 389,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_asp17_crosshair_bright_adj",
+      "label": "Sight crosshair brightness",
+      "dev": 16,
+      "cmd": 3011,
+      "arg": 564,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_asp17_grid_bright_adj",
+      "label": "Sight grid brightness",
+      "dev": 16,
+      "cmd": 3010,
+      "arg": 567,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_spu8_vol",
+      "label": "SPU-8 master volume",
+      "dev": 55,
+      "cmd": 3001,
+      "arg": 457,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_spu8_radio_vol",
+      "label": "SPU-8 radio volume",
+      "dev": 55,
+      "cmd": 3002,
+      "arg": 453,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

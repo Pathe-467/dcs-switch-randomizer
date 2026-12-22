@@ -1,0 +1,574 @@
+{
+  "aircraft": "MiG-29 Fulcrum",
+  "display_name": "MiG-29 Fulcrum",
+  "delay": 3.0,
+  "controls": [
+    {
+      "id": "adf_compass_antenna",
+      "label": "ADF Compass / Antenna",
+      "dev": 54,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "ANT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "COMP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 146
+    },
+    {
+      "id": "adf_inner_outer",
+      "label": "ADF Inner / Outer",
+      "dev": 54,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OUTER",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "INNER",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 139
+    },
+    {
+      "id": "adf_voice_cw",
+      "label": "ADF Voice / CW",
+      "dev": 54,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CW",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "VOICE",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 145
+    },
+    {
+      "id": "adf_volume",
+      "label": "ADF Volume",
+      "dev": 54,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 147,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "channels",
+      "label": "Channels",
+      "dev": 39,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "AUTO",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "MAN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 411
+    },
+    {
+      "id": "crt_brightness",
+      "label": "CRT Brightness",
+      "dev": 50,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 530,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "floodlight",
+      "label": "Floodlight",
+      "dev": 13,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 549,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "helmet_ventilation",
+      "label": "Helmet Ventilation",
+      "dev": 9,
+      "cmd": 3022,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 119
+    },
+    {
+      "id": "hud_brightness",
+      "label": "HUD Brightness",
+      "dev": 49,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 536,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hud_filter",
+      "label": "HUD Filter",
+      "dev": 49,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "REMOVE",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "ERECT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 50
+    },
+    {
+      "id": "ir_gain_helmet_brightness",
+      "label": "IR Gain / Helmet Brightness",
+      "dev": 15,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 524,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ir_volume",
+      "label": "IR Volume",
+      "dev": 57,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 98,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "lights_brightness",
+      "label": "Lights Brightness",
+      "dev": 13,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 545,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "map_illumination",
+      "label": "Map Illumination",
+      "dev": 13,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 541,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "navigation_supply",
+      "label": "Navigation Supply",
+      "dev": 3,
+      "cmd": 3024,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 500
+    },
+    {
+      "id": "pitot_heat",
+      "label": "Pitot Heat",
+      "dev": 2,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 558
+    },
+    {
+      "id": "radio_supply",
+      "label": "Radio Supply",
+      "dev": 3,
+      "cmd": 3016,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 504
+    },
+    {
+      "id": "relative_bearing",
+      "label": "Relative Bearing",
+      "dev": 39,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "RSBN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "ADF",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 413
+    },
+    {
+      "id": "set_course",
+      "label": "Set Course",
+      "dev": 39,
+      "cmd": 3022,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "MAN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "AUTO",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 273
+    },
+    {
+      "id": "spo_15_allow_search",
+      "label": "SPO-15 Allow Search",
+      "dev": 47,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 188
+    },
+    {
+      "id": "spo_15_lamp_brightness",
+      "label": "SPO-15 Lamp Brightness",
+      "dev": 47,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 186,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "spo_15_power",
+      "label": "SPO-15 Power",
+      "dev": 47,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 189
+    },
+    {
+      "id": "spo_15_warning_tone_volume",
+      "label": "SPO-15 Warning Tone Volume",
+      "dev": 47,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 187,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "vhf_uhf_adf",
+      "label": "VHF/UHF ADF",
+      "dev": 51,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 249
+    },
+    {
+      "id": "vhf_uhf_guard_receiver",
+      "label": "VHF/UHF Guard Receiver",
+      "dev": 51,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 248
+    },
+    {
+      "id": "vhf_uhf_modulation",
+      "label": "VHF/UHF Modulation",
+      "dev": 51,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "FM",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "AM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 132
+    },
+    {
+      "id": "vhf_uhf_squelch",
+      "label": "VHF/UHF Squelch",
+      "dev": 51,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 250
+    },
+    {
+      "id": "vhf_uhf_volume",
+      "label": "VHF/UHF Volume",
+      "dev": 51,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 251,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

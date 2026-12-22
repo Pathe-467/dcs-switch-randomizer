@@ -1,0 +1,217 @@
+{
+  "aircraft": "SA342M",
+  "display_name": "SA342 Gazelle",
+  "delay": 3.0,
+  "bios_module": "SA342",
+  "aliases": [
+    "SA342Minigun",
+    "SA342Mistral",
+    "SA342L"
+  ],
+  "controls": [
+    {
+      "id": "gyro_test_cover",
+      "label": "Autopilot test cover",
+      "dev": 7,
+      "cmd": 3014,
+      "arg": 197,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "anticoll_intensity",
+      "label": "Beacon intensity",
+      "dev": 14,
+      "cmd": 3010,
+      "arg": 30,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "console_lighting",
+      "label": "Console lighting",
+      "dev": 13,
+      "cmd": 3002,
+      "arg": 21,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "dashboard_lighting",
+      "label": "Dashboard lighting",
+      "dev": 13,
+      "cmd": 3001,
+      "arg": 22,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "formation_intensity",
+      "label": "Formation intensity",
+      "dev": 14,
+      "cmd": 3012,
+      "arg": 230,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "formation_lights",
+      "label": "Formation lights",
+      "dev": 14,
+      "cmd": 3011,
+      "arg": 229,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "nadir_on_off_brightness",
+      "label": "NADIR brightness",
+      "dev": 22,
+      "cmd": 3001,
+      "arg": 330,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "panel_lighting",
+      "label": "Panel lighting",
+      "dev": 14,
+      "cmd": 3008,
+      "arg": 382,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "red_lens_on_off",
+      "label": "Red lens",
+      "dev": 13,
+      "cmd": 3006,
+      "arg": 154,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "rwr_audio",
+      "label": "RWR audio volume",
+      "dev": 35,
+      "cmd": 3064,
+      "arg": 121,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "uv_lighting",
+      "label": "UV illumination",
+      "dev": 13,
+      "cmd": 3003,
+      "arg": 145,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    }
+  ]
+}

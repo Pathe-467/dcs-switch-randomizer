@@ -1,0 +1,310 @@
+{
+  "aircraft": "M-2000C",
+  "display_name": "M-2000C",
+  "delay": 3.0,
+  "bios_module": "M-2000C",
+  "controls": [
+    {
+      "id": "cons_panel_lgt_knob",
+      "label": "Console lighting",
+      "dev": 16,
+      "cmd": 3642,
+      "arg": 642,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "dash_panel_lgt_knob",
+      "label": "Dashboard lighting",
+      "dev": 16,
+      "cmd": 3640,
+      "arg": 640,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "ecs_defog_sw",
+      "label": "Defog",
+      "dev": 25,
+      "cmd": 3638,
+      "arg": 638,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "hud_bright_knob",
+      "label": "HUD brightness",
+      "dev": 36,
+      "cmd": 3202,
+      "arg": 202,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "magic_tone_vol_knob",
+      "label": "Magic tone volume",
+      "dev": 16,
+      "cmd": 3703,
+      "arg": 703,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "mrk_sig_vol_knob",
+      "label": "Marker volume",
+      "dev": 16,
+      "cmd": 3705,
+      "arg": 705,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "nvg_light_filter_sw",
+      "label": "NVG light filter",
+      "dev": 16,
+      "cmd": 3672,
+      "arg": 672,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OUT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "IN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "dash_uv_lgt_knob",
+      "label": "Panel UV lighting",
+      "dev": 16,
+      "cmd": 3639,
+      "arg": 639,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "rad_gain_dial",
+      "label": "Radar gain",
+      "dev": 11,
+      "cmd": 3488,
+      "arg": 488,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "red_flood_lgt_knob",
+      "label": "Red flood lights",
+      "dev": 16,
+      "cmd": 3641,
+      "arg": 641,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "refuel_lgt_bright_knob",
+      "label": "Refueling light",
+      "dev": 16,
+      "cmd": 3920,
+      "arg": 920,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rwr_lgt_bright_ctrl",
+      "label": "RWR brightness",
+      "dev": 16,
+      "cmd": 3228,
+      "arg": 228,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "tac_vol_knob",
+      "label": "TACAN volume",
+      "dev": 16,
+      "cmd": 3702,
+      "arg": 702,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "tb_app_vol_knob",
+      "label": "TB APP volume",
+      "dev": 16,
+      "cmd": 3704,
+      "arg": 704,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "vuhf_radio_vol_knob",
+      "label": "U/VHF volume",
+      "dev": 16,
+      "cmd": 3707,
+      "arg": 707,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "uhf_radio_vol_knob",
+      "label": "UHF volume",
+      "dev": 16,
+      "cmd": 3706,
+      "arg": 706,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "vorils_vol_knob",
+      "label": "VOR and ILS volume",
+      "dev": 16,
+      "cmd": 3701,
+      "arg": 701,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "wh_flood_lgt_knob",
+      "label": "White flood lights",
+      "dev": 16,
+      "cmd": 3644,
+      "arg": 644,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "aircraft": "F-100D",
+  "display_name": "F-100D Super Sabre",
+  "delay": 3.0,
+  "controls": [
+    {
+      "id": "adf_voice_cw",
+      "label": "ADF Voice / CW",
+      "dev": 5,
+      "cmd": 3010,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "VOICE",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "CW",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 552
+    },
+    {
+      "id": "adf_volume",
+      "label": "ADF Volume",
+      "dev": 5,
+      "cmd": 3012,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 555,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "anti_collision_light",
+      "label": "Anti-Collision Light",
+      "dev": 21,
+      "cmd": 3025,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 491
+    },
+    {
+      "id": "cabin_temperature",
+      "label": "Cabin Temperature",
+      "dev": 19,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 464,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "comm_volume",
+      "label": "Comm Volume",
+      "dev": 4,
+      "cmd": 3016,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 363,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "console_flood_lighting",
+      "label": "Console Flood Lighting",
+      "dev": 21,
+      "cmd": 3013,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 443,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "console_indirect_lighting",
+      "label": "Console Indirect Lighting",
+      "dev": 21,
+      "cmd": 3010,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 444,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "foot_warmer",
+      "label": "Foot Warmer",
+      "dev": 19,
+      "cmd": 3020,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 290
+    },
+    {
+      "id": "guide_vane_anti_ice",
+      "label": "Guide Vane Anti-Ice",
+      "dev": 19,
+      "cmd": 3016,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "AUTO",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 452
+    },
+    {
+      "id": "instrument_flood_lighting",
+      "label": "Instrument Flood Lighting",
+      "dev": 21,
+      "cmd": 3007,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 441,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "instrument_indirect_lighting",
+      "label": "Instrument Indirect Lighting",
+      "dev": 21,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 442,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pitot_heat",
+      "label": "Pitot Heat",
+      "dev": 19,
+      "cmd": 3018,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 453
+    },
+    {
+      "id": "position_light_brightness",
+      "label": "Position Light Brightness",
+      "dev": 21,
+      "cmd": 3021,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 449
+    },
+    {
+      "id": "rhaw_dimmer",
+      "label": "RHAW Dimmer",
+      "dev": 36,
+      "cmd": 3015,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 821,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rhaw_intensity",
+      "label": "RHAW Intensity",
+      "dev": 36,
+      "cmd": 3018,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 823,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rhaw_volume",
+      "label": "RHAW Volume",
+      "dev": 36,
+      "cmd": 3012,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 820,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_dimmer",
+      "label": "Sight Dimmer",
+      "dev": 25,
+      "cmd": 3014,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 375,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "tacan_volume",
+      "label": "TACAN Volume",
+      "dev": 3,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 536,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "thunderstorm_lights",
+      "label": "Thunderstorm Lights",
+      "dev": 21,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 440,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "windshield_air",
+      "label": "Windshield Air",
+      "dev": 19,
+      "cmd": 3014,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 451
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "aircraft": "Christen Eagle II",
+  "display_name": "Christen Eagle II",
+  "delay": 3.0,
+  "bios_module": "Christen Eagle II",
+  "controls": [
+    {
+      "id": "cockpit_lights",
+      "label": "Cockpit lighting",
+      "dev": 13,
+      "cmd": 3053,
+      "arg": 361,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "land_lights",
+      "label": "Landing lights",
+      "dev": 13,
+      "cmd": 3054,
+      "arg": 360,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "nav_lights",
+      "label": "Navigation lights",
+      "dev": 13,
+      "cmd": 3051,
+      "arg": 459,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio_pwr",
+      "label": "Radio power",
+      "dev": 5,
+      "cmd": 3021,
+      "arg": 353,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio_vol",
+      "label": "Radio volume",
+      "dev": 5,
+      "cmd": 3061,
+      "arg": 364,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "cockpit_lights_red",
+      "label": "Red lights",
+      "dev": 13,
+      "cmd": 3055,
+      "arg": 397,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "cockpit_lights_yel",
+      "label": "Yellow lights",
+      "dev": 13,
+      "cmd": 3056,
+      "arg": 399,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

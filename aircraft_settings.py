@@ -1,6 +1,9 @@
 # aircraft_settings.py — DCS Switch Randomizer (DSR) Aircraft Settings Dialog
 
 import sys, os, json, copy
+from pathlib import Path
+from cockpit_policy import enforce_locks, is_locked
+from installation_files import edit_files
 from math import gcd
 from functools import reduce
 from fractions import Fraction
@@ -8,10 +11,10 @@ from fractions import Fraction
 from PyQt5.QtWidgets import (
     QApplication, QDialog, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QFrame, QScrollArea, QSpinBox,
-    QCheckBox, QSizePolicy, QMessageBox
+    QCheckBox, QSizePolicy, QMessageBox, QDial, QButtonGroup
 )
 from PyQt5.QtCore import Qt, QTimer
-from PyQt5.QtGui import QFont, QColor, QPainter, QPixmap
+from PyQt5.QtGui import QFont, QColor, QPainter, QPixmap, QPen
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 BG    = "#111111"
@@ -19,26 +22,64 @@ PANEL = "#222222"
 TB    = "#111111"
 HL    = "#9ae69b"
 ACC   = "#9ae69b"
-FG    = "#777777"
+FG    = "#dddddd"
 MUTED = "#666666"
 WHITE = "#ffffff"
 GREEN = "#9ae69b"
 DARK  = "#111111"
 
-TYPE_COLOR = {
-    "discrete":   "#9ae69b",
-    "continuous": "#c9be24",
-    "run":        "#8c00ff",
-    "select_one": "#9ae69b",
-}
-TYPE_LABEL = {
-    "discrete":   "SWITCH",
-    "continuous": "KNOB",
-    "run":        "SPECIAL",
-    "select_one": "SWITCH",
-}
+SCROLL_AREA_STYLE = f"""
+    QScrollArea {{ background: transparent; border: none; }}
+    QScrollBar:vertical {{
+        background: {TB}; width: 8px; margin: 0;
+    }}
+    QScrollBar::handle:vertical {{
+        background: {ACC}; border-radius: 4px; min-height: 20px;
+    }}
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}
+    QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}
+"""
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+class DragBar(QWidget):
+    """Move a window or a docked pair together. Buttons consume their own clicks."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._start = None
+
+    def mousePressEvent(self, event):
+        if event.button() != Qt.LeftButton:
+            return super().mousePressEvent(event)
+        window = self.window()
+        parent = window.parentWidget()
+        if getattr(parent, "_persistent_settings_dlg", None) is window:
+            window = parent
+        self._target = window
+        self._start = event.globalPos() - window.pos()
+        self._other = getattr(window, "_persistent_settings_dlg", None)
+        if self._other is not None:
+            self._offset = self._other.pos() - window.pos()
+        self.setCursor(Qt.ClosedHandCursor)
+
+    def mouseMoveEvent(self, event):
+        if self._start is not None and event.buttons() & Qt.LeftButton:
+            pos = event.globalPos() - self._start
+            if self._other is None:
+                self._target.move(pos)
+                return
+            # Keep both panels under the cursor instead of re-docking mid-drag.
+            self._target._moving_pair = True
+            try:
+                self._target.move(pos)
+                self._other.move(pos + self._offset)
+            finally:
+                self._target._moving_pair = False
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self._start = self._target = self._other = None
+            self.unsetCursor()
+
 
 def load_metadata(key: str, scripts_dir: str | None = None) -> dict | None:
     """
@@ -63,13 +104,10 @@ def load_metadata(key: str, scripts_dir: str | None = None) -> dict | None:
     search_paths.append(os.path.join(here, "metadata", f"{key}.json"))
 
     for path in search_paths:
-        print(f"[DEBUG load_metadata] araniyor: {path!r}")
         if os.path.isfile(path):
-            print(f"[DEBUG load_metadata] BULUNDU: {path!r}")
             with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
+                return enforce_locks(json.load(f))
 
-    print("[DEBUG load_metadata] BULUNAMADI")
     return None
 
 
@@ -142,12 +180,93 @@ def style_msgbox(dlg: QMessageBox) -> None:
             background: #1a1a1a; color: {FG};
             font-size: 11pt; font-family: Consolas;
             border: 1px solid #333333; border-radius: 6px;
-            padding: 6px 20px; min-width: 70px;
+            padding: 6px 14px;
         }}
         QMessageBox QPushButton:hover {{ background: #222222; border: 1px solid {ACC}; }}
         QMessageBox QPushButton:default {{ background: {ACC}; color: #111111; border: none; }}
         QMessageBox QPushButton:default:hover {{ background: #eae8eb; }}
     """)
+    # Allow for translated captions, mnemonic markers and Windows font scaling.
+    for button in dlg.buttons():
+        button.ensurePolished()
+        text = button.text().replace("&", "")
+        button.setMinimumWidth(max(112, button.fontMetrics().horizontalAdvance(text) + 44))
+        button.setMinimumHeight(max(38, button.fontMetrics().height() + 16))
+
+
+DEFAULT_VALUES = [0, 0.25, 0.5, 0.75, 1.0]
+
+
+def knob_values(ctrl):
+    samples = ctrl.get("values", DEFAULT_VALUES)
+    if "fixed_percent" not in ctrl:
+        return samples
+    percent = ctrl["fixed_percent"]
+    if type(percent) is not int or not 0 <= percent <= 100:
+        raise ValueError(f"Invalid fixed percentage for {ctrl['id']}")
+    start, end = samples[0], samples[-1]
+    return [round(start + (end - start) * percent / 100, 6)]
+
+
+def knob_draws(ctrl):
+    samples = knob_values(ctrl)
+    if "fixed_percent" in ctrl or "sample_weights" not in ctrl:
+        return samples
+    weights = ctrl["sample_weights"]
+    if (len(weights) != len(samples) or any(type(w) is not int or w < 0 for w in weights)
+            or sum(weights) != 100):
+        raise ValueError(f"Invalid sample weights for {ctrl['id']}")
+    return weights_to_vals([{"delta": value, "weight": w}
+                            for value, w in zip(samples, weights)])
+
+
+def merge_preferences(factory, saved, previous=None):
+    """Keep trusted commands and ranges. Match preferences by ID and position name."""
+    result = enforce_locks(copy.deepcopy(factory))
+    if saved["aircraft"] != factory["aircraft"]:
+        raise ValueError(f"Wrong aircraft in settings for {factory['aircraft']}")
+    old = {c["id"]: c for c in saved["controls"]}
+    baseline = {c["id"]: c for c in (previous or {}).get("controls", [])}
+
+    def weights(c):
+        return {p["label"]: p["weight"] for p in c.get("positions", [])}
+
+    for ctrl in result["controls"]:
+        key = ctrl["id"]
+        if is_locked(factory["aircraft"], ctrl) or key not in old:
+            continue
+        src, base = old[key], baseline.get(key, {})
+        enabled = src.get("enabled")
+        if isinstance(enabled, bool) and enabled != base.get("enabled"):
+            ctrl["enabled"] = enabled
+        if ctrl["type"] == src.get("type") == "continuous" and "fixed_percent" in src:
+            ctrl["fixed_percent"] = src["fixed_percent"]
+            knob_values(ctrl)  # Validate against the current factory range.
+        prefs = weights(src)
+        if not prefs or prefs == weights(base) or prefs.keys() != weights(ctrl).keys():
+            continue
+        if any(type(w) is not int or not 0 <= w <= 100 for w in prefs.values()) or sum(prefs.values()) != 100:
+            raise ValueError(f"Invalid position weights for {key}")
+        for p in ctrl["positions"]:
+            p["weight"] = prefs[p["label"]]
+    return result
+
+
+def stage_profile(directory, key, metadata):
+    """Generate both files in an isolated edit_files working directory."""
+    enforce_locks(metadata)
+    script = generate_lua(metadata)
+    (directory / f"{key}.json").write_text(
+        json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf8")
+    (directory / f"{key}.lua").write_text(script, encoding="utf8")
+
+
+def write_profile(directory, key, metadata):
+    dest = Path(directory)
+    names = [Path(dest.name) / f"{key}.{ext}" for ext in ("json", "lua")]
+    with edit_files(dest.parent, names) as work:
+        (work / dest.name).mkdir(exist_ok=True)
+        stage_profile(work / dest.name, key, metadata)
 
 
 def generate_lua(metadata: dict) -> str:
@@ -158,15 +277,22 @@ def generate_lua(metadata: dict) -> str:
     lines.append(f'CR.register("{metadata["aircraft"]}", {{')
     lines.append('')
 
-    CONTINUOUS_VALS = "{0, 0.25, 0.5, 0.75, 1.0}"
-
     for ctrl in metadata["controls"]:
+        if is_locked(metadata["aircraft"], ctrl):
+            continue
         enabled = ctrl.get("enabled", True)
         t       = ctrl["type"]
         label   = ctrl["label"]
         dev     = ctrl["dev"]
         cmd     = ctrl.get("cmd")
         comment = f"    -- {label}"
+        options = ""
+        if "arg" in ctrl:
+            options += f"arg={ctrl['arg']}, "
+        if "release" in ctrl:
+            options += f"release={ctrl['release']}, "
+        if ctrl.get("interface") == "LoSetCommand":
+            options += "toggle=true, "
 
         if t == "run":
             run_note = ctrl.get("run_note", "")
@@ -193,15 +319,17 @@ def generate_lua(metadata: dict) -> str:
             lines.append('')
 
         elif t == "continuous":
+            values = knob_draws(ctrl)
+            values_lua = "{" + ", ".join(str(v) for v in values) + "}"
             if not enabled:
                 lines.append(
-                    f"    -- [DISABLED] {{ dev={dev}, cmd={cmd}, "
-                    f"vals={CONTINUOUS_VALS}, label=\"{label}\" }},")
+                    f"    -- [DISABLED] {{ dev={dev}, cmd={cmd}, {options}"
+                    f"vals={values_lua}, label=\"{label}\" }},")
             else:
                 lines.append(comment)
                 lines.append(
-                    f"    {{ dev={dev}, cmd={cmd}, "
-                    f"vals={CONTINUOUS_VALS}, label=\"{label}\" }},")
+                    f"    {{ dev={dev}, cmd={cmd}, {options}"
+                    f"vals={values_lua}, label=\"{label}\" }},")
             lines.append('')
 
         elif t == "select_one":
@@ -230,6 +358,12 @@ def generate_lua(metadata: dict) -> str:
                 for i, p in enumerate(positions):
                     weighted_cmds += [p["cmd"]] * (ints[i] // g)
                 cmds_str = "{" + ", ".join(str(c) for c in weighted_cmds) + "}"
+                if all("arg" in p for p in positions):
+                    args = ", ".join(f"[{p['cmd']}]={p['arg']}" for p in positions)
+                    lines.append(f'    {{ dev={dev}, choices={{{args}}}, '
+                                 f'vals={cmds_str}, label="{label}" }},')
+                    lines.append('')
+                    continue
                 lines.append(f"    {{")
                 lines.append(f"        dev={dev}, cmd=nil, label=\"{label}\",")
                 lines.append(f"        run=function(device)")
@@ -241,6 +375,16 @@ def generate_lua(metadata: dict) -> str:
 
         elif t == "discrete":
             positions = ctrl.get("positions", [])
+            # Some spring-loaded switches use separate commands on either side.
+            actions = []
+            for p in positions:
+                if "cmd" in p or "release" in p:
+                    action = f"cmd={p.get('cmd', cmd)}"
+                    if "release" in p:
+                        action += f", release={p['release']}"
+                    actions.append(f"[{format_delta(p['delta'])}]={{{action}}}")
+            if actions:
+                options += "actions={" + ", ".join(actions) + "}, "
             vals = weights_to_vals(positions)
             vals_str = "{" + ", ".join(format_delta(v) for v in vals) + "}"
             pos_comment = " / ".join(
@@ -249,18 +393,20 @@ def generate_lua(metadata: dict) -> str:
             )
             if not enabled:
                 lines.append(
-                    f"    -- [DISABLED] {{ dev={dev}, cmd={cmd}, "
+                    f"    -- [DISABLED] {{ dev={dev}, cmd={cmd}, {options}"
                     f"vals=..., label=\"{label}\" }},")
                 lines.append(f"    -- {pos_comment}")
             else:
                 lines.append(comment)
                 lines.append(f"    -- {pos_comment}")
                 lines.append(
-                    f"    {{ dev={dev}, cmd={cmd}, "
+                    f"    {{ dev={dev}, cmd={cmd}, {options}"
                     f"vals={vals_str}, label=\"{label}\" }},")
             lines.append('')
 
     lines.append(f'}}, {metadata.get("delay", 3.0)})')
+    for alias in metadata.get("aliases", []):
+        lines.append(f'CR.AIRCRAFT["{alias}"] = CR.AIRCRAFT["{metadata["aircraft"]}"]')
     lines.append('')
     return "\n".join(lines)
 
@@ -280,29 +426,27 @@ class RepeatButton(QPushButton):
         self._timer      = QTimer(self)
         self._timer.setSingleShot(False)
         self._timer.timeout.connect(self._on_tick)
+        self.pressed.connect(self._on_press)
+        self.released.connect(self._timer.stop)
         self._interval   = self.START_INTERVAL
         self._hold_steps = 0
 
     def set_locked(self, locked: bool, style_locked: str, style_normal: str):
         self._locked = locked
+        self.setEnabled(not locked)
         self.setStyleSheet(style_locked if locked else style_normal)
         if locked:
             self._timer.stop()
 
-    def mousePressEvent(self, e):
-        if e.button() == Qt.LeftButton and not self._locked:
-            self._callback()
-            self._interval   = self.START_INTERVAL
+    def _on_press(self):
+        self._callback()
+        if not self._locked:
+            self._interval = self.START_INTERVAL
             self._hold_steps = 0
             self._timer.start(self.INITIAL_DELAY)
-        super().mousePressEvent(e)
-
-    def mouseReleaseEvent(self, e):
-        self._timer.stop()
-        super().mouseReleaseEvent(e)
 
     def _on_tick(self):
-        if self._locked:
+        if self._locked or not self.isEnabled() or not self.isDown():
             self._timer.stop()
             return
         if self._timer.interval() == self.INITIAL_DELAY:
@@ -332,23 +476,21 @@ class PositionRow(QWidget):
         lay.setSpacing(8)
 
         def_lbl = QLabel("★" if is_default else "  ")
-        def_lbl.setFixedWidth(18)
         def_lbl.setStyleSheet(f"color: {ACC}; font-size: 11pt; background: transparent;")
+        def_lbl.ensurePolished()
+        def_lbl.setFixedWidth(max(18, def_lbl.fontMetrics().horizontalAdvance('\u2605') + 2))
         lay.addWidget(def_lbl)
 
         name_lbl = QLabel(pos_data["label"])
         name_lbl.setMinimumWidth(60)
+        name_lbl.setWordWrap(True)
         name_lbl.setStyleSheet(f"color: {FG}; font-size: 12pt; "
                                 f"font-family: Consolas; background: transparent;")
-        lay.addWidget(name_lbl)
-
-        lay.addStretch()
+        lay.addWidget(name_lbl, 1)
 
         self.spin = QSpinBox()
         self.spin.setRange(0, 100)
         self.spin.setValue(int(pos_data["weight"]))
-        self.spin.setFixedWidth(56)
-        self.spin.setFixedHeight(32)
         self.spin.setAlignment(Qt.AlignRight)
         self.spin.setReadOnly(True)
         self.spin.setButtonSymbols(QSpinBox.NoButtons)
@@ -378,6 +520,11 @@ class PositionRow(QWidget):
             QPushButton:pressed {{ background: #22cc00; }}
         """
 
+        self.spin.ensurePolished()
+        metrics = self.spin.fontMetrics()
+        arrow_height = max(15, (metrics.height() + 7) // 2)
+        arrow_width = max(22, arrow_height + 4)
+        self.spin.setFixedSize(max(56, metrics.horizontalAdvance("100") + 18), 2 * arrow_height + 2)
         spin_grp = QHBoxLayout()
         spin_grp.setContentsMargins(0, 0, 0, 0)
         spin_grp.setSpacing(3)
@@ -386,12 +533,12 @@ class PositionRow(QWidget):
         self._btn_up = None
         if not is_default:
             self._btn_up = RepeatButton("▲", lambda: self.spin.setValue(min(100, self.spin.value() + 1)))
-            self._btn_up.setFixedSize(22, 15)
+            self._btn_up.setFixedSize(arrow_width, arrow_height)
             self._btn_up.setStyleSheet(btn_style)
             self._btn_up.setCursor(Qt.PointingHandCursor)
 
             btn_dn = RepeatButton("▼", lambda: self.spin.setValue(max(0, self.spin.value() - 1)))
-            btn_dn.setFixedSize(22, 15)
+            btn_dn.setFixedSize(arrow_width, arrow_height)
             btn_dn.setStyleSheet(btn_style)
             btn_dn.setCursor(Qt.PointingHandCursor)
 
@@ -403,7 +550,8 @@ class PositionRow(QWidget):
             spin_grp.addLayout(btn_col)
         else:
             spacer = QWidget()
-            spacer.setFixedSize(22 + 3, 32)
+            # spin_grp already inserts the gap before the arrow column.
+            spacer.setFixedSize(arrow_width, self.spin.height())
             spin_grp.addWidget(spacer)
 
         lay.addLayout(spin_grp)
@@ -472,17 +620,150 @@ class PositionRow(QWidget):
         return self.spin.value()
 
 
+class PositionDial(QDial):
+    """A signed or limited device range is shown as 0–100% of travel."""
+
+    def __init__(self, value):
+        super().__init__()
+        self.setRange(0, 100)
+        self.setValue(value)
+        self.setFixedSize(44, 44)
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.setCursor(Qt.SizeVerCursor)
+        self._drag_y = None
+
+    # Qt's angular mapping jumps to the cursor angle on press. Use vertical
+    # travel instead and keep fractional steps across small mouse moves.
+    PIXELS_PER_STEP = 3
+
+    def mousePressEvent(self, event):
+        if event.button() != Qt.LeftButton:
+            event.ignore()
+            return
+        self.setFocus(Qt.MouseFocusReason)
+        self._drag_y = event.globalY()
+        self._travel = self.value() * self.PIXELS_PER_STEP
+        self.setSliderDown(True)
+        event.accept()
+
+    def mouseMoveEvent(self, event):
+        if self._drag_y is None or not event.buttons() & Qt.LeftButton:
+            event.ignore()
+            return
+        delta = self._drag_y - event.globalY()
+        self._drag_y = event.globalY()
+        step = self.PIXELS_PER_STEP
+        self._travel = min(self.maximum() * step, max(self.minimum() * step, self._travel + delta))
+        self.setSliderPosition(round(self._travel / step))
+        event.accept()
+
+    def mouseReleaseEvent(self, event):
+        if event.button() != Qt.LeftButton or self._drag_y is None:
+            event.ignore()
+            return
+        self._drag_y = None
+        self.setSliderDown(False)
+        event.accept()
+
+    def wheelEvent(self, event):
+        if self.hasFocus():
+            super().wheelEvent(event)
+        else:
+            event.ignore()
+
+    def paintEvent(self, event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        ink = QColor(ACC if self.isEnabled() else MUTED)
+        p.setPen(QPen(QColor("#444444"), 3, Qt.SolidLine, Qt.RoundCap))
+        p.drawArc(3, 3, 38, 38, 240 * 16, -300 * 16)
+        p.setPen(QPen(ink, 3, Qt.SolidLine, Qt.RoundCap))
+        p.drawArc(3, 3, 38, 38, 240 * 16, -3 * self.value() * 16)
+        p.setBrush(QColor("#202522"))
+        p.setPen(QPen(ink if self.hasFocus() else QColor("#555555"), 1))
+        p.drawEllipse(8, 8, 28, 28)
+        p.translate(22, 22)
+        p.rotate(3 * self.value() - 150)
+        p.setPen(QPen(ink, 3, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(0, -5, 0, -12)
+
+
+class KnobEditor(QWidget):
+    def __init__(self, ctrl, changed):
+        super().__init__()
+        self.ctrl = ctrl
+        self.changed = changed
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(5)
+        modes = QButtonGroup(self)
+        self.random = QPushButton("Random")
+        self.fixed = QPushButton("Fixed")
+        for button in (self.random, self.fixed):
+            button.setCheckable(True)
+            button.setAutoDefault(False)
+            button.setCursor(Qt.PointingHandCursor)
+            button.setStyleSheet(f"""
+                QPushButton {{ color: #bbb; background: #181818; border: 1px solid #444;
+                    border-radius: 5px; font: 10pt Consolas; }}
+                QPushButton:hover {{ border-color: {ACC}; }}
+                QPushButton:checked {{ color: #111; background: {ACC}; border-color: {ACC}; }}
+                QPushButton:disabled {{ background: #222; border-color: #333; color: #666; }}
+            """)
+            button.ensurePolished()
+            metrics = button.fontMetrics()
+            button.setFixedSize(max(69, metrics.horizontalAdvance("Random") + 16),
+                                max(28, metrics.height() + 8))
+            modes.addButton(button)
+            layout.addWidget(button)
+        fixed = "fixed_percent" in ctrl
+        (self.fixed if fixed else self.random).setChecked(True)
+        self.dial = PositionDial(ctrl.get("fixed_percent", 50))
+        self.dial.setAccessibleName(ctrl["label"] + " position (%)")
+        self.readout = QLabel()
+        self.readout.setAlignment(Qt.AlignCenter)
+        self.readout.setStyleSheet(f"color: {ACC}; font: bold 11pt Consolas;")
+        self.readout.ensurePolished()
+        self.readout.setFixedWidth(max(49, self.readout.fontMetrics().horizontalAdvance("100%") + 6))
+        layout.addWidget(self.dial)
+        layout.addWidget(self.readout)
+        self._sync()
+        self.fixed.toggled.connect(self._update_value)
+        self.dial.valueChanged.connect(self._update_value)
+
+    def _sync(self):
+        fixed = self.fixed.isChecked()
+        self.dial.setEnabled(fixed)
+        self.readout.setText(f"{self.dial.value()}%" if fixed else "—")
+        self.dial.setToolTip("Drag up to increase or down to decrease.\nDCS input: " + ", ".join(map(str, knob_values(self.ctrl))))
+        weights = self.ctrl.get("sample_weights")
+        if weights:
+            self.random.setToolTip("\n".join(
+                f"{value}  ({weight}%)" for value, weight in
+                zip(self.ctrl.get("values", DEFAULT_VALUES), weights)))
+
+    def _update_value(self):
+        if self.fixed.isChecked():
+            self.ctrl["fixed_percent"] = self.dial.value()
+        else:
+            self.ctrl.pop("fixed_percent", None)
+        self._sync()
+        if self.changed:
+            self.changed()
+
+
 # ── ControlCard ───────────────────────────────────────────────────────────────
 
 class ControlCard(QFrame):
-    def __init__(self, ctrl: dict, change_callback=None):
+    def __init__(self, ctrl: dict, change_callback=None, *, locked=False):
         super().__init__()
         self._ctrl            = ctrl
+        self.locked = locked
         self._pos_rows: list[PositionRow] = []
         self._change_callback = change_callback
 
         self.setObjectName("panel")
-        self.setStyleSheet(f"QFrame#panel {{ background: rgba(34, 34, 34, 77); border-radius: 6px; }}")
+        self.setStyleSheet(f"QFrame#panel {{ background: rgba(24, 26, 25, 203); border-radius: 6px; }}")
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(10, 8, 6, 8)
@@ -511,23 +792,51 @@ class ControlCard(QFrame):
                 image: none;
             }}
         """)
-        self.chk.stateChanged.connect(self._on_toggle)
+        if locked:
+            self.chk.setChecked(False)
+            self.chk.setEnabled(False)
+            self.chk.setStyleSheet("QCheckBox::indicator { width: 20px; height: 20px; "
+                                   "background: #282828; border: 1px solid #555; border-radius: 4px; }")
+        else:
+            self.chk.stateChanged.connect(self._on_toggle)
         top.addWidget(self.chk)
 
         lbl = QLabel(abbreviate_label(ctrl["label"]))
         lbl.setStyleSheet(f"color: {FG}; font-size: 12pt; "
                            f"font-family: Consolas; font-weight: bold; background: transparent;")
-        top.addWidget(lbl)
-        top.addStretch()
+        if ctrl.get("interface") == "LoSetCommand":
+            tip = f"LoSetCommand({ctrl['cmd']})"
+        elif ctrl.get("cmd"):
+            tip = f"Device {ctrl['dev']}  /  Command {ctrl['cmd']}"
+            if "arg" in ctrl:
+                tip += f"  /  Argument {ctrl['arg']}"
+            if ctrl["type"] == "continuous":
+                tip += "\nRandom inputs: " + ", ".join(map(str, ctrl.get("values", DEFAULT_VALUES)))
+            for p in ctrl.get("positions", []):
+                value = "skip" if p.get("skip_command") else p["delta"]
+                tip += f"\n{p['label']}: {p.get('cmd', ctrl['cmd'])} / {value}"
+                release = p.get("release", ctrl.get("release"))
+                if release is not None and not p.get("skip_command"):
+                    tip += f" → {release}"
+        else:
+            tip = "\n".join(f"{p['label']}: {ctrl['dev']} / {p['cmd']} / {p.get('arg', '-')}"
+                            for p in ctrl.get("positions", []) if "cmd" in p)
+        lbl.setToolTip(tip)
+        lbl.setWordWrap(True)
+        top.addWidget(lbl, 1)
+
+        if locked:
+            note = QLabel("Locked")
+            note.setStyleSheet("color: #bbb; font: 10pt Consolas; padding: 4px;")
+            self.setToolTip("Protected control. DSR sends no command.")
+            top.addWidget(note)
+            outer.addLayout(top)
+            return
 
         t = ctrl["type"]
-        badge = QLabel(TYPE_LABEL.get(t, t.upper()))
-        badge.setStyleSheet(
-            f"background: {TYPE_COLOR.get(t, ACC)}; color: #111111; "
-            f"font-size: 9pt; font-family: Consolas; font-weight: bold; "
-            f"border-radius: 3px; padding: 2px 6px;")
-        top.addWidget(badge)
-
+        if t == "continuous":
+            self.knob = KnobEditor(ctrl, change_callback)
+            top.addWidget(self.knob)
         outer.addLayout(top)
 
         self._body = QVBoxLayout()
@@ -535,26 +844,11 @@ class ControlCard(QFrame):
         self._body.setSpacing(2)
         outer.addLayout(self._body)
 
-        if t == "discrete":
-            self._build_discrete()
-        elif t == "select_one":
-            self._build_select_one()
-
+        if t in ("discrete", "select_one"):
+            self._build_positions()
         self._set_body_enabled(ctrl.get("enabled", True))
 
-    def _build_discrete(self):
-        positions = self._ctrl.get("positions", [])
-        non_defaults = [p for p in positions if not p.get("is_default", False)]
-        defaults     = [p for p in positions if p.get("is_default", False)]
-        for pos in non_defaults + defaults:
-            is_def = pos.get("is_default", False)
-            row = PositionRow(pos, self._pos_rows, is_def,
-                              change_callback=self._change_callback)
-            self._pos_rows.append(row)
-            self._body.addWidget(row)
-
-    def _build_select_one(self):
-        # Same visual as discrete — positions shown with weights.
+    def _build_positions(self):
         # Default position is last (bottom), non-defaults first.
         positions = self._ctrl.get("positions", [])
         non_defaults = [p for p in positions if not p.get("is_default", False)]
@@ -565,6 +859,8 @@ class ControlCard(QFrame):
                               change_callback=self._change_callback)
             self._pos_rows.append(row)
             self._body.addWidget(row)
+        if defaults and defaults[0]["weight"] == 0:
+            self._pos_rows[-1]._sync_up_buttons(locked=True)
 
     def _on_toggle(self, state):
         enabled = bool(state)
@@ -574,6 +870,8 @@ class ControlCard(QFrame):
             self._change_callback()
 
     def _set_body_enabled(self, enabled: bool):
+        if self._ctrl["type"] == "continuous":
+            self.knob.setEnabled(enabled)
         for i in range(self._body.count()):
             item = self._body.itemAt(i)
             if item and item.widget():
@@ -581,14 +879,16 @@ class ControlCard(QFrame):
                 item.widget().setStyleSheet(item.widget().styleSheet())
 
     def is_valid(self) -> tuple[bool, str]:
-        if self._ctrl["type"] not in ("discrete", "select_one") or not self._ctrl.get("enabled", True):
+        if self.locked or self._ctrl["type"] not in ("discrete", "select_one"):
             return True, ""
         total = sum(r.get_weight() for r in self._pos_rows)
-        if abs(total - 100) > 1:
+        if total != 100:
             return False, self._ctrl["label"]
         return True, ""
 
     def flush_to_data(self):
+        if self.locked:
+            return
         if self._ctrl["type"] in ("discrete", "select_one"):
             positions = self._ctrl["positions"]
             # _pos_rows are ordered non-defaults first, then defaults.
@@ -605,17 +905,20 @@ class AircraftSettingsDialog(QDialog):
     def __init__(self, aircraft_key: str | None, scripts_dir: str | None = None,
                  parent=None):
         super().__init__(parent)
+        self._dirty = False
         self._key         = aircraft_key
         self._scripts_dir = scripts_dir
         self._cards: list[ControlCard] = []
 
         self.setWindowTitle("DCS Switch Randomizer — Settings")
-        self.setFixedSize(800, 1280)
+        screen = QApplication.desktop().availableGeometry()
+        self.setFixedSize(min(800, screen.width()), min(1280, screen.height()))
         self.setStyleSheet(f"QDialog {{ background: transparent; }}")
         self.setWindowFlags(Qt.Dialog | Qt.FramelessWindowHint)
 
         # Arka plan görseli
-        _this_dir = os.path.dirname(os.path.abspath(__file__))
+        _this_dir = os.path.dirname(sys.executable if getattr(sys, "frozen", False)
+                                   else os.path.abspath(__file__))
         bg_path = os.path.join(_this_dir, "DSR", "right-side-bg.png")
         self._bg_pixmap = QPixmap(bg_path) if os.path.isfile(bg_path) else None
 
@@ -639,13 +942,15 @@ class AircraftSettingsDialog(QDialog):
                 self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
             x = (scaled.width()  - self.width())  // 2
             y = (scaled.height() - self.height()) // 2
-            painter.setOpacity(0.3)
+            painter.fillRect(self.rect(), QColor(BG))
+            painter.setOpacity(0.18)
             painter.drawPixmap(-x, -y, scaled)
             painter.setOpacity(1.0)
         super().paintEvent(event)
 
     def load_aircraft(self, aircraft_key: str | None, scripts_dir: str | None = None):
         """Mevcut dialog penceresini yeni uçakla yeniden doldur. None → placeholder."""
+        self._dirty = False
         self._key         = aircraft_key
         self._scripts_dir = scripts_dir if scripts_dir is not None else self._scripts_dir
         self._cards       = []
@@ -675,8 +980,9 @@ class AircraftSettingsDialog(QDialog):
         root.setSpacing(0)
 
         # Başlık çubuğu
-        tb = QWidget()
-        tb.setFixedHeight(40)
+        tb = DragBar()
+        tb.setMinimumHeight(40)
+        tb.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         tb.setStyleSheet("background: transparent;")
         tb_lay = QHBoxLayout(tb)
         tb_lay.setContentsMargins(16, 0, 8, 0)
@@ -684,23 +990,8 @@ class AircraftSettingsDialog(QDialog):
         title_lbl = QLabel("Switch Settings")
         title_lbl.setStyleSheet(
             f"color: {FG}; font-family: Consolas; font-size: 10pt; background: transparent;")
-        tb_lay.addWidget(title_lbl)
-        tb_lay.addStretch()
-
-        self._drag_pos = None
-        def _tb_press_ph(e):
-            if e.button() == Qt.LeftButton:
-                self._drag_pos = e.globalPos() - self.frameGeometry().topLeft()
-        def _tb_move_ph(e):
-            if e.buttons() == Qt.LeftButton and self._drag_pos:
-                self.move(e.globalPos() - self._drag_pos)
-                p = self.parent()
-                if p is not None and hasattr(p, "width"):
-                    geo = self.frameGeometry()
-                    p.move(geo.left() - p.width() - 10,
-                           geo.top() + (geo.height() - p.height()) // 2)
-        tb.mousePressEvent = _tb_press_ph
-        tb.mouseMoveEvent  = _tb_move_ph
+        title_lbl.setWordWrap(True)
+        tb_lay.addWidget(title_lbl, 1)
 
         root.addWidget(tb)
 
@@ -729,11 +1020,11 @@ class AircraftSettingsDialog(QDialog):
         status_title.setAlignment(Qt.AlignCenter)
 
         notice = QLabel(
-            'Second-stage testing for the F/A-18C, F-16C and F-5E has been completed. First-stage testing for the F-4E, and F-14B has been completed.<br><br>'
-            '<span style="color:#ffd255;">All other aircraft are still undergoing first-stage testing.</span><br><br>'
-            'As a result, you may occasionally encounter switches or knobs that are '
-            'randomized contrary to your settings, incorrectly named, or otherwise '
-            'behaving unexpectedly.<br><br>'
+            'New profiles use local DCS definitions or published DCS-BIOS mappings. '
+            'In-cockpit testing is pending.<br><br>'
+            'Hover over a control name to see its commands and arguments. '
+            'F-14A and F-14B share settings. Locked controls are always skipped. Select Fixed to set a knob position, '
+            'then drag its dial or use the arrow keys.<br><br>'
             'Please report any incorrect switch mappings, naming errors, or unexpected '
             'randomization behavior by opening an issue on '
             '<a href="https://github.com/onur-karabiber/dcs-switch-randomizer/issues" '
@@ -745,12 +1036,11 @@ class AircraftSettingsDialog(QDialog):
         notice.setAlignment(Qt.AlignLeft)
         notice.setWordWrap(True)
 
-        from PyQt5.QtWidgets import QSpacerItem, QSizePolicy
-        body_lay.addItem(QSpacerItem(0, 290, QSizePolicy.Minimum, QSizePolicy.Fixed))
+        body_lay.addStretch()
         body_lay.addWidget(hint)
-        body_lay.addItem(QSpacerItem(0, 72, QSizePolicy.Minimum, QSizePolicy.Fixed))
+        body_lay.addSpacing(32)
         body_lay.addWidget(status_title, alignment=Qt.AlignHCenter)
-        body_lay.addItem(QSpacerItem(0, 14, QSizePolicy.Minimum, QSizePolicy.Fixed))
+        body_lay.addSpacing(14)
         body_lay.addWidget(notice)
         body_lay.addStretch()
 
@@ -773,8 +1063,9 @@ class AircraftSettingsDialog(QDialog):
         root.setSpacing(0)
 
         # ── Başlık çubuğu ─────────────────────────────────────────────────
-        tb = QWidget()
-        tb.setFixedHeight(40)
+        tb = DragBar()
+        tb.setMinimumHeight(40)
+        tb.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         tb.setStyleSheet("background: transparent;")
         tb_lay = QHBoxLayout(tb)
         tb_lay.setContentsMargins(16, 0, 8, 0)
@@ -783,8 +1074,13 @@ class AircraftSettingsDialog(QDialog):
             f"{self._meta.get('display_name', self._key)}  —  Switch Settings")
         title_lbl.setStyleSheet(
             f"color: {FG}; font-family: Consolas; font-size: 11pt; background: transparent;")
-        tb_lay.addWidget(title_lbl)
-        tb_lay.addStretch()
+        title_lbl.setWordWrap(True)
+        tb_lay.addWidget(title_lbl, 1)
+        if self._meta.get("bios_module"):
+            source = QLabel("DCS-BIOS  /  BETA")
+            source.setStyleSheet(f"color: {ACC}; font: 10pt Consolas;")
+            source.setToolTip("Published mappings only. In-cockpit testing pending.")
+            tb_lay.addWidget(source)
 
         cls_btn = QPushButton("✕")
         cls_btn.setFixedSize(32, 32)
@@ -796,21 +1092,6 @@ class AircraftSettingsDialog(QDialog):
         cls_btn.setCursor(Qt.PointingHandCursor)
         cls_btn.clicked.connect(self._cancel)
         tb_lay.addWidget(cls_btn)
-
-        self._drag_pos = None
-        def _tb_press(e):
-            if e.button() == Qt.LeftButton:
-                self._drag_pos = e.globalPos() - self.frameGeometry().topLeft()
-        def _tb_move(e):
-            if e.buttons() == Qt.LeftButton and self._drag_pos:
-                self.move(e.globalPos() - self._drag_pos)
-                p = self.parent()
-                if p is not None and hasattr(p, "width"):
-                    geo = self.frameGeometry()
-                    p.move(geo.left() - p.width() - 10,
-                           geo.top() + (geo.height() - p.height()) // 2)
-        tb.mousePressEvent = _tb_press
-        tb.mouseMoveEvent  = _tb_move
 
         root.addWidget(tb)
 
@@ -824,16 +1105,7 @@ class AircraftSettingsDialog(QDialog):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.viewport().setStyleSheet("background: transparent;")
-        scroll.setStyleSheet(f"""
-            QScrollArea {{ background: transparent; border: none; }}
-            QScrollBar:vertical {{
-                background: {TB}; width: 8px; margin: 0;
-            }}
-            QScrollBar::handle:vertical {{
-                background: {MUTED}; border-radius: 4px; min-height: 20px;
-            }}
-            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}
-        """)
+        scroll.setStyleSheet(SCROLL_AREA_STYLE)
 
         inner = QWidget()
         inner.setStyleSheet(f"background: transparent;")
@@ -844,7 +1116,8 @@ class AircraftSettingsDialog(QDialog):
 
         controls = self._meta.get("controls", [])
         for ctrl in controls:
-            card = ControlCard(ctrl, change_callback=self._mark_pending)
+            card = ControlCard(ctrl, change_callback=self._mark_pending,
+                               locked=is_locked(self._meta["aircraft"], ctrl))
             self._cards.append(card)
             inner_lay.addWidget(card)
 
@@ -858,13 +1131,15 @@ class AircraftSettingsDialog(QDialog):
         root.addWidget(div2)
 
         # ── Alt butonlar ───────────────────────────────────────────────────
-        bottom = QWidget()
+        bottom = DragBar()
+        self._bottom = bottom
         bottom.setStyleSheet("background: transparent;")
         bot_lay = QHBoxLayout(bottom)
         bot_lay.setContentsMargins(16, 10, 16, 10)
         bot_lay.setSpacing(8)
 
         self._status_lbl = QLabel("")
+        self._status_lbl.setWordWrap(True)
         self._status_lbl.setStyleSheet(
             f"color: {MUTED}; font-family: Consolas; font-size: 10pt; background: transparent;")
         bot_lay.addWidget(self._status_lbl)
@@ -875,7 +1150,7 @@ class AircraftSettingsDialog(QDialog):
             ("Save && Apply", "apply",  self._save),   # [3] && = literal &
         ]:
             btn = QPushButton(text)
-            btn.setFixedHeight(40)
+            btn.setMinimumHeight(40)
             btn.setMinimumWidth(150)
             btn.setCursor(Qt.PointingHandCursor)
             if style == "apply":
@@ -906,6 +1181,7 @@ class AircraftSettingsDialog(QDialog):
 
     def _mark_pending(self):
         """Bir parametre değişti — Save & Apply butonunu amber renge boyar."""
+        self._dirty = True
         btn = getattr(self, "_btn_save", None)
         if btn is not None:
             btn.setStyleSheet(f"""
@@ -922,6 +1198,7 @@ class AircraftSettingsDialog(QDialog):
 
     def _clear_pending(self):
         """Kayıt tamamlandı — Save & Apply butonunu normal stiline döndür."""
+        self._dirty = False
         btn = getattr(self, "_btn_save", None)
         if btn is not None:
             btn.setStyleSheet(f"""
@@ -936,6 +1213,21 @@ class AircraftSettingsDialog(QDialog):
             cancel_btn.setText("Close")
 
     # ── Save ──────────────────────────────────────────────────────────────────
+
+    def confirm_leave(self):
+        if not self._dirty:
+            return True
+        msg = QMessageBox(self)
+        msg.setWindowTitle("Unsaved aircraft settings")
+        msg.setText(f"Save changes to {self._meta['display_name']}?")
+        msg.setStandardButtons(QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel)
+        msg.setDefaultButton(QMessageBox.Cancel)
+        style_msgbox(msg)
+        choice = msg.exec_()
+        if choice == QMessageBox.Save:
+            self._save()
+            return not self._dirty
+        return choice == QMessageBox.Discard
 
     def _save(self):
         try:
@@ -973,23 +1265,13 @@ class AircraftSettingsDialog(QDialog):
                 HL)
             return
 
-        lua_content = generate_lua(self._meta)
-
         if self._scripts_dir:
-            cr_dir    = os.path.join(self._scripts_dir, "DSR")
-            lua_path  = os.path.join(cr_dir, f"{self._key}.lua")
-            json_path = os.path.join(cr_dir, f"{self._key}.json")
-            print(f"[DEBUG _save] lua_path:  {lua_path!r}")
-            print(f"[DEBUG _save] json_path: {json_path!r}")
-            with open(lua_path, "w", encoding="utf-8") as f:
-                f.write(lua_content)
-            with open(json_path, "w", encoding="utf-8") as f:
-                json.dump(self._meta, f, indent=2, ensure_ascii=False)
+            write_profile(Path(self._scripts_dir) / "DSR", self._key, self._meta)
             self._clear_pending()
             self._status("Saved.", GREEN)
         else:
             print("\n" + "="*60)
-            print(lua_content)
+            print(generate_lua(self._meta))
             print("="*60)
             self._status("Generated (test mode)", MUTED)
 

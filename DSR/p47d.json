@@ -1,0 +1,177 @@
+{
+  "aircraft": "P-47D-30",
+  "display_name": "P-47D Thunderbolt",
+  "delay": 3.0,
+  "bios_module": "P-47D",
+  "aliases": [
+    "P-47D-30bl1",
+    "P-47D-40"
+  ],
+  "controls": [
+    {
+      "id": "cockpit_vent_knb",
+      "label": "Cabin ventilation",
+      "dev": 2,
+      "cmd": 3049,
+      "arg": 129,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "msb_compass",
+      "label": "Compass lighting",
+      "dev": 8,
+      "cmd": 3004,
+      "arg": 195,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "detrola_frequ_sel",
+      "label": "Detrola tuning",
+      "dev": 24,
+      "cmd": 3004,
+      "arg": 137,
+      "enabled": true,
+      "type": "continuous"
+    },
+    {
+      "id": "detrola_vol",
+      "label": "Detrola volume",
+      "dev": 24,
+      "cmd": 3001,
+      "arg": 138,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "oxy_automix",
+      "label": "Oxygen auto-mix",
+      "dev": 31,
+      "cmd": 3003,
+      "arg": 131,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "msb_pitot",
+      "label": "Pitot heat",
+      "dev": 8,
+      "cmd": 3026,
+      "arg": 201,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "rctrl_dim",
+      "label": "Radio dimmer",
+      "dev": 23,
+      "cmd": 3006,
+      "arg": 125,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "1",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "rctrl_vol",
+      "label": "Radio volume",
+      "dev": 23,
+      "cmd": 3015,
+      "arg": 77,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "msb_gunsight",
+      "label": "Sight brightness",
+      "dev": 8,
+      "cmd": 3001,
+      "arg": 194,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

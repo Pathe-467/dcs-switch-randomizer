@@ -1,0 +1,134 @@
+{
+  "aircraft": "F-86F Sabre",
+  "display_name": "F-86F Sabre",
+  "delay": 3.0,
+  "bios_module": "F-86F Sabre",
+  "controls": [
+    {
+      "id": "arc_27_vol",
+      "label": "ARC-27 volume",
+      "dev": 26,
+      "cmd": 3002,
+      "arg": 806,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "arn_6_vol",
+      "label": "ARN-6 volume",
+      "dev": 27,
+      "cmd": 3004,
+      "arg": 802,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "inst_aux_l_brt",
+      "label": "Auxiliary panel lighting",
+      "dev": 17,
+      "cmd": 3003,
+      "arg": 811,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "cpit_air_temp",
+      "label": "Cabin temperature",
+      "dev": 16,
+      "cmd": 3004,
+      "arg": 740,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "console_l_brt",
+      "label": "Console lighting",
+      "dev": 17,
+      "cmd": 3001,
+      "arg": 812,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "inst_pri_l_brt",
+      "label": "Primary panel lighting",
+      "dev": 17,
+      "cmd": 3002,
+      "arg": 813,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "wpn_tone_vol",
+      "label": "Tone volume",
+      "dev": 5,
+      "cmd": 3019,
+      "arg": 821,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

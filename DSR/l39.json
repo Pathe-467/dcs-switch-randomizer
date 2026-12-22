@@ -1,0 +1,261 @@
+{
+  "aircraft": "L-39C",
+  "display_name": "L-39C / ZA",
+  "delay": 3.0,
+  "bios_module": "L-39",
+  "aliases": [
+    "L-39ZA"
+  ],
+  "controls": [
+    {
+      "id": "front_cabin_temp",
+      "label": "Cabin temperature",
+      "dev": 7,
+      "cmd": 3003,
+      "arg": 173,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_helmet_temp",
+      "label": "Helmet temperature",
+      "dev": 7,
+      "cmd": 3013,
+      "arg": 310,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_helm_vent",
+      "label": "Helmet ventilation",
+      "dev": 30,
+      "cmd": 3008,
+      "arg": 307,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "front_inst_lights_con",
+      "label": "Instrument lighting",
+      "dev": 20,
+      "cmd": 3009,
+      "arg": 331,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_spu_vol",
+      "label": "Intercom volume",
+      "dev": 34,
+      "cmd": 3001,
+      "arg": 288,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_radio_squelch",
+      "label": "Radio squelch",
+      "dev": 19,
+      "cmd": 3002,
+      "arg": 286,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "front_radio_vol",
+      "label": "Radio volume",
+      "dev": 34,
+      "cmd": 3002,
+      "arg": 289,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_rkl_bright",
+      "label": "RKL-41 lighting",
+      "dev": 21,
+      "cmd": 3013,
+      "arg": 161,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "front_rkl_vol",
+      "label": "RKL-41 volume",
+      "dev": 21,
+      "cmd": 3001,
+      "arg": 157,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_rsbn_light_knob",
+      "label": "RSBN lighting",
+      "dev": 31,
+      "cmd": 3004,
+      "arg": 181,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "front_rsbn_vol",
+      "label": "RSBN volume",
+      "dev": 31,
+      "cmd": 3005,
+      "arg": 184,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_suit_temp",
+      "label": "Suit temperature",
+      "dev": 7,
+      "cmd": 3005,
+      "arg": 120,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_warn_lights_con",
+      "label": "Warning lamps",
+      "dev": 20,
+      "cmd": 3012,
+      "arg": 202,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

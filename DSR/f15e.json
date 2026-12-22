@@ -1,0 +1,397 @@
+{
+  "aircraft": "F-15ESE",
+  "display_name": "F-15E Strike Eagle",
+  "delay": 3.0,
+  "bios_module": "F-15E",
+  "controls": [
+    {
+      "id": "f_extl_anti_col",
+      "label": "Anti-collision light",
+      "dev": 22,
+      "cmd": 3466,
+      "arg": 466,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "f_vol_caution",
+      "label": "Caution volume",
+      "dev": 59,
+      "cmd": 3501,
+      "arg": 502,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_charts",
+      "label": "Chart light",
+      "dev": 23,
+      "cmd": 3572,
+      "arg": 572,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_compass",
+      "label": "Compass light",
+      "dev": 23,
+      "cmd": 3570,
+      "arg": 570,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "f_intl_console",
+      "label": "Console lighting",
+      "dev": 23,
+      "cmd": 3566,
+      "arg": 566,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_back",
+      "label": "Gauge and UFC backlight",
+      "dev": 23,
+      "cmd": 3568,
+      "arg": 568,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "f_hud_bright",
+      "label": "HUD brightness",
+      "dev": 55,
+      "cmd": 3120,
+      "arg": 120,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_hud_cont",
+      "label": "HUD contrast",
+      "dev": 55,
+      "cmd": 3125,
+      "arg": 125,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_hud_vid_bright",
+      "label": "HUD video brightness",
+      "dev": 55,
+      "cmd": 3124,
+      "arg": 124,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_vol_ils",
+      "label": "ILS volume",
+      "dev": 11,
+      "cmd": 3505,
+      "arg": 506,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_instr",
+      "label": "Instrument lighting",
+      "dev": 23,
+      "cmd": 3567,
+      "arg": 567,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "f_vol_ics",
+      "label": "Intercom volume",
+      "dev": 13,
+      "cmd": 3503,
+      "arg": 504,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_vol_launch",
+      "label": "Launch warning volume",
+      "dev": 59,
+      "cmd": 3502,
+      "arg": 503,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_aice_pitot",
+      "label": "Pitot heat",
+      "dev": 26,
+      "cmd": 3560,
+      "arg": 560,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "f_intl_storm",
+      "label": "Storm lighting",
+      "dev": 23,
+      "cmd": 3574,
+      "arg": 574,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "f_vol_tcn",
+      "label": "TACAN volume",
+      "dev": 10,
+      "cmd": 3506,
+      "arg": 507,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_ufc_lcd_bright",
+      "label": "UFC display brightness",
+      "dev": 56,
+      "cmd": 3017,
+      "arg": 286,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_ufc_com1_vol",
+      "label": "UHF 1 volume",
+      "dev": 56,
+      "cmd": 3013,
+      "arg": 282,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_ufc_com2_vol",
+      "label": "UHF 2 volume",
+      "dev": 56,
+      "cmd": 3014,
+      "arg": 283,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_ufc_com3_vol",
+      "label": "UHF 3 volume",
+      "dev": 56,
+      "cmd": 3015,
+      "arg": 284,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_ufc_com4_vol",
+      "label": "UHF 4 volume",
+      "dev": 56,
+      "cmd": 3016,
+      "arg": 285,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_warn",
+      "label": "Warning lights",
+      "dev": 23,
+      "cmd": 3573,
+      "arg": 573,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "f_vol_wpn",
+      "label": "Weapon audio volume",
+      "dev": 13,
+      "cmd": 3504,
+      "arg": 505,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

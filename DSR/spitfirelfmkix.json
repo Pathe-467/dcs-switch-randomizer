@@ -23,7 +23,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 66
     },
     {
       "id": "canopy_operate",
@@ -45,29 +46,31 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 149
     },
     {
       "id": "carb_air",
-      "label": "Carburettor Air Control Lever",
+      "label": "Carburettor Air Filter",
       "dev": 2,
       "cmd": 3045,
       "enabled": true,
       "type": "discrete",
       "positions": [
         {
-          "label": "COLD",
+          "label": "OFF",
           "delta": 0,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "WARM",
+          "label": "ON",
           "delta": 1,
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 137
     },
     {
       "id": "deicer",
@@ -89,7 +92,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 87
     },
     {
       "id": "droptank_cock",
@@ -111,7 +115,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 98
     },
     {
       "id": "flaps_lever",
@@ -125,15 +130,16 @@
           "label": "UP",
           "delta": 0,
           "is_default": true,
-          "weight": 70
+          "weight": 98
         },
         {
           "label": "DOWN",
           "delta": 1,
           "is_default": false,
-          "weight": 30
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 47
     },
     {
       "id": "fuel_cock",
@@ -147,15 +153,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 80
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 20
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 100
     },
     {
       "id": "fuel_pump",
@@ -169,15 +176,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 75
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 25
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 135
     },
     {
       "id": "gunsight_master",
@@ -199,7 +207,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 80
     },
     {
       "id": "gunsight_tint",
@@ -221,7 +230,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 79
     },
     {
       "id": "id_lamp_down_mode",
@@ -233,23 +243,24 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0.0,
+          "delta": 0.5,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "SLOW",
-          "delta": 0.5,
+          "label": "STEADY",
+          "delta": 0,
           "is_default": false,
           "weight": 15
         },
         {
-          "label": "FAST",
-          "delta": 1.0,
+          "label": "MORSE",
+          "delta": 1,
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 93
     },
     {
       "id": "id_lamp_up_mode",
@@ -261,23 +272,24 @@
       "positions": [
         {
           "label": "OFF",
-          "delta": 0.0,
+          "delta": 0.5,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "SLOW",
-          "delta": 0.5,
+          "label": "STEADY",
+          "delta": 0,
           "is_default": false,
           "weight": 15
         },
         {
-          "label": "FAST",
-          "delta": 1.0,
+          "label": "MORSE",
+          "delta": 1,
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 92
     },
     {
       "id": "iff_cover",
@@ -299,7 +311,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 108
     },
     {
       "id": "iff_type_b",
@@ -321,7 +334,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 106
     },
     {
       "id": "iff_type_d",
@@ -343,7 +357,8 @@
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 107
     },
     {
       "id": "magneto_left",
@@ -357,15 +372,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 85
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 15
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 56
     },
     {
       "id": "magneto_right",
@@ -379,37 +395,39 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 85
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 15
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 57
     },
     {
       "id": "mixture_lever",
       "label": "Mixture Cut-Off Lever",
       "dev": 2,
       "cmd": 3009,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
-          "label": "RICH",
-          "delta": 0,
+          "label": "RUN",
+          "delta": 1,
           "is_default": true,
           "weight": 85
         },
         {
-          "label": "CUT OFF",
-          "delta": 1,
+          "label": "IDLE CUT-OFF",
+          "delta": 0,
           "is_default": false,
           "weight": 15
         }
-      ]
+      ],
+      "arg": 130
     },
     {
       "id": "nav_lights",
@@ -431,7 +449,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 46
     },
     {
       "id": "oil_diluter_cover",
@@ -453,12 +472,13 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 157
     },
     {
       "id": "oxy_valve",
       "label": "Oxygen Valve",
-      "dev": 3,
+      "dev": 20,
       "cmd": 3003,
       "enabled": true,
       "type": "discrete",
@@ -475,7 +495,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 13
     },
     {
       "id": "pitot_heater",
@@ -489,15 +510,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 80
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 20
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 134
     },
     {
       "id": "radiator",
@@ -508,18 +530,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "AUTOMATIC",
+          "label": "AUTO",
           "delta": 0,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "MANUAL",
+          "label": "OPEN",
           "delta": 1,
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 133
     },
     {
       "id": "radiator_test_cover",
@@ -541,7 +564,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 161
     },
     {
       "id": "radio_dimmer",
@@ -563,7 +587,8 @@
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 125
     },
     {
       "id": "radio_mode",
@@ -574,18 +599,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "R/T",
+          "label": "R",
           "delta": 0,
           "is_default": true,
           "weight": 80
         },
         {
-          "label": "R/T+T/R",
+          "label": "REM",
           "delta": 1,
           "is_default": false,
           "weight": 20
         }
-      ]
+      ],
+      "arg": 156
     },
     {
       "id": "radio_transmit_lock",
@@ -599,15 +625,16 @@
           "label": "UNLOCKED",
           "delta": 0,
           "is_default": true,
-          "weight": 85
+          "weight": 99
         },
         {
           "label": "LOCKED",
           "delta": 1,
           "is_default": false,
-          "weight": 15
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 155
     },
     {
       "id": "safety_lever",
@@ -621,15 +648,16 @@
           "label": "SAFE",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "FIRE",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 3
     },
     {
       "id": "side_door",
@@ -651,7 +679,8 @@
           "is_default": false,
           "weight": 25
         }
-      ]
+      ],
+      "arg": 147
     },
     {
       "id": "starter_cover",
@@ -665,15 +694,16 @@
           "label": "CLOSED",
           "delta": 0,
           "is_default": true,
-          "weight": 95
+          "weight": 99
         },
         {
           "label": "OPEN",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 64
     },
     {
       "id": "supercharger_mode",
@@ -684,18 +714,19 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "MS",
+          "label": "AUTO",
           "delta": 0,
           "is_default": true,
           "weight": 70
         },
         {
-          "label": "FS",
+          "label": "M.S.",
           "delta": 1,
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 58
     },
     {
       "id": "supercharger_test_cover",
@@ -717,7 +748,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 159
     },
     {
       "id": "tank_pressurizer",
@@ -731,15 +763,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 70
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 30
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 70
     },
     {
       "id": "uc_blind",
@@ -761,36 +794,38 @@
           "is_default": false,
           "weight": 30
         }
-      ]
+      ],
+      "arg": 50
     },
     {
       "id": "uc_down_cutoff",
-      "label": "U/C Indicator Cut-Off Toggle",
+      "label": "U/C Down Indicator",
       "dev": 2,
       "cmd": 3099,
       "enabled": true,
       "type": "discrete",
       "positions": [
         {
-          "label": "NORMAL",
+          "label": "OFF",
           "delta": 0,
           "is_default": true,
           "weight": 90
         },
         {
-          "label": "CUT OFF",
+          "label": "ON",
           "delta": 1,
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 131
     },
     {
       "id": "undercarriage",
       "label": "Undercarriage Lever",
       "dev": 1,
       "cmd": 3025,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -805,7 +840,8 @@
           "is_default": false,
           "weight": 40
         }
-      ]
+      ],
+      "arg": 148
     },
     {
       "id": "altimeter_knob",
@@ -813,7 +849,15 @@
       "dev": 1,
       "cmd": 3037,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 30,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "compass_ring",
@@ -821,7 +865,8 @@
       "dev": 1,
       "cmd": 3017,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 74
     },
     {
       "id": "di_knob",
@@ -829,7 +874,8 @@
       "dev": 1,
       "cmd": 3041,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 32
     },
     {
       "id": "gunsight_dimmer",
@@ -837,7 +883,15 @@
       "dev": 5,
       "cmd": 3020,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 81,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "gunsight_range",
@@ -845,7 +899,15 @@
       "dev": 5,
       "cmd": 3007,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 77,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "gunsight_span",
@@ -853,7 +915,15 @@
       "dev": 5,
       "cmd": 3010,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 78,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "illumination_lh",
@@ -861,7 +931,15 @@
       "dev": 4,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 60,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "illumination_rh",
@@ -869,23 +947,33 @@
       "dev": 4,
       "cmd": 3004,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 61,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "propeller_pitch",
       "label": "Propeller Pitch Lever",
       "dev": 2,
       "cmd": 3006,
-      "enabled": true,
-      "type": "continuous"
+      "enabled": false,
+      "type": "continuous",
+      "arg": 129
     },
     {
       "id": "throttle",
       "label": "Throttle Lever",
       "dev": 2,
       "cmd": 3003,
-      "enabled": true,
-      "type": "continuous"
+      "enabled": false,
+      "type": "continuous",
+      "arg": 126
     },
     {
       "id": "trim_elevator",
@@ -893,7 +981,22 @@
       "dev": 1,
       "cmd": 3029,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 145,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "trim_rudder",
@@ -901,15 +1004,34 @@
       "dev": 1,
       "cmd": 3044,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 146,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "wheel_brakes",
       "label": "Wheel Brakes",
       "dev": 1,
       "cmd": 3002,
-      "enabled": true,
-      "type": "continuous"
+      "enabled": false,
+      "type": "continuous",
+      "arg": 9
     }
+  ],
+  "aliases": [
+    "SpitfireLFMkIXCW"
   ]
 }

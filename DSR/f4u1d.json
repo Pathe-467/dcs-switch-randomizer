@@ -1,0 +1,178 @@
+{
+  "aircraft": "F4U-1D",
+  "display_name": "F4U-1D Corsair",
+  "delay": 3.0,
+  "bios_module": "F4U-1D",
+  "aliases": [
+    "F4U-1D_CW"
+  ],
+  "controls": [
+    {
+      "id": "receiver_c38_volume_rotary",
+      "label": "C-38 volume",
+      "dev": 8,
+      "cmd": 3602,
+      "arg": 81,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "pilot_distro_chartboard_light_knob",
+      "label": "Chart light",
+      "dev": 11,
+      "cmd": 3749,
+      "arg": 137,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pilot_distro_cockpit_lights_switch",
+      "label": "Cockpit lighting",
+      "dev": 11,
+      "cmd": 3706,
+      "arg": 129,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pilot_distro_left_instrument_board_light_knob",
+      "label": "Left instrument lamp",
+      "dev": 11,
+      "cmd": 3709,
+      "arg": 140,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "interior_panel_lamp_left",
+      "label": "Left lamp color",
+      "dev": 11,
+      "cmd": 3751,
+      "arg": 738,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pilot_distro_left_panel_light_knob",
+      "label": "Left panel lamp",
+      "dev": 11,
+      "cmd": 3707,
+      "arg": 138,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pilot_distro_right_instrument_board_light_knob",
+      "label": "Right instrument lamp",
+      "dev": 11,
+      "cmd": 3710,
+      "arg": 141,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "interior_panel_lamp_right",
+      "label": "Right lamp color",
+      "dev": 11,
+      "cmd": 3752,
+      "arg": 739,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pilot_distro_right_panel_light_knob",
+      "label": "Right panel lamp",
+      "dev": 11,
+      "cmd": 3708,
+      "arg": 139,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "gun_box_light_intensity",
+      "label": "Sight light",
+      "dev": 13,
+      "cmd": 3926,
+      "arg": 115,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

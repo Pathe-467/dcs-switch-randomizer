@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-06-18 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
+> Last updated: 2026-12-22 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
 
 ## What this project is
 
@@ -8,36 +8,53 @@ DCS Switch Randomizer (DSR) is a PyQt5 desktop application that randomizes DCS W
 
 Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit-randomizer` — GitHub redirects the old name, but treat the current name as canonical going forward).
 
-## Current release
+## Development status
 
-**v3.0.1.** Application icon added (build + window/taskbar). A-10C II and MiG-21bis control sets substantially revised (relabeling to match in-sim names, new entries, weight retuning). UH-1H, A-10C II, and MiG-21bis each received at least one confirmed command-ID fix. Full detail in `CHANGELOG.md`.
+The latest published version is **3.0.1**. The workspace contains **3.1.0-dev.7**.
+See [MAPPINGS.md](MAPPINGS.md) for the 15 locally checked and 29 DCS-BIOS profiles.
+For F/A-18C, only HUD Symbology Reject, HUD Video Control and IR Cooling
+changed. F-16C now uses the full stock JSON distribution. F-4E has a single
+IFF 4/3005 and Defog Handle 26/3019. Install/Update recognizes the known
+stock versions and generated settings, preserving hand-edited scripts.
+No development mappings have been confirmed in a running sim.
 
-Key fixes shipped this cycle:
-- A-10C II — UHF Volume corrected to `dev=58, cmd=3008` (was `dev=54, cmd=3011`)
-- MiG-21bis — Radio Channel rebuilt as a 20-position discrete control (was a non-functional `continuous` stub with no `positions`)
-- UH-1H — CB Pressure Torque(N/F) corrected to `cmd=30295` (was `cmd=3095`); `uh1h.lua` regenerated to match
+File operations use installation_files.edit_files to stage an explicit set
+of paths and roll back failed writes. Update, Defaults, Import and Uninstall
+retain snapshots in Scripts/DSR_Backups when existing files change. Never
+remove the installed DSR directory recursively. Run python -B -m unittest
+discover -s tests with PyQt5 and Lupa against disposable Scripts trees.
 
-## Supported aircraft & test status
+The UH-1H pressure torque breaker uses 3095 in this build. Local command
+arithmetic overrides the 30295 constant used in 3.0.1. A-10C II retains
+intercom UHF volume on 58/3008. The classic A-10C has its own VHF AM panel.
+The settings panel and generator use cockpit_policy.py. After binding changes,
+regenerate the matching core.lua guard with python -B tools/build_guards.py.
+Continuous controls default to Random with optional sample_weights. Fixed stores an integer fixed_percent
+and generates a single input over the trusted factory range. See the two
+offline audit tools and regression tests before distributing a test package.
 
-| Aircraft | Status |
-|---|---|
-| F/A-18C Hornet | Thoroughly tested |
-| F-16C Viper | Thoroughly tested |
-| F-5E Tiger II (Remastered) | Thoroughly tested |
-| F-4E Phantom II | Thoroughly tested per README; control files also actively being expanded (see below) |
-| F-14B Tomcat | Thoroughly tested overall; several individual switches still under investigation (see below) |
-| A-10C II Tank Killer | Open for community testing — not yet thoroughly verified |
-| UH-1H Huey | Open for community testing — not yet thoroughly verified |
-| MiG-21bis | Open for community testing — not yet thoroughly verified |
-| Spitfire LF Mk. IX | Open for community testing — not yet thoroughly verified |
+The current software license is GPL-3.0-only. Artwork is covered separately.
+Package Windows builds with tools/package_release.py to include matching
+source, build instructions and third-party notices. PositionDial tracks
+vertical mouse travel in 3-pixel steps. Both windows share style_msgbox.
+
+The list uses an opaque surface under the translucent rows to prevent
+stale text on scroll. Apply, Deactivate and Uninstall edit the marked
+block in the current Export.lua. Never replace newer third-party hooks
+with a stale backup. The offscreen tests include a backing-store comparison.
 
 ## Active investigations
 
-**F-14B Tomcat**
+- F-4E Defog Handle is labelled not simulated in the local module. Confirm
+  physical movement independently before claiming support.
+- F/A-18C Defog Handle retains its positive input samples. The local axis
+  also exposes negative values. Check travel in the cockpit before any change.
+
+**F-14A/B Tomcat** (one shared profile, B(U) separate)
 - HUD De-Clutter: confirmed uncontrollable via `performClickableAction` → should be `"enabled": false`.
 - ANA/ARA-63 Power Switch: controllability still under investigation, not confirmed either way.
 - Temperature knob: controllability still under investigation, not confirmed either way.
-- VDI Display / Landing mode: label/cmd mismatch identified, not yet resolved.
+- VDI Landing Mode now targets 3225. Verify ACL/ILS in the cockpit.
 
 **F-4E Phantom II**
 - Control files in progress, following the alphabetical sort convention (see `skills/dcs_modding.md`).

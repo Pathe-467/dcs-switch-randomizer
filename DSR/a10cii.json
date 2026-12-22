@@ -4,278 +4,6 @@
   "delay": 3.0,
   "controls": [
     {
-      "id": "0025_mhz_selector",
-      "label": "0.025 MHz Selector",
-      "dev": 54,
-      "cmd": 3006,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "POS2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 3
-        },
-        {
-          "label": "POS3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 3
-        }
-      ]
-    },
-    {
-      "id": "01_mhz_selector",
-      "label": "0.1 MHz Selector",
-      "dev": 54,
-      "cmd": 3005,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "5",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "6",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "7",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "8",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "9",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "1_mhz_selector",
-      "label": "1 MHz Selector",
-      "dev": 54,
-      "cmd": 3004,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "5",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "6",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "7",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "8",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "9",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "10_mhz_selector",
-      "label": "10 MHz Selector",
-      "dev": 54,
-      "cmd": 3003,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "5",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "6",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "7",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "8",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 1
-        },
-        {
-          "label": "9",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "id": "100_mhz_selector",
-      "label": "100 MHz Selector",
-      "dev": 54,
-      "cmd": 3002,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "POS2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
-    },
-    {
       "id": "ablestow_adi_localizer_bar",
       "label": "ABLE-STOW ADI Localizer Bar",
       "dev": 46,
@@ -295,7 +23,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 621
     },
     {
       "id": "accelerometer_compass_lights",
@@ -317,7 +46,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 295
     },
     {
       "id": "adi_pitch_trim_knob",
@@ -325,7 +55,22 @@
       "dev": 47,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 22,
+      "values": [
+        -0.5,
+        -0.25,
+        0.0,
+        0.25,
+        0.5
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "adjust_display_brightness",
@@ -333,7 +78,22 @@
       "dev": 5,
       "cmd": 3006,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 367,
+      "values": [
+        0.15,
+        0.325,
+        0.5,
+        0.675,
+        0.85
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "adjust_display_brightness_1",
@@ -341,7 +101,22 @@
       "dev": 4,
       "cmd": 3009,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 359,
+      "values": [
+        0.15,
+        0.325,
+        0.5,
+        0.675,
+        0.85
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "adjust_display_brightness_2",
@@ -349,7 +124,22 @@
       "dev": 29,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 16,
+      "values": [
+        0.15,
+        0.325,
+        0.5,
+        0.675,
+        0.85
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "adjust_rwr_volume",
@@ -357,7 +147,15 @@
       "dev": 5,
       "cmd": 3007,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 368,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "aerial_refueling_slipway_control_lever",
@@ -379,14 +177,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 121
     },
     {
       "id": "aileron_emergency_disengage",
       "label": "Aileron Emergency Disengage",
       "dev": 38,
       "cmd": 3021,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -407,7 +206,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 177
     },
     {
       "id": "aim_switch",
@@ -429,7 +229,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 230
     },
     {
       "id": "aim_volume",
@@ -437,7 +238,15 @@
       "dev": 58,
       "cmd": 3010,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 229,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "air_conditioner",
@@ -457,21 +266,10 @@
           "label": "AUTO",
           "delta": 0.1,
           "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "COLD",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 3
-        },
-        {
-          "label": "HOT",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 3
+          "weight": 10
         }
-      ]
+      ],
+      "arg": 285
     },
     {
       "id": "altimeter_source",
@@ -499,159 +297,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
-    },
-    {
-      "id": "altitude_above_target_1000_ft_a10c",
-      "label": "Altitude Above Target, 1000 ft (A-10C)",
-      "dev": 57,
-      "cmd": 3004,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
-    },
-    {
-      "id": "altitude_above_target_10000_ft_a10c",
-      "label": "Altitude Above Target, 10000 ft",
-      "dev": 57,
-      "cmd": 3003,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
+      ],
+      "arg": 379
     },
     {
       "id": "anti_skid",
@@ -665,7 +312,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3029
         },
         {
           "label": "ON",
@@ -673,7 +321,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 654
     },
     {
       "id": "anticollision_lights",
@@ -687,7 +336,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3011
         },
         {
           "label": "ON",
@@ -695,14 +345,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 289
     },
     {
       "id": "apu_fire_thandle",
       "label": "APU Fire T-Handle",
       "dev": 50,
       "cmd": 3002,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -717,7 +368,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 103
     },
     {
       "id": "apu_generator_onoff",
@@ -731,22 +383,23 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 241
     },
     {
       "id": "apu_onoff",
       "label": "APU On/Off",
       "dev": 37,
       "cmd": 3005,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -761,7 +414,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 126
     },
     {
       "id": "arc210_1_mhz_selector",
@@ -831,7 +485,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 556
     },
     {
       "id": "arc210_10_mhz_selector",
@@ -901,7 +556,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 555
     },
     {
       "id": "arc210_100_khz_selector",
@@ -971,7 +627,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 557
     },
     {
       "id": "arc210_100_mhz_selector",
@@ -1005,7 +662,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 554
     },
     {
       "id": "arc210_25_khz_selector",
@@ -1039,7 +697,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 558
     },
     {
       "id": "arc210_channel_select_knob",
@@ -1047,7 +706,8 @@
       "dev": 55,
       "cmd": 3027,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 552
     },
     {
       "id": "arc210_global_positioning_system_no_function",
@@ -1058,24 +718,21 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "OFF",
+          "label": "UNCHANGED",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
-          "label": "TR",
-          "delta": 0.1,
+          "label": "PRESS",
+          "delta": 1,
           "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "DF",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 5
+          "weight": 10
         }
-      ]
+      ],
+      "release": 0,
+      "arg": 566
     },
     {
       "id": "arc210_lower_fsk",
@@ -1086,24 +743,21 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "POS0",
-          "delta": -1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "POS1",
+          "label": "UNCHANGED",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
-          "label": "POS2",
+          "label": "PRESS",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 10
         }
-      ]
+      ],
+      "release": 0,
+      "arg": 561
     },
     {
       "id": "arc210_master_switch",
@@ -1155,7 +809,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 551
     },
     {
       "id": "arc210_secondary_switch",
@@ -1207,7 +862,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 553
     },
     {
       "id": "arc210_select_receiver_transmitter_no_function",
@@ -1218,30 +874,21 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "FM",
+          "label": "UNCHANGED",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
-          "label": "AM",
-          "delta": 0.1,
+          "label": "PRESS",
+          "delta": 1,
           "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "MAN",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 3
-        },
-        {
-          "label": "PRE",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 3
+          "weight": 10
         }
-      ]
+      ],
+      "release": 0,
+      "arg": 567
     },
     {
       "id": "arc210_upper_fsk",
@@ -1249,14 +896,31 @@
       "dev": 55,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UNCHANGED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90,
+          "skip_command": true
+        },
+        {
+          "label": "PRESS",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "release": 0,
+      "arg": 563
     },
     {
       "id": "arm_ground_safety_override_cover",
       "label": "Arm Ground Safety Override Cover",
       "dev": 12,
       "cmd": 3002,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1271,14 +935,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 709
     },
     {
       "id": "arm_ground_safety_override_switch",
       "label": "Arm Ground Safety Override Switch",
       "dev": 12,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1293,7 +958,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 710
     },
     {
       "id": "audiolight",
@@ -1321,7 +987,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 201
     },
     {
       "id": "autopilot_mode_select_switch",
@@ -1349,7 +1016,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 132
     },
     {
       "id": "auxiliary_instruments_lights",
@@ -1357,7 +1025,15 @@
       "dev": 49,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 293,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "auxiliary_landing_gear_handle",
@@ -1379,14 +1055,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 718
     },
     {
       "id": "auxiliary_landing_gear_handle_lock_button",
       "label": "Auxiliary Landing Gear Handle Lock button",
       "dev": 39,
       "cmd": 3009,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1401,7 +1078,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 722
     },
     {
       "id": "battery_power",
@@ -1415,15 +1093,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 99
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 246
     },
     {
       "id": "bleed_air",
@@ -1445,7 +1124,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 280
     },
     {
       "id": "boost_pumps_left_wing",
@@ -1467,7 +1147,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 110
     },
     {
       "id": "boost_pumps_main_fuselage_left",
@@ -1489,7 +1170,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 112
     },
     {
       "id": "boost_pumps_main_fuselage_right",
@@ -1511,7 +1193,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 113
     },
     {
       "id": "boost_pumps_right_wing",
@@ -1533,7 +1216,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 111
     },
     {
       "id": "crad_switch",
@@ -1561,7 +1245,8 @@
           "is_default": false,
           "weight": 100
         }
-      ]
+      ],
+      "arg": 781
     },
     {
       "id": "canopy_defog",
@@ -1569,7 +1254,15 @@
       "dev": 41,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 277,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "canopy_jettison",
@@ -1591,14 +1284,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 785
     },
     {
       "id": "canopy_jettison_lever_unlock_button",
       "label": "Canopy Jettison Lever Unlock Button",
       "dev": 39,
       "cmd": 3015,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1613,7 +1307,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 786
     },
     {
       "id": "cdu_page_select",
@@ -1647,7 +1342,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 475
     },
     {
       "id": "cdu_power_onoff",
@@ -1669,563 +1365,12 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "code_wheel_1_a10c",
-      "label": "Code Wheel 1 (A-10C)",
-      "dev": 57,
-      "cmd": 3005,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.05,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.15,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.35,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.45,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.55,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.65,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.85,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.95,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
-    },
-    {
-      "id": "code_wheel_2_a10c",
-      "label": "Code Wheel 2 (A-10C)",
-      "dev": 57,
-      "cmd": 3006,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.05,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.15,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.35,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.45,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.55,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.65,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.85,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.95,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
-    },
-    {
-      "id": "code_wheel_3_a10c",
-      "label": "Code Wheel 3 (A-10C)",
-      "dev": 57,
-      "cmd": 3007,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.05,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.15,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.35,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.45,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.55,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.65,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.85,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.95,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
-    },
-    {
-      "id": "code_wheel_4_a10c",
-      "label": "Code Wheel 4 (A-10C)",
-      "dev": 57,
-      "cmd": 3008,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.05,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.15,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.35,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.45,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.55,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.65,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.85,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.95,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
-    },
-    {
-      "id": "console_light",
-      "label": "Console Light",
-      "dev": 49,
-      "cmd": 3006,
-      "enabled": true,
-      "type": "continuous"
+      ],
+      "arg": 476
     },
     {
       "id": "countermeasure_dispenser_disp_left_mouse_off_right_mouse_onmenu",
-      "label": "Countermeasure Dispenser (DISP)",
+      "label": "CMSP Dispenser (DISP)",
       "dev": 4,
       "cmd": 3016,
       "enabled": true,
@@ -2239,16 +1384,96 @@
         },
         {
           "label": "ON",
-          "delta": 1,
+          "delta": 0.1,
           "is_default": false,
-          "weight": 5
+          "weight": 10
+        }
+      ],
+      "arg": 363
+    },
+    {
+      "id": "electronic_countermeasure_jammer_jmr_left_mouse_off_right_mouse_onmenu_no_function",
+      "label": "CMSP Jammer (JMR)",
+      "dev": 4,
+      "cmd": 3012,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
         },
         {
-          "label": "(MENU)",
-          "delta": 2,
+          "label": "ON",
+          "delta": 0.1,
           "is_default": false,
-          "weight": 5
+          "weight": 10
         }
+      ],
+      "arg": 361
+    },
+    {
+      "id": "missile_warning_system_mws_left_mouse_off_right_mouse_onmenu_no_function",
+      "label": "CMSP Missile Warning System (MWS)",
+      "dev": 4,
+      "cmd": 3010,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 360
+    },
+    {
+      "id": "radar_warning_receiver_rwr_left_mouse_off_right_mouse_onmenu",
+      "label": "CMSP Radar Warning Receiver (RWR)",
+      "dev": 4,
+      "cmd": 3014,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 362
+    },
+    {
+      "id": "console_light",
+      "label": "Console Light",
+      "dev": 49,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 297,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
       ]
     },
     {
@@ -2271,7 +1496,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 109
     },
     {
       "id": "daynight_hud_mode",
@@ -2293,7 +1519,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 380
     },
     {
       "id": "daynightoff",
@@ -2321,7 +1548,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 325
     },
     {
       "id": "daynightoff_1",
@@ -2349,7 +1577,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 351
     },
     {
       "id": "delay_switch",
@@ -2371,7 +1600,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 780
     },
     {
       "id": "eac_onoff",
@@ -2385,7 +1615,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3027
         },
         {
           "label": "ON",
@@ -2393,29 +1624,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "egi_hq_tod",
-      "label": "EGI HQ TOD",
-      "dev": 54,
-      "cmd": 3017,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "ON",
-          "delta": 1,
-          "is_default": false,
-          "weight": 10
-        }
-      ]
+      ],
+      "arg": 129
     },
     {
       "id": "egi_power_onoff",
@@ -2437,7 +1647,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 477
     },
     {
       "id": "electpneu",
@@ -2451,56 +1662,33 @@
           "label": "POS0",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "release": 0
         },
         {
           "label": "POS1",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3001,
+          "release": 0
         }
-      ]
-    },
-    {
-      "id": "electronic_countermeasure_jammer_jmr_left_mouse_off_right_mouse_onmenu_no_function",
-      "label": "Electronic Countermeasure Jammer (JMR) NF",
-      "dev": 4,
-      "cmd": 3012,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "ON",
-          "delta": 1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "(MENU)",
-          "delta": 2,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
+      ],
+      "arg": 60
     },
     {
       "id": "elevator_emergency_disengage",
       "label": "Elevator Emergency Disengage",
       "dev": 38,
       "cmd": 3022,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2521,14 +1709,15 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 180
     },
     {
       "id": "emergency_brake",
       "label": "Emergency Brake",
       "dev": 38,
       "cmd": 3030,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2543,7 +1732,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 772
     },
     {
       "id": "emergency_flood_light",
@@ -2565,7 +1755,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 243
     },
     {
       "id": "engine_instruments_lights",
@@ -2573,14 +1764,22 @@
       "dev": 49,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 290,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "engine_operate_left",
       "label": "Engine Operate Left",
       "dev": 37,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2599,16 +1798,19 @@
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3007,
+          "release": 0
         }
-      ]
+      ],
+      "arg": 124
     },
     {
       "id": "engine_operate_right",
       "label": "Engine Operate Right",
       "dev": 37,
       "cmd": 3004,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2627,9 +1829,12 @@
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3008,
+          "release": 0
         }
-      ]
+      ],
+      "arg": 125
     },
     {
       "id": "extend_boarding_ladder_cover",
@@ -2651,7 +1856,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 787
     },
     {
       "id": "external_fuselage_tank_boost_pump",
@@ -2673,7 +1879,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 107
     },
     {
       "id": "external_wing_tanks_boost_pumps",
@@ -2695,14 +1902,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 106
     },
     {
       "id": "fire_extinguishing_agent_discharge",
       "label": "Fire Extinguishing Agent Discharge",
       "dev": 50,
       "cmd": 3004,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2723,7 +1931,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 105
     },
     {
       "id": "flap_setting",
@@ -2736,29 +1945,30 @@
         {
           "label": "DN",
           "delta": 0,
-          "is_default": true,
-          "weight": 90
+          "is_default": false,
+          "weight": 2
         },
         {
           "label": "MVR",
           "delta": 0.5,
           "is_default": false,
-          "weight": 5
+          "weight": 3
         },
         {
           "label": "UP",
           "delta": 1,
-          "is_default": false,
-          "weight": 5
+          "is_default": true,
+          "weight": 95
         }
-      ]
+      ],
+      "arg": 773
     },
     {
       "id": "flaps_emergency_retract",
       "label": "Flaps Emergency Retract",
       "dev": 38,
       "cmd": 3023,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2773,7 +1983,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 183
     },
     {
       "id": "flight_instruments_lights",
@@ -2781,7 +1992,15 @@
       "dev": 49,
       "cmd": 3002,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 292,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "flood_light",
@@ -2789,7 +2008,15 @@
       "dev": 49,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 296,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "flow_level_control",
@@ -2797,7 +2024,15 @@
       "dev": 41,
       "cmd": 3009,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 284,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "fm_switch",
@@ -2819,7 +2054,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 224
     },
     {
       "id": "fm_volume",
@@ -2827,7 +2063,15 @@
       "dev": 58,
       "cmd": 3004,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 223,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "formation_lights",
@@ -2835,96 +2079,14 @@
       "dev": 49,
       "cmd": 3009,
       "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "frequency_mode_dial",
-      "label": "Frequency Mode Dial",
-      "dev": 54,
-      "cmd": 3007,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "MNL",
-          "delta": 0.0,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "PRESET",
-          "delta": 0.1,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "GRD",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
-    },
-    {
-      "id": "frequency_mode_dial_1",
-      "label": "Frequency Mode Dial",
-      "dev": 56,
-      "cmd": 3003,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "TR",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "DF",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
-    },
-    {
-      "id": "frequency_selection_dial",
-      "label": "Frequency Selection Dial",
-      "dev": 56,
-      "cmd": 3004,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "FM",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "AM",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "MAN",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 3
-        },
-        {
-          "label": "PRE",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 3
-        }
+      "type": "continuous",
+      "arg": 288,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
       ]
     },
     {
@@ -2965,7 +2127,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 645
     },
     {
       "id": "full_switch",
@@ -3011,7 +2174,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 782
     },
     {
       "id": "function_control_toggle_switch",
@@ -3039,41 +2203,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
-    },
-    {
-      "id": "function_dial",
-      "label": "Function Dial",
-      "dev": 54,
-      "cmd": 3008,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "MAIN",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "BOTH",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 3
-        },
-        {
-          "label": "ADF",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 3
-        }
-      ]
+      ],
+      "arg": 789
     },
     {
       "id": "gun_arm_mode",
@@ -3087,21 +2218,22 @@
           "label": "GUNARM",
           "delta": 0.0,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         },
         {
           "label": "SAFE",
           "delta": 0.1,
           "is_default": true,
-          "weight": 90
+          "weight": 98
         },
         {
           "label": "ARM",
           "delta": 0.2,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 376
     },
     {
       "id": "hars_heading",
@@ -3109,7 +2241,8 @@
       "dev": 44,
       "cmd": 3007,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 268
     },
     {
       "id": "hars_latitude_dial",
@@ -3117,7 +2250,15 @@
       "dev": 44,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 271,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "hars_mag_var",
@@ -3145,7 +2286,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 272
     },
     {
       "id": "hars_ns_toggle_switch",
@@ -3167,7 +2309,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 273
     },
     {
       "id": "hars_slavedg_mode",
@@ -3189,7 +2332,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 270
     },
     {
       "id": "harssas_overridenorm",
@@ -3211,7 +2355,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 196
     },
     {
       "id": "hide_stick_toggle",
@@ -3233,7 +2378,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 999
     },
     {
       "id": "hm_switch",
@@ -3255,7 +2401,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 237
     },
     {
       "id": "iff_antenna_switch",
@@ -3283,7 +2430,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 706
     },
     {
       "id": "iff_onout",
@@ -3305,7 +2453,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 208
     },
     {
       "id": "iff_reply_dim",
@@ -3313,7 +2462,15 @@
       "dev": 43,
       "cmd": 3020,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 900,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "iff_switch",
@@ -3335,7 +2492,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 232
     },
     {
       "id": "iff_volume",
@@ -3343,7 +2501,15 @@
       "dev": 58,
       "cmd": 3012,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 231,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "ils_power",
@@ -3365,7 +2531,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 247
     },
     {
       "id": "ils_switch",
@@ -3387,7 +2554,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 234
     },
     {
       "id": "ils_volume",
@@ -3395,15 +2563,15 @@
       "dev": 53,
       "cmd": 3004,
       "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "ils_volume_1",
-      "label": "ILS Volume",
-      "dev": 58,
-      "cmd": 3014,
-      "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 250,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "int_switch",
@@ -3425,7 +2593,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 222
     },
     {
       "id": "int_volume",
@@ -3433,7 +2602,31 @@
       "dev": 58,
       "cmd": 3002,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 221,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ils_volume_1",
+      "label": "Intercom ILS Volume",
+      "dev": 58,
+      "cmd": 3014,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 233,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "intercom_volume",
@@ -3441,14 +2634,22 @@
       "dev": 58,
       "cmd": 3018,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 238,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "internal_canopy_actuator_disengage_lever",
       "label": "Internal canopy actuator disengage lever",
       "dev": 39,
       "cmd": 3013,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -3463,7 +2664,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 777
     },
     {
       "id": "inverter_switch",
@@ -3477,7 +2679,8 @@
           "label": "TEST",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "release": 0
         },
         {
           "label": "OFF",
@@ -3489,16 +2692,18 @@
           "label": "STBY",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3002
         }
-      ]
+      ],
+      "arg": 242
     },
     {
       "id": "jettison_countermeasures",
       "label": "Jettison Countermeasures",
       "dev": 4,
       "cmd": 3008,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -3513,7 +2718,8 @@
           "is_default": true,
           "weight": 90
         }
-      ]
+      ],
+      "arg": 358
     },
     {
       "id": "jtrs_datalink_onoff",
@@ -3535,7 +2741,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 383
     },
     {
       "id": "land_taxi_lights",
@@ -3563,14 +2770,15 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 655
     },
     {
       "id": "landing_gear_lever",
       "label": "Landing Gear Lever",
       "dev": 39,
       "cmd": 3001,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -3585,7 +2793,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 716
     },
     {
       "id": "laser_arm",
@@ -3599,21 +2808,22 @@
           "label": "TRAIN",
           "delta": 0.0,
           "is_default": false,
-          "weight": 5
+          "weight": 2
         },
         {
           "label": "SAFE",
           "delta": 0.1,
           "is_default": true,
-          "weight": 90
+          "weight": 97
         },
         {
           "label": "ARM",
           "delta": 0.2,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 377
     },
     {
       "id": "left_ac_generator_power",
@@ -3635,14 +2845,15 @@
           "is_default": false,
           "weight": 100
         }
-      ]
+      ],
+      "arg": 244
     },
     {
       "id": "left_engine_fire_thandle",
       "label": "Left Engine Fire T-Handle",
       "dev": 50,
       "cmd": 3001,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -3657,14 +2868,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 102
     },
     {
       "id": "left_engine_fuel_flow_control",
       "label": "Left Engine Fuel Flow Control",
       "dev": 37,
       "cmd": 3001,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -3679,29 +2891,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "load_button_cover",
-      "label": "Load Button Cover",
-      "dev": 54,
-      "cmd": 3014,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "ON",
-          "delta": 1,
-          "is_default": false,
-          "weight": 10
-        }
-      ]
+      ],
+      "arg": 122
     },
     {
       "id": "main_air_supply",
@@ -3723,7 +2914,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 283
     },
     {
       "id": "manual_reversion_flight_control_system_mrfcs",
@@ -3745,7 +2937,8 @@
           "is_default": true,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 184
     },
     {
       "id": "master",
@@ -3785,7 +2978,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 200
     },
     {
       "id": "master_arm",
@@ -3799,21 +2993,22 @@
           "label": "TRAIN",
           "delta": 0.0,
           "is_default": false,
-          "weight": 5
+          "weight": 2
         },
         {
           "label": "SAFE",
           "delta": 0.1,
           "is_default": true,
-          "weight": 90
+          "weight": 97
         },
         {
           "label": "ARM",
           "delta": 0.2,
           "is_default": false,
-          "weight": 5
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 375
     },
     {
       "id": "master_cms_mode_select",
@@ -3824,64 +3019,37 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "POS0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "POS2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "POS3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "POS4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 2
-        }
-      ]
-    },
-    {
-      "id": "missile_warning_system_mws_left_mouse_off_right_mouse_onmenu_no_function",
-      "label": "Missile Warning System (MWS) NF",
-      "dev": 4,
-      "cmd": 3010,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
           "label": "OFF",
           "delta": 0,
           "is_default": true,
           "weight": 90
         },
         {
-          "label": "ON",
-          "delta": 1,
+          "label": "STBY",
+          "delta": 0.1,
           "is_default": false,
-          "weight": 5
+          "weight": 4
         },
         {
-          "label": "(MENU)",
-          "delta": 2,
+          "label": "MAN",
+          "delta": 0.2,
           "is_default": false,
-          "weight": 5
+          "weight": 2
+        },
+        {
+          "label": "SEMI",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "AUTO",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 364
     },
     {
       "id": "mode_dial",
@@ -3921,7 +3089,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 262
     },
     {
       "id": "mode_switch",
@@ -3949,7 +3118,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 783
     },
     {
       "id": "mode1wheel1",
@@ -4007,7 +3177,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 209
     },
     {
       "id": "mode1wheel2",
@@ -4041,7 +3212,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 210
     },
     {
       "id": "mode3awheel1",
@@ -4099,7 +3271,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 211
     },
     {
       "id": "mode3awheel2",
@@ -4157,7 +3330,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 212
     },
     {
       "id": "mode3awheel3",
@@ -4215,7 +3389,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 213
     },
     {
       "id": "mode3awheel4",
@@ -4273,7 +3448,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 214
     },
     {
       "id": "monitor_test_leftright",
@@ -4287,21 +3463,26 @@
           "label": "POS0",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "release": 0
         },
         {
           "label": "POS1",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3033,
+          "release": 0
         }
-      ]
+      ],
+      "arg": 189
     },
     {
       "id": "nightvision_lights",
@@ -4329,7 +3510,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 194
     },
     {
       "id": "normstandby_hud_mode",
@@ -4351,7 +3533,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 381
     },
     {
       "id": "nose_illumination",
@@ -4373,7 +3556,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 291
     },
     {
       "id": "oxygen_flow_emergencynormaltest_mask",
@@ -4384,24 +3568,27 @@
       "type": "discrete",
       "positions": [
         {
-          "label": "Emergency",
+          "label": "Test",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 1,
+          "release": 0
         },
         {
           "label": "Normal",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 98
         },
         {
-          "label": "Test",
+          "label": "Emergency",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 1,
+          "cmd": 3003
         }
-      ]
+      ],
+      "arg": 601
     },
     {
       "id": "oxygen_normal100",
@@ -4423,7 +3610,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 602
     },
     {
       "id": "oxygen_supply_onoff",
@@ -4445,7 +3633,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 603
     },
     {
       "id": "peak_volume",
@@ -4453,7 +3642,15 @@
       "dev": 52,
       "cmd": 3002,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 705,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "pitch_sas_engage_left",
@@ -4467,7 +3664,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3008
         },
         {
           "label": "ENGAGE",
@@ -4475,7 +3673,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 187
     },
     {
       "id": "pitch_sas_engage_right",
@@ -4489,7 +3688,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3010
         },
         {
           "label": "ENGAGE",
@@ -4497,14 +3697,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 188
     },
     {
       "id": "pitchroll_trim_normemergency_override",
       "label": "Pitch/Roll Trim Norm/Emergency Override",
       "dev": 38,
       "cmd": 3016,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -4519,7 +3720,8 @@
           "is_default": true,
           "weight": 90
         }
-      ]
+      ],
+      "arg": 175
     },
     {
       "id": "pitot_heater",
@@ -4533,15 +3735,16 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 98
         },
         {
           "label": "ON",
           "delta": 1,
           "is_default": false,
-          "weight": 10
+          "weight": 2
         }
-      ]
+      ],
+      "arg": 279
     },
     {
       "id": "position_lights_flashoffsteady",
@@ -4569,7 +3772,8 @@
           "is_default": false,
           "weight": 100
         }
-      ]
+      ],
+      "arg": 287
     },
     {
       "id": "power_switch",
@@ -4591,143 +3795,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "preset_channel_selector",
-      "label": "Preset Channel Selector",
-      "dev": 54,
-      "cmd": 3001,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.05,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.15,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.25,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.35,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.45,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 0.5,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "1",
-          "delta": 0.55,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "2",
-          "delta": 0.6,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "3",
-          "delta": 0.65,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "4",
-          "delta": 0.7,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "5",
-          "delta": 0.75,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "6",
-          "delta": 0.8,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "7",
-          "delta": 0.85,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "8",
-          "delta": 0.9,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "9",
-          "delta": 0.95,
-          "is_default": false,
-          "weight": 0
-        },
-        {
-          "label": "0",
-          "delta": 1,
-          "is_default": false,
-          "weight": 100
-        }
-      ]
+      ],
+      "arg": 784
     },
     {
       "id": "radar_altimeter_normaldisabled",
@@ -4749,35 +3818,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "radar_warning_receiver_rwr_left_mouse_off_right_mouse_onmenu",
-      "label": "Radar Warning Receiver (RWR)",
-      "dev": 4,
-      "cmd": 3014,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "ON",
-          "delta": 1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "(MENU)",
-          "delta": 2,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
+      ],
+      "arg": 130
     },
     {
       "id": "refuel_status_indexer_lights",
@@ -4785,7 +3827,15 @@
       "dev": 49,
       "cmd": 3015,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 193,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "refueling_lighting_dial",
@@ -4793,7 +3843,15 @@
       "dev": 49,
       "cmd": 3018,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 116,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "right_ac_generator_power",
@@ -4815,14 +3873,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 245
     },
     {
       "id": "right_engine_fire_thandle",
       "label": "Right Engine Fire T-Handle",
       "dev": 50,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -4837,14 +3896,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 104
     },
     {
       "id": "right_engine_fuel_flow_control",
       "label": "Right Engine Fuel Flow Control",
       "dev": 37,
       "cmd": 3002,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -4859,7 +3919,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 123
     },
     {
       "id": "sai_pitch_trim",
@@ -4867,7 +3928,22 @@
       "dev": 48,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 66,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "scorpion_hmcs_power",
@@ -4895,7 +3971,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 550
     },
     {
       "id": "seat_adjust",
@@ -4909,28 +3986,33 @@
           "label": "POS0",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "release": 0
         },
         {
           "label": "POS1",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3005,
+          "release": 0
         }
-      ]
+      ],
+      "arg": 770
     },
     {
       "id": "seat_arm_handle",
       "label": "Seat Arm Handle",
       "dev": 39,
       "cmd": 3010,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -4945,7 +4027,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 733
     },
     {
       "id": "selector_switch",
@@ -4985,7 +4068,8 @@
           "is_default": false,
           "weight": 0
         }
-      ]
+      ],
+      "arg": 239
     },
     {
       "id": "set_pressure",
@@ -4993,7 +4077,15 @@
       "dev": 35,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 62,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "signal_amplifier_normoverride",
@@ -5015,7 +4107,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 114
     },
     {
       "id": "signal_lights",
@@ -5037,7 +4130,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 294
     },
     {
       "id": "signal_volume",
@@ -5045,34 +4139,14 @@
       "dev": 74,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "slant_range_under_5_5_10_a10c",
-      "label": "Slant Range UNDER 5 - 5 - 10 (A-10C)",
-      "dev": 57,
-      "cmd": 3002,
-      "enabled": false,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "5",
-          "delta": -1,
-          "is_default": false,
-          "weight": 100
-        },
-        {
-          "label": "5",
-          "delta": 0,
-          "is_default": true,
-          "weight": 100
-        },
-        {
-          "label": "10 (A-10C)",
-          "delta": 1,
-          "is_default": false,
-          "weight": 0
-        }
+      "type": "continuous",
+      "arg": 261,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -5080,7 +4154,7 @@
       "label": "Speed Brake Emergency Retract",
       "dev": 38,
       "cmd": 3015,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -5095,57 +4169,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
-    },
-    {
-      "id": "squelch",
-      "label": "Squelch",
-      "dev": 54,
-      "cmd": 3010,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "OFF",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "ON",
-          "delta": 1,
-          "is_default": false,
-          "weight": 10
-        }
-      ]
-    },
-    {
-      "id": "squelch_tone",
-      "label": "Squelch / TONE",
-      "dev": 56,
-      "cmd": 3007,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": -1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "POS1",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS2",
-          "delta": 1,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
+      ],
+      "arg": 174
     },
     {
       "id": "stall_volume",
@@ -5153,34 +4178,14 @@
       "dev": 52,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "ttone_button",
-      "label": "T-Tone Button",
-      "dev": 54,
-      "cmd": 3009,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": -1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "POS1",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS2",
-          "delta": 1,
-          "is_default": false,
-          "weight": 5
-        }
+      "type": "continuous",
+      "arg": 704,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -5203,7 +4208,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 258
     },
     {
       "id": "tank_gate",
@@ -5225,7 +4231,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 108
     },
     {
       "id": "targeting_pod_power_onoff",
@@ -5247,7 +4254,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 378
     },
     {
       "id": "tcn_switch",
@@ -5269,7 +4277,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 236
     },
     {
       "id": "tcn_volume",
@@ -5277,7 +4286,15 @@
       "dev": 58,
       "cmd": 3016,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 235,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "temp_level_control",
@@ -5285,7 +4302,15 @@
       "dev": 41,
       "cmd": 3013,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 286,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "temperaturepressure_control",
@@ -5313,7 +4338,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 282
     },
     {
       "id": "test_reply_dim",
@@ -5321,7 +4347,15 @@
       "dev": 43,
       "cmd": 3021,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 901,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "throttle_friction_control",
@@ -5329,74 +4363,14 @@
       "dev": 37,
       "cmd": 3006,
       "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "tisl_aux_switch_a10c",
-      "label": "TISL AUX Switch (A-10C)",
-      "dev": 57,
-      "cmd": 3009,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": -1,
-          "is_default": false,
-          "weight": 5
-        },
-        {
-          "label": "POS1",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS2",
-          "delta": 1,
-          "is_default": false,
-          "weight": 5
-        }
-      ]
-    },
-    {
-      "id": "tisl_mode_a10c",
-      "label": "TISL Mode (A-10C)",
-      "dev": 57,
-      "cmd": 3001,
-      "enabled": true,
-      "type": "discrete",
-      "positions": [
-        {
-          "label": "POS0",
-          "delta": 0,
-          "is_default": true,
-          "weight": 90
-        },
-        {
-          "label": "POS1",
-          "delta": 0.1,
-          "is_default": false,
-          "weight": 4
-        },
-        {
-          "label": "POS2",
-          "delta": 0.2,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "POS3",
-          "delta": 0.3,
-          "is_default": false,
-          "weight": 2
-        },
-        {
-          "label": "POS4",
-          "delta": 0.4,
-          "is_default": false,
-          "weight": 2
-        }
+      "type": "continuous",
+      "arg": 128,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -5419,7 +4393,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 719
     },
     {
       "id": "toggle_steerpoint",
@@ -5433,21 +4408,26 @@
           "label": "POS0",
           "delta": -1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "release": 0
         },
         {
           "label": "POS1",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "skip_command": true
         },
         {
           "label": "POS2",
           "delta": 1,
           "is_default": false,
-          "weight": 5
+          "weight": 5,
+          "cmd": 3002,
+          "release": 0
         }
-      ]
+      ],
+      "arg": 474
     },
     {
       "id": "turn_onoff_cicu",
@@ -5469,7 +4449,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 382
     },
     {
       "id": "turn_onofftest_iffcc",
@@ -5497,11 +4478,289 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 384
+    },
+    {
+      "id": "0025_mhz_selector",
+      "label": "UHF 0.025 MHz Selector",
+      "dev": 54,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "POS0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "POS1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "POS2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "POS3",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 3
+        }
+      ],
+      "arg": 166
+    },
+    {
+      "id": "01_mhz_selector",
+      "label": "UHF 0.1 MHz Selector",
+      "dev": 54,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "4",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "5",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "6",
+          "delta": 0.6,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "7",
+          "delta": 0.7,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "8",
+          "delta": 0.8,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "9",
+          "delta": 0.9,
+          "is_default": false,
+          "weight": 1
+        }
+      ],
+      "arg": 165
+    },
+    {
+      "id": "1_mhz_selector",
+      "label": "UHF 1 MHz Selector",
+      "dev": 54,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "4",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "5",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "6",
+          "delta": 0.6,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "7",
+          "delta": 0.7,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "8",
+          "delta": 0.8,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "9",
+          "delta": 0.9,
+          "is_default": false,
+          "weight": 1
+        }
+      ],
+      "arg": 164
+    },
+    {
+      "id": "10_mhz_selector",
+      "label": "UHF 10 MHz Selector",
+      "dev": 54,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "4",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "5",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "6",
+          "delta": 0.6,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "7",
+          "delta": 0.7,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "8",
+          "delta": 0.8,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "9",
+          "delta": 0.9,
+          "is_default": false,
+          "weight": 1
+        }
+      ],
+      "arg": 163
+    },
+    {
+      "id": "100_mhz_selector",
+      "label": "UHF 100 MHz Selector",
+      "dev": 54,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "POS0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "POS1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "POS2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 5
+        }
+      ],
+      "arg": 162
     },
     {
       "id": "uhf_antenna_switch",
-      "label": "UHF antenna switch",
+      "label": "UHF Antenna Switch",
       "dev": 54,
       "cmd": 3016,
       "enabled": true,
@@ -5525,7 +4784,272 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 707
+    },
+    {
+      "id": "egi_hq_tod",
+      "label": "UHF EGI HQ TOD",
+      "dev": 54,
+      "cmd": 3017,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 708
+    },
+    {
+      "id": "frequency_mode_dial",
+      "label": "UHF Frequency Mode Dial",
+      "dev": 54,
+      "cmd": 3007,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "MNL",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "PRESET",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "GRD",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 5
+        }
+      ],
+      "arg": 167
+    },
+    {
+      "id": "function_dial",
+      "label": "UHF Function Dial",
+      "dev": 54,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "MAIN",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "BOTH",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "ADF",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 3
+        }
+      ],
+      "arg": 168
+    },
+    {
+      "id": "load_button_cover",
+      "label": "UHF Load Button Cover",
+      "dev": 54,
+      "cmd": 3014,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 734
+    },
+    {
+      "id": "preset_channel_selector",
+      "label": "UHF Preset Channel Selector",
+      "dev": 54,
+      "cmd": 3001,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "1",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 100
+        },
+        {
+          "label": "2",
+          "delta": 0.05,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "3",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "4",
+          "delta": 0.15,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "5",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "6",
+          "delta": 0.25,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "7",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "8",
+          "delta": 0.35,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "9",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "10",
+          "delta": 0.45,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "11",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "12",
+          "delta": 0.55,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "13",
+          "delta": 0.6,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "14",
+          "delta": 0.65,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "delta": 0.7,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "16",
+          "delta": 0.75,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "17",
+          "delta": 0.8,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "18",
+          "delta": 0.85,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "19",
+          "delta": 0.9,
+          "is_default": false,
+          "weight": 0
+        },
+        {
+          "label": "20",
+          "delta": 0.95,
+          "is_default": false,
+          "weight": 0
+        }
+      ],
+      "arg": 161
+    },
+    {
+      "id": "squelch",
+      "label": "UHF Squelch",
+      "dev": 54,
+      "cmd": 3010,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 170
     },
     {
       "id": "uhf_switch",
@@ -5547,7 +5071,41 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 228
+    },
+    {
+      "id": "ttone_button",
+      "label": "UHF T-Tone Button",
+      "dev": 54,
+      "cmd": 3009,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "POS0",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5,
+          "release": 0
+        },
+        {
+          "label": "POS1",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90,
+          "skip_command": true
+        },
+        {
+          "label": "POS2",
+          "delta": 1,
+          "is_default": false,
+          "weight": 5,
+          "cmd": 3009,
+          "release": 0
+        }
+      ],
+      "arg": 169
     },
     {
       "id": "uhf_volume",
@@ -5555,7 +5113,31 @@
       "dev": 58,
       "cmd": 3008,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 227,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "UHF Volume",
+      "dev": 54,
+      "cmd": 3011,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 171,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "use_steerpoint_from_active_flight_plan",
@@ -5583,6 +5165,118 @@
           "is_default": false,
           "weight": 5
         }
+      ],
+      "arg": 473
+    },
+    {
+      "id": "frequency_mode_dial_1",
+      "label": "VHF FM Frequency Mode Dial",
+      "dev": 56,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "TR",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "DF",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 5
+        }
+      ],
+      "arg": 152
+    },
+    {
+      "id": "frequency_selection_dial",
+      "label": "VHF FM Frequency Selection Dial",
+      "dev": 56,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "EMER FM",
+          "delta": 0,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "EMER AM",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "MAN",
+          "delta": 0.2,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "PRE",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 149
+    },
+    {
+      "id": "squelch_tone",
+      "label": "VHF FM Squelch / TONE",
+      "dev": 56,
+      "cmd": 3007,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "POS0",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "POS1",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "POS2",
+          "delta": 1,
+          "is_default": false,
+          "weight": 5,
+          "cmd": 3008,
+          "release": 0
+        }
+      ],
+      "arg": 148
+    },
+    {
+      "id": "volume_1",
+      "label": "VHF FM Volume",
+      "dev": 56,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 147,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -5605,7 +5299,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 226
     },
     {
       "id": "vhf_volume",
@@ -5613,7 +5308,15 @@
       "dev": 58,
       "cmd": 3006,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 225,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "video_selector_toggle_switch_na",
@@ -5641,23 +5344,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
-    },
-    {
-      "id": "volume",
-      "label": "Volume",
-      "dev": 54,
-      "cmd": 3011,
-      "enabled": true,
-      "type": "continuous"
-    },
-    {
-      "id": "volume_1",
-      "label": "Volume",
-      "dev": 56,
-      "cmd": 3005,
-      "enabled": true,
-      "type": "continuous"
+      ],
+      "arg": 790
     },
     {
       "id": "weapon_station_lights_no_function",
@@ -5665,7 +5353,15 @@
       "dev": 49,
       "cmd": 3016,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 195,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "windshield_defogdeice",
@@ -5687,7 +5383,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 276
     },
     {
       "id": "windshield_rain_removalwash",
@@ -5715,7 +5412,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 278
     },
     {
       "id": "yaw_sas_engage_left",
@@ -5729,7 +5427,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3004
         },
         {
           "label": "ENGAGE",
@@ -5737,7 +5436,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 185
     },
     {
       "id": "yaw_sas_engage_right",
@@ -5751,7 +5451,8 @@
           "label": "OFF",
           "delta": 0,
           "is_default": true,
-          "weight": 90
+          "weight": 90,
+          "cmd": 3006
         },
         {
           "label": "ENGAGE",
@@ -5759,7 +5460,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 186
     },
     {
       "id": "yaw_trim",
@@ -5767,14 +5469,29 @@
       "dev": 38,
       "cmd": 3013,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 192,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "zeroise_cover",
       "label": "Zeroise Cover",
       "dev": 69,
       "cmd": 3001,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -5789,14 +5506,15 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 778
     },
     {
       "id": "zeroise_switch",
       "label": "Zeroise Switch",
       "dev": 69,
       "cmd": 3002,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -5811,7 +5529,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 779
     }
   ]
 }

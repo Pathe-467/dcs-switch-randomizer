@@ -1,16 +1,22 @@
-# dcs-switch-randomizer-qt.py v3.0.1
+# dcs-switch-randomizer-qt.py v3.1.0-dev.7
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
 import sys, os, shutil, json
+from math import cos, radians, sin
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from installation_files import check_path, edit_files
+from aircraft_settings import DragBar, SCROLL_AREA_STYLE, generate_lua, merge_preferences, stage_profile, style_msgbox
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QFrame, QSizePolicy,
     QFileDialog, QMessageBox, QProgressBar, QToolButton,
-    QDialog, QCheckBox
+    QDialog, QCheckBox, QScrollArea, QProxyStyle, QStyle
 )
-from PyQt5.QtCore import Qt, QPoint, QPropertyAnimation, QEasingCurve, QTimer
-from PyQt5.QtGui import QColor, QFont, QPainter, QPixmap, QIcon
+from PyQt5.QtCore import Qt, QPropertyAnimation, QEasingCurve, QTimer
+from PyQt5.QtGui import QColor, QFont, QPainter, QPixmap, QIcon, QPainterPath
 
 # ── DPI awareness ─────────────────────────────────────────────────────────────
 try:
@@ -21,21 +27,61 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.0.1"  # [6] v3.0.1
+APP_VERSION_FALLBACK = "3.1.0-dev.7"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
     ("F-16C Viper",        "f16c"),
     ("F-5E (Remastered)",      "f5e"),
     ("F-4E Phantom II",    "f4e"),
-    ("F-14B Tomcat",       "f14b"),
+    ("F-14A/B",            "f14b"),
+    ("F-14B(U)",           "f14bu"),
     ("A-10C II",           "a10cii"),
     ("UH-1H Huey",         "uh1h"),
-    ("MiG-21bis",          "mig21bis"),   
-    ("Spitfire LF Mk. IX", "spitfirelfmkix"),
+    ("MiG-21bis",          "mig21bis"),
+    ("Spitfire LF Mk. IX / CW", "spitfirelfmkix"),
+    ("A-10C Warthog",      "a10c"),
+    ("AJS 37 Viggen",      "ajs37"),
+    ("MiG-29 Fulcrum",     "mig29"),
+    ("F-100D Super Sabre", "f100d"),
+    ("TF-51D Mustang",     "tf51d"),
+    # Additional profiles from published cockpit mappings.
+    ("AH-64D Apache", "ah64d"),
+    ("Bf 109 K-4", "bf109k4"),
+    ("C-101CC / EB", "c101"),
+    ("C-130J-30", "c130j"),
+    ("CH-47F Chinook", "ch47f"),
+    ("Christen Eagle II", "ceii"),
+    ("F-15E Strike Eagle", "f15e"),
+    ("F-86F Sabre", "f86f"),
+    ("F4U-1D Corsair", "f4u1d"),
+    ("Fw 190 A-8", "fw190a8"),
+    ("Fw 190 D-9", "fw190d9"),
+    ("I-16", "i16"),
+    ("JF-17 Thunder", "jf17"),
+    ("Ka-50 / Ka-50 III", "ka50"),
+    ("L-39C / ZA", "l39"),
+    ("La-7", "la7"),
+    ("M-2000C", "m2000c"),
+    ("MB-339A / PAN", "mb339"),
+    ("Mi-24P Hind", "mi24p"),
+    ("Mi-8MTV2", "mi8mt"),
+    ("MiG-15bis", "mig15bis"),
+    ("MiG-19P", "mig19p"),
+    ("Mirage F1", "miragef1"),
+    ("Mosquito FB Mk. VI", "mosquito"),
+    ("OH-58D Kiowa Warrior", "oh58d"),
+    ("P-47D Thunderbolt", "p47d"),
+    ("P-51D Mustang", "p51d"),
+    ("SA342 Gazelle", "sa342"),
+    ("Yak-52", "yak52"),
 ]
 
+PROFILE_KEYS = [key for _, key in AIRCRAFT]
+DEFAULT_KEYS = [key for _, key in AIRCRAFT[:5]]
+
 DCS_FOLDER_NAMES = ["DCS", "DCS.openbeta"]
+PRESERVE_CUSTOM_PROFILES = {"fa18c", "f16c", "f4e"}
 
 if getattr(sys, "frozen", False):
     THIS_DIR = os.path.dirname(sys.executable)
@@ -80,7 +126,7 @@ CR_BLOCK_END   = "-- [DSR:end]"
 def build_cr_block(selected_keys):
     dofiles = "\n".join(
         f'    dofile(base .. "{key}.lua")'
-        for _, key in AIRCRAFT if key in selected_keys
+        for key in PROFILE_KEYS if key in selected_keys
     )
     return f"""{CR_BLOCK_START}
 local cr_status, cr_err = pcall(function()
@@ -97,21 +143,109 @@ end
 def build_fresh_export_lua(selected_keys):
     return build_cr_block(selected_keys) + "\n"
 
-def remove_cr_block(content):
-    lines, out, inside = content.splitlines(keepends=True), [], False
-    for line in lines:
-        if CR_BLOCK_START in line:
-            inside = True
-        if not inside:
-            out.append(line)
-        if CR_BLOCK_END in line:
-            inside = False
-    return "".join(out).strip() + "\n"
+ORIGIN = "DSR/export_origin.json"
+EXPORT_FILES = ("Export.lua", "Export.lua.stock_backup", ORIGIN)
+CONFIG = "DSR/gui_config.json"
+LEGACY_KEYS = ("f14a", "a10a", "su33", "su25t", "f15ex")
 
-def has_cr_block(content):
-    return CR_BLOCK_START in content
 
-# ── Installation helpers ──────────────────────────────────────────────────────
+def profile_files(keys, defaults=False):
+    for key in keys:
+        yield f"DSR/{key}.json"
+        yield f"DSR/{key}.lua"
+        if defaults:
+            yield f"DSR/json_defaults/{key}.json"
+
+
+INSTALL_FILES = [*profile_files(PROFILE_KEYS + list(LEGACY_KEYS), True),
+                 "DSR/core.lua", CONFIG, "DSR/version.txt"]
+
+
+def split_export(raw):
+    """Locate one complete DSR block without decoding or normalizing other hooks."""
+    bom = b"\xef\xbb\xbf"
+    offset = len(bom) if raw.startswith(bom) else 0
+    start = end = None
+    for line in raw[offset:].splitlines(keepends=True):
+        marker = line.strip()
+        if any(m.encode() in marker and m.encode() != marker for m in (CR_BLOCK_START, CR_BLOCK_END)):
+            raise ValueError("Ambiguous DSR marker in Export.lua. File left unchanged.")
+        if marker == CR_BLOCK_START.encode():
+            if start is not None:
+                raise ValueError("Duplicate DSR block in Export.lua. File left unchanged.")
+            start = offset
+        offset += len(line)
+        if marker == CR_BLOCK_END.encode():
+            if start is None or end is not None:
+                raise ValueError("Unexpected DSR end marker in Export.lua. File left unchanged.")
+            end = offset
+    if start is None:
+        return raw, b"", b""
+    if end is None:
+        raise ValueError("Missing DSR end marker in Export.lua. File left unchanged.")
+    # Do not remove third-party statements inserted between our markers.
+    lines = [line.strip() for line in raw[start:end].splitlines() if line.strip()]
+    template = [line.strip() for line in build_cr_block([]).encode().splitlines() if line.strip()]
+    allowed = {f'dofile(base .. "{key}.lua")'.encode() for key in (*PROFILE_KEYS, *LEGACY_KEYS)}
+    if (len(lines) < len(template) or lines[:5] != template[:5] or lines[-5:] != template[5:]
+            or any(line not in allowed for line in lines[5:-5])):
+        raise ValueError("Unrecognized code inside the DSR block in Export.lua. File left unchanged.")
+    return raw[:start], raw[start:end], raw[end:]
+
+
+def update_export(scripts, selected, *, persist=False):
+    if set(selected) - set(PROFILE_KEYS):
+        raise ValueError("Unknown aircraft selection")
+    with edit_files(scripts, [*EXPORT_FILES, *([CONFIG] if persist else [])]) as work:
+        _stage_export(work, selected)
+        if persist:
+            save_config(work, selected)
+
+
+def _stage_export(scripts, selected):
+    """Change only our block. A stale stock backup must never displace newer hooks."""
+    path = Path(export_lua_path(scripts))
+    backup = Path(backup_path(scripts))
+    exists = path.is_file()
+    raw = path.read_bytes() if exists else b""
+    if b"\0" in raw:
+        raise ValueError("Unsupported Export.lua encoding. File left unchanged.")
+    before, old, after = split_export(raw)
+    origin = Path(scripts) / ORIGIN
+    state = read_profile(origin) if origin.exists() else {}
+    if origin.exists() and state.get("format") != "DSR-export-1":
+        raise ValueError(f"Unexpected file {ORIGIN}. No changes made.")
+    if selected:
+        if exists and not old and not backup.exists():
+            shutil.copy2(path, backup)
+        eol = b"\r\n" if b"\r\n" in raw else b"\n"
+        if before not in (b"", b"\xef\xbb\xbf") and not before.endswith((b"\n", b"\r")):
+            before += eol
+        if not old:
+            # A stock backup may be years older than the current file.
+            state = {"format": "DSR-export-1", "created": not exists,
+                     "prefix": sha256(before).hexdigest(), "added": len(before) - len(raw)}
+            origin.parent.mkdir(exist_ok=True)
+            origin.write_text(json.dumps(state), encoding="utf8")
+        block = build_fresh_export_lua(selected).encode("utf8").replace(b"\n", eol)
+        updated = before + block + after
+    else:
+        updated = before + after
+        if old and not after and state.get("prefix") == sha256(before).hexdigest():
+            count = state.get("added")
+            if count in (1, 2) and before[-count:] in (b"\r\n", b"\n"):
+                updated = before[:-count]
+        if origin.exists():
+            origin.unlink()
+        if old and not updated and state.get("created", not backup.exists()):
+            path.unlink()
+            return
+
+    if updated == raw:
+        return
+    path.write_bytes(updated)
+
+
 def find_dcs_scripts_dirs():
     saved_games = os.path.join(
         os.environ.get("USERPROFILE", os.path.expanduser("~")), "Saved Games")
@@ -127,20 +261,205 @@ def lua_files_in_src():
         return []
     return [f for f in os.listdir(LUA_SRC_DIR) if f.endswith(".lua")]
 
-def copy_lua_files(dst_scripts):
-    dst = os.path.join(dst_scripts, "DSR")
-    os.makedirs(dst, exist_ok=True)
-    for fname in lua_files_in_src():
-        shutil.copy2(os.path.join(LUA_SRC_DIR, fname), os.path.join(dst, fname))
-    # Copy aircraft JSON files (source of truth for load_metadata)
-    for fname in os.listdir(LUA_SRC_DIR):
-        if fname.endswith(".json") and fname != "gui_config.json":
-            dst_json = os.path.join(dst, fname)
-            if not os.path.isfile(dst_json):  # never overwrite user-modified settings
-                shutil.copy2(os.path.join(LUA_SRC_DIR, fname), dst_json)
-    src_ver = os.path.join(THIS_DIR, "version.txt")
-    if os.path.isfile(src_ver):
-        shutil.copy2(src_ver, os.path.join(dst, "version.txt"))
+def read_profile(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def validate_profile(data, factory, filename):
+    """Validate preferences before merging. Never take device commands from backups."""
+    allowed = {factory["aircraft"], *factory.get("aliases", [])}
+    if data.get("aircraft") not in allowed or not isinstance(data.get("controls"), list):
+        raise ValueError(f"Invalid aircraft profile: {filename}")
+    seen = set()
+    expected = {c["id"] for c in factory["controls"]}
+    for c in data["controls"]:
+        key = c["id"]
+        if (not isinstance(key, str) or key in seen or not isinstance(c.get("enabled", True), bool)
+                or c.get("type") not in ("continuous", "discrete", "select_one")):
+            raise ValueError(f"Invalid or duplicate control in {filename}: {key}")
+        seen.add(key)
+        if "fixed_percent" in c and (c["type"] != "continuous"
+                or type(c["fixed_percent"]) is not int or not 0 <= c["fixed_percent"] <= 100):
+            raise ValueError(f"Invalid knob in {filename}: {key}")
+        if c["type"] == "continuous":
+            continue
+        positions = c["positions"]
+        weights = {p["label"]: p["weight"] for p in positions}
+        # v3.0.1 A-10C II wheels repeated identical labels on wraparound.
+        legacy_wheel = (factory["aircraft"] == "A-10C_2" and
+                        (key.endswith("_a10c") or key == "preset_channel_selector"))
+        if (sum(weights.values()) != 100 or
+                (len(weights) != len(positions) and not legacy_wheel) or
+                any(type(p["weight"]) is not int or not 0 <= p["weight"] <= 100
+                    or weights[p["label"]] != p["weight"] for p in positions)):
+            raise ValueError(f"Invalid position weights in {filename}: {key}")
+    if not seen.intersection(expected):
+        raise ValueError(f"No matching controls in {filename}")
+
+
+def prepare_profile(key, source=None, defaults=None):
+    factory = read_profile(Path(LUA_SRC_DIR) / f"{key}.json")
+    validate_profile(factory, factory, key)
+    if source is None:
+        return factory
+    previous = read_profile(defaults) if defaults and defaults.is_file() else None
+    saved = read_profile(source)
+    validate_profile(saved, factory, source.name)
+    if previous is not None:
+        validate_profile(previous, factory, defaults.name)
+    if key == "f14b" and saved["aircraft"] in factory["aliases"]:
+        saved["aircraft"] = factory["aircraft"]
+    if key == "f4e":
+        migrate_iff(saved, previous)
+    return merge_preferences(factory, saved, previous)
+
+
+def migrate_iff(saved, previous):
+    """Merge the old two writes to device 4/3005, retaining user edits by label."""
+    controls = {c["id"]: c for c in saved["controls"]}
+    first, last = controls.get("iff_master_mode"), controls.get("select_master_mode")
+    if not last:
+        return
+    baseline = {c["id"]: c for c in (previous or {}).get("controls", [])}
+    def weights(control):
+        return {p["label"]: p["weight"] for p in control.get("positions", [])}
+
+    # The last enabled control used to override the earlier draw. Prefer a
+    # single customized distribution over the other entry's factory settings.
+    if first and first.get("enabled", True):
+        before = baseline.get("iff_master_mode", {})
+        after = baseline.get("select_master_mode", {})
+        first_stock = weights(before) or dict(OFF=87, SBY=7, NOR=4, EMER=1, LOW=1)
+        last_stock = weights(after) or dict(OFF=70, SBY=15, NOR=8, LOW=5, EMER=2)
+        if not last.get("enabled", True) or (weights(first) != first_stock and weights(last) == last_stock):
+            return
+    saved["controls"] = [c for c in saved["controls"] if c is not first]
+    last["id"] = "iff_master_mode"
+    if previous:
+        previous["controls"] = [c for c in previous["controls"] if c["id"] != "iff_master_mode"]
+
+
+
+def tomcat_source(folder):
+    """Prefer the existing B profile unless only the A profile was customized."""
+    a, b = folder / "f14a.json", folder / "f14b.json"
+    if not a.is_file():
+        return b
+    if not b.is_file():
+        return a
+    defaults = folder / "json_defaults"
+    if (defaults / b.name).is_file() and (defaults / a.name).is_file():
+        if ("aliases" not in read_profile(b)
+                and read_profile(b) == read_profile(defaults / b.name)
+                and read_profile(a) != read_profile(defaults / a.name)):
+            return a
+    return b
+
+
+# Pre-dev.5 factory scripts, normalized to LF. Preserve third-party Lua edits.
+# F-16C includes both the original and the earlier Master Arm correction.
+LEGACY_STOCK = {
+    "f16c": {
+        "8778d4686c67b4f0e187504b8846769e1de4404f4224212ca8777c8a73df4e65",
+        "3e62ae9b1470aade2158ca92b850598e5a77434844aeea6d8e6112c9fa45b6de",
+    },
+    "fa18c": {"aae29151f1eeb64941890d233a0b3b939f94f0cbcbb2e9fafc91dfb9c1e3368f"},
+    "f4e": {"2ee5bd69df0ac51dd6a0dba63d20cf514ee7545fe531fd5fb97d534be1ef3eb5"},
+}
+
+
+def stock_or_generated(key, script, saved):
+    if not script.is_file():
+        return True
+    normalized = script.read_bytes().replace(b"\r\n", b"\n")
+    if sha256(normalized).hexdigest() in LEGACY_STOCK[key]:
+        return True
+    if not saved.is_file():
+        return False
+    return normalized == generate_lua(read_profile(saved)).encode("utf8")
+
+
+def require_dsr_core(path):
+    if b"DCS Switch Randomizer (DSR)" not in path.read_bytes()[:512]:
+        raise ValueError("Unrecognized DSR/core.lua. No files changed.")
+
+
+def known_script(script):
+    header = script.read_bytes()[:512]
+    return b"DCS Switch Randomizer" in header or b"CockpitRandomizer" in header
+
+
+def check_destination(scripts):
+    scripts = Path(scripts)
+    check_path(scripts, directory=True)
+    check_path(scripts / "DSR", directory=True)
+    if scripts.name.lower() != "scripts" or (scripts.parent / "autoupdate.cfg").exists():
+        raise ValueError("Select the Scripts folder in your DCS Saved Games directory.")
+    if (scripts / "DSR").resolve() == Path(LUA_SRC_DIR).resolve():
+        raise ValueError("Run DSR from a separate folder outside Scripts.")
+
+
+def copy_lua_files(dst_scripts, *, install=False):
+    scripts = Path(dst_scripts)
+    check_destination(scripts)
+    with edit_files(scripts, [*INSTALL_FILES, *EXPORT_FILES], "install" if install else "update") as work:
+        root = work / "DSR"
+        core = root / "core.lua"
+        if core.exists():
+            require_dsr_core(core)
+        else:
+            # Recover paired legacy preferences even when the old engine is missing.
+            # A lone same-name file is insufficient evidence of a DSR install.
+            paired = set()
+            for key in (*PROFILE_KEYS, "f14a"):
+                profile = root / f"{key}.json"
+                defaults = root / "json_defaults" / profile.name
+                if profile.exists() and defaults.exists():
+                    prepare_profile("f14b" if key == "f14a" else key, profile, defaults)
+                    paired.update((profile, defaults))
+            for name in INSTALL_FILES:
+                path = work / name
+                if path.exists() and path not in paired:
+                    raise ValueError(f"Existing file {name} found without a DSR installation. "
+                                     "Move the existing files to a safe location before installing.")
+        export = work / "Export.lua"
+        if export.exists():
+            split_export(export.read_bytes())
+        _stage_install(work)
+        if install and not (work / CONFIG).exists():
+            save_config(work, DEFAULT_KEYS)
+
+
+def _stage_install(dst_scripts):
+    src = Path(LUA_SRC_DIR)
+    dst = Path(dst_scripts) / "DSR"
+    dst.mkdir(parents=True, exist_ok=True)
+    defaults = Path(json_defaults_dir(dst_scripts))
+    pending = {}
+    for key in PROFILE_KEYS:
+        name = f"{key}.json"
+        saved = tomcat_source(dst) if key == "f14b" else dst / name
+        script = dst / f"{key}.lua"
+        if key not in PRESERVE_CUSTOM_PROFILES and script.is_file() and not known_script(script):
+            raise ValueError(f"Unrecognized custom script: {script.name}. Move it before updating.")
+        if key in PRESERVE_CUSTOM_PROFILES:
+            prepare_profile(key)
+            if not saved.is_file():
+                shutil.copy2(src / name, saved)
+                if not script.is_file():
+                    shutil.copy2(src / script.name, script)
+                    continue
+            if not stock_or_generated(key, script, saved):
+                continue
+        pending[key] = prepare_profile(key, saved if saved.exists() else None, defaults / saved.name)
+
+    for key, data in pending.items():
+        stage_profile(dst, key, data)
+    require_dsr_core(src / "core.lua")
+    shutil.copy2(src / "core.lua", dst / "core.lua")
+    save_json_defaults(dst_scripts)
+    (dst / "version.txt").write_text(exe_version(), encoding="utf8")
+
 
 def is_installed(scripts_dir):
     return os.path.isfile(os.path.join(scripts_dir, "DSR", "core.lua"))
@@ -160,8 +479,7 @@ def save_json_defaults(scripts_dir):
     src_dir = LUA_SRC_DIR
     dst_dir = json_defaults_dir(scripts_dir)
     os.makedirs(dst_dir, exist_ok=True)
-    json_files = [f for f in os.listdir(src_dir)
-                  if f.endswith(".json") and f != "gui_config.json"]
+    json_files = [f"{key}.json" for key in PROFILE_KEYS]
     for fname in json_files:
         shutil.copy2(os.path.join(src_dir, fname), os.path.join(dst_dir, fname))
     return len(json_files)
@@ -174,14 +492,78 @@ def load_config(scripts_dir):
     if os.path.isfile(p):
         try:
             with open(p, "r", encoding="utf-8") as f:
-                return json.load(f)
+                cfg = json.load(f)
+                if isinstance(cfg.get("selected"), list) and all(isinstance(k, str) for k in cfg["selected"]):
+                    return cfg
         except Exception:
             pass
-    return {"selected": [key for _, key in AIRCRAFT[:5]]}
+    return {"selected": DEFAULT_KEYS.copy()}
 
 def save_config(scripts_dir, selected_keys):
-    with open(config_path(scripts_dir), "w", encoding="utf-8") as f:
-        json.dump({"selected": list(selected_keys)}, f, indent=2)
+    path = Path(config_path(scripts_dir))
+    path.parent.mkdir(exist_ok=True)
+    cfg = read_profile(path) if path.exists() else {}
+    if not isinstance(cfg, dict) or (path.exists() and
+            (not isinstance(cfg.get("selected"), list) or not all(isinstance(k, str) for k in cfg["selected"]))):
+        raise ValueError("Invalid gui_config.json. Export.lua was not changed.")
+    cfg["selected"] = sorted(selected_keys)
+    path.write_text(json.dumps(cfg, indent=2), encoding="utf8")
+
+
+def uninstall_files(scripts):
+    check_destination(scripts)
+    with edit_files(scripts, [*EXPORT_FILES, *INSTALL_FILES], "uninstall") as work:
+        _stage_export(work, set())
+        root = work / "DSR"
+        core = root / "core.lua"
+        if not core.exists():
+            return
+        require_dsr_core(core)
+        for name in INSTALL_FILES:
+            path = work / name
+            if not path.exists():
+                continue
+            if path.suffix == ".lua" and path != core and not known_script(path):
+                continue
+            if path.name == "version.txt":
+                version = path.read_bytes().strip().split(b"-")[0].split(b".")
+                if len(version) != 3 or not all(part.isdigit() for part in version):
+                    continue
+            if path.suffix == ".json":
+                try:
+                    data = read_profile(path)
+                    if name == CONFIG:
+                        if not isinstance(data.get("selected"), list):
+                            continue
+                    elif not isinstance(data.get("controls"), list) or not data.get("aircraft"):
+                        continue
+                    elif path.stem in PROFILE_KEYS:
+                        factory = read_profile(Path(LUA_SRC_DIR) / path.name)
+                        if data["aircraft"] not in [factory["aircraft"], *factory.get("aliases", [])]:
+                            continue
+                except (ValueError, AttributeError):
+                    continue
+            path.unlink()
+    for folder in ("DSR/json_defaults", "DSR"):
+        try:
+            (Path(scripts) / folder).rmdir()
+        except OSError:
+            pass  # Preserve unrelated files, including nested folders.
+
+
+def restore_profiles(scripts, profiles, operation):
+    with edit_files(scripts, profile_files(profiles), operation) as work:
+        dst = work / "DSR"
+        dst.mkdir(exist_ok=True)
+        for key, data in profiles.items():
+            saved = dst / f"{key}.json"
+            script = dst / f"{key}.lua"
+            if (operation == "import" and key in PRESERVE_CUSTOM_PROFILES
+                    and script.exists() and saved.exists() and data == read_profile(saved)
+                    and not stock_or_generated(key, script, saved)):
+                continue
+            stage_profile(dst, key, data)
+
 
 # ── QSS ──────────────────────────────────────────────────────────────────────
 STYLE = f"""
@@ -290,13 +672,11 @@ QToolTip {{
 """
 
 # ── Title bar ─────────────────────────────────────────────────────────────────
-class TitleBar(QWidget):
+class TitleBar(DragBar):
     def __init__(self, parent):
         super().__init__(parent)
-        self.parent = parent
         self.setObjectName("tb")
         self.setFixedHeight(40)
-        self._drag_pos = QPoint()
 
         lay = QHBoxLayout(self)
         lay.setContentsMargins(16, 0, 8, 0)
@@ -315,22 +695,79 @@ class TitleBar(QWidget):
         cls_btn.clicked.connect(parent.close)
         lay.addWidget(cls_btn)
 
-    def mousePressEvent(self, e):
-        if e.button() == Qt.LeftButton:
-            self._drag_pos = e.globalPos() - self.parent.frameGeometry().topLeft()
 
-    def mouseMoveEvent(self, e):
-        if e.buttons() == Qt.LeftButton:
-            self.parent.move(e.globalPos() - self._drag_pos)
-            self.parent._reposition_settings_dialog()
+class AircraftScrollStyle(QProxyStyle):
+    """Keep a compact thumb even when only a few rows overflow the viewport."""
+
+    def pixelMetric(self, metric, option=None, widget=None):
+        if metric == QStyle.PM_ScrollBarExtent:
+            return 8
+        return super().pixelMetric(metric, option, widget)
+
+    def subControlRect(self, control, option, part, widget=None):
+        if control != QStyle.CC_ScrollBar:
+            return super().subControlRect(control, option, part, widget)
+        rect = option.rect
+        height = rect.height()
+        length = min(height, max(24, min(64, height // 5)))
+        offset = QStyle.sliderPositionFromValue(
+            option.minimum, option.maximum, option.sliderPosition, height - length,
+            option.upsideDown)
+        if part == QStyle.SC_ScrollBarGroove:
+            return rect
+        if part == QStyle.SC_ScrollBarSlider:
+            return rect.adjusted(0, offset, 0, offset + length - height)
+        if part == QStyle.SC_ScrollBarSubPage:
+            return rect.adjusted(0, 0, 0, offset - height)
+        if part == QStyle.SC_ScrollBarAddPage:
+            return rect.adjusted(0, offset + length, 0, 0)
+        return rect.adjusted(0, 0, 0, -height)
+
+    def drawComplexControl(self, control, option, painter, widget=None):
+        if control != QStyle.CC_ScrollBar:
+            return super().drawComplexControl(control, option, painter, widget)
+        thumb = self.subControlRect(control, option, QStyle.SC_ScrollBarSlider, widget)
+        color = QColor(ACC)
+        painter.fillRect(option.rect, QColor("#111111"))
+        painter.save()
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(color)
+        painter.drawRoundedRect(thumb, 4, 4)
+        painter.restore()
+
 
 # ── Aircraft row ──────────────────────────────────────────────────────────────
+class SettingsButton(QToolButton):
+    """Use a vector gear so the system emoji font cannot tint the icon."""
+
+    def __init__(self):
+        super().__init__()
+        self._gear = QPainterPath()
+        self._gear.setFillRule(Qt.OddEvenFill)
+        self._gear.moveTo(8 * cos(radians(-22.5)), 8 * sin(radians(-22.5)))
+        for tooth in range(8):
+            for offset, radius in [(-13, 8), (-8, 11), (8, 11), (13, 8), (22.5, 8)]:
+                angle = radians(45 * tooth + offset)
+                self._gear.lineTo(radius * cos(angle), radius * sin(angle))
+        self._gear.closeSubpath()
+        self._gear.addEllipse(-4, -4, 8, 8)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        color = ACC if self.underMouse() or self.hasFocus() else "#adadad"
+        if not self.isEnabled():
+            color = "#525252"
+        painter.translate(self.width() / 2, self.height() / 2 + int(self.isDown()))
+        painter.fillPath(self._gear, QColor(color))
+
+
 class AircraftRow(QWidget):
-    def __init__(self, label, key, checked=True, scripts_dir=None, parent_win=None):
+    def __init__(self, label, key, saved, scripts_dir=None, parent_win=None):
         super().__init__()
         self.key          = key
         self.label        = label
-        self._checked     = checked
         self._scripts_dir = scripts_dir
         self._parent_win  = parent_win
         self.setFixedHeight(52)
@@ -340,49 +777,31 @@ class AircraftRow(QWidget):
         lay.setSpacing(0)
 
         # [12] Modern tik: ✔ / boş daire ○ — seçili daha koyu, pasif daha silik
-        self.lbl = QLabel(self._text())
+        self.lbl = QLabel()
         font = QFont("Consolas", 13)
         font.setBold(True)
+        if self.logicalDpiX() > 144:
+            font.setPixelSize(26)
         self.lbl.setFont(font)
-        self.lbl.setStyleSheet(self._label_style())
+        self.lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.set_checked(key in saved)
         self.lbl.setCursor(Qt.PointingHandCursor)
-        self.lbl.mousePressEvent = lambda e: self._toggle()
-        lay.addWidget(self.lbl)
-
-        lay.addStretch()
+        self.lbl.mousePressEvent = self.mousePressEvent
+        lay.addWidget(self.lbl, 1)
 
         # Çark (settings) butonu
-        self._gear_btn = QToolButton()
-        self._gear_btn.setText("⚙")
+        self._gear_btn = SettingsButton()
         self._gear_btn.setFixedSize(36, 36)
         self._gear_btn.setCursor(Qt.PointingHandCursor)
-        self._gear_btn.setToolTip(f"Configure {label} switches")
-        self._gear_btn.setStyleSheet(f"""
-            QToolButton {{
-                background: transparent;
-                color: {MUTED};
-                font-size: 14pt;
-                border: none;
-                border-radius: 6px;
-                outline: none;
-            }}
-            QToolButton:hover {{
-                background: #000000;
-                color: {MUTED};
-            }}
-            QToolButton:pressed {{
-                background: {ACC};
-                color: white;
-            }}
-        """)
-        self._gear_btn.setFocusPolicy(Qt.NoFocus)
-        self._gear_btn.clicked.connect(self._open_settings)
+        self._gear_btn.setAccessibleName(f"Configure {label}")
+        self._gear_btn.setToolTip(f"Configure {label}")
+        self._gear_btn.setFocusPolicy(Qt.TabFocus)
+        self._gear_btn.clicked.connect(lambda: self._open_settings(key))
         lay.addWidget(self._gear_btn)
 
         self._refresh_bg(False)
 
     def _text(self):
-        # [12] Modern tik stili: ✔ seçili, ○ seçisiz
         return f"{'✔' if self._checked else '○'}  {self.label}"
 
     def _label_style(self):
@@ -408,18 +827,16 @@ class AircraftRow(QWidget):
     def leaveEvent(self, e): self._refresh_bg(False)
 
     def mousePressEvent(self, e):
-        self._toggle()
+        if e.button() == Qt.LeftButton:
+            self._toggle()
 
     def _toggle(self):
-        self._checked = not self._checked
-        self.lbl.setText(self._text())
-        # [11] Font rengini güncelle
-        self.lbl.setStyleSheet(self._label_style())
+        self.set_checked(not self._checked)
         # Bekleyen değişiklik uyarısını göster
         if self._parent_win is not None:
             self._parent_win._mark_pending()
 
-    def _open_settings(self):
+    def _open_settings(self, key):
         try:
             from aircraft_settings import AircraftSettingsDialog
         except ImportError:
@@ -435,27 +852,21 @@ class AircraftRow(QWidget):
         pw = self._parent_win
         if hasattr(pw, "_persistent_settings_dlg") and pw._persistent_settings_dlg is not None:
             dlg = pw._persistent_settings_dlg
-            dlg.load_aircraft(self.key, self._scripts_dir)
+            if key != dlg._key:
+                if not dlg.confirm_leave():
+                    return
+                dlg.load_aircraft(key, self._scripts_dir)
             dlg.raise_()
             dlg.activateWindow()
         else:
             dlg = AircraftSettingsDialog(
-                aircraft_key=self.key,
+                aircraft_key=key,
                 scripts_dir=self._scripts_dir,
                 parent=pw,
             )
             dlg.setWindowModality(Qt.ApplicationModal)
-            parent_geo = pw.frameGeometry()
             dlg.show()
-            dlg_w = dlg.width()
-            dlg_h = dlg.height()
-            screen = QApplication.desktop().availableGeometry()
-            x = parent_geo.right() + 10
-            y = parent_geo.top() + (parent_geo.height() - dlg_h) // 2
-            if x + dlg_w > screen.right():
-                x = parent_geo.left() - dlg_w - 10
-            y = max(screen.top(), min(y, screen.bottom() - dlg_h))
-            dlg.move(x, y)
+            pw._place_dialog(dlg)
             dlg.exec_()
 
     def set_checked(self, val):
@@ -463,21 +874,21 @@ class AircraftRow(QWidget):
         self.lbl.setText(self._text())
         self.lbl.setStyleSheet(self._label_style())
 
-    def is_checked(self):
-        return self._checked
-
 # ── Main window ───────────────────────────────────────────────────────────────
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle(APP_TITLE)
         # [7] Ana arayüz yüksekliği aircraft_settings.py ile uyumlu (856→1080)
-        self.setFixedSize(560, 1280)
+        scr = QApplication.desktop().availableGeometry()
+        self.setFixedSize(min(560, scr.width()), min(1280, scr.height()))
         self.setObjectName("main")
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Window)
 
-        scr = QApplication.desktop().screenGeometry()
-        self.move((scr.width() - 560) // 2, (scr.height() - 1080) // 2)
+        group_width = 560 + 10 + 800
+        width = group_width if scr.width() >= group_width else self.width()
+        self.move(scr.left() + (scr.width() - width) // 2,
+                  scr.top() + (scr.height() - self.height()) // 2)
 
         # Arka plan görseli
         bg_path = os.path.join(THIS_DIR, "DSR", "left-side-bg.png")
@@ -506,10 +917,11 @@ class MainWindow(QWidget):
         self.content = QVBoxLayout()
         self.content.setContentsMargins(20, 0, 20, 0)
         self.content.setSpacing(0)
-        root.addLayout(self.content)
+        root.addLayout(self.content, 1)
 
         # Persistent bottom bar
-        bottom = QWidget(); bottom.setObjectName("main")
+        bottom = DragBar(); bottom.setObjectName("main")
+        self._bottom = bottom
         bot_lay = QVBoxLayout(bottom)
         bot_lay.setContentsMargins(20, 8, 20, 16)
         bot_lay.setSpacing(6)
@@ -531,7 +943,7 @@ class MainWindow(QWidget):
         btn_close.setCursor(Qt.PointingHandCursor)
         btn_close.setToolTip("Close the application")
         btn_close.clicked.connect(self.close)
-        btn_close.setFixedWidth(130)
+        btn_close.setMinimumWidth(130)
         crow = QHBoxLayout()
         crow.addStretch(); crow.addWidget(btn_close); crow.addStretch()
         bot_lay.addLayout(crow)
@@ -553,6 +965,9 @@ class MainWindow(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
+        # Always erase the prior frame before blending the translucent cockpit.
+        # Otherwise scrolled text accumulates on the window backing store.
+        painter.fillRect(event.rect(), QColor(BG))
         if self._bg_pixmap and not self._bg_pixmap.isNull():
             scaled = self._bg_pixmap.scaled(
                 self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
@@ -564,6 +979,7 @@ class MainWindow(QWidget):
         super().paintEvent(event)
 
     def _clear_content(self):
+        self.content.setContentsMargins(20, 0, 20, 0)
         protected = {self.status_lbl, self.progress}
         while self.content.count():
             item = self.content.takeAt(0)
@@ -577,7 +993,8 @@ class MainWindow(QWidget):
         while layout.count():
             item = layout.takeAt(0)
             if item.widget():
-                item.widget().deleteLater()
+                if item.widget() not in (self.status_lbl, self.progress):
+                    item.widget().deleteLater()
             elif item.layout():
                 self._clear_layout(item.layout())
 
@@ -585,6 +1002,10 @@ class MainWindow(QWidget):
         self.status_lbl.setStyleSheet(
             f"color: {color}; font-family: Consolas; font-size: 10pt;")
         self.status_lbl.setText(msg)
+
+    def _action_height(self):
+        # Installer captions use 13pt text with a padded border.
+        return max(52, round(13 * self.logicalDpiX() / 72) + 32)
 
     def _make_btn(self, text, obj, slot):
         btn = QPushButton(text)
@@ -596,25 +1017,17 @@ class MainWindow(QWidget):
 
     # [1] _ask, _err, _info — style_msgbox ile tutarlı stil, "Defaults" QDialog gibi görünür
     def _style_msgbox(self, dlg: QMessageBox):
-        dlg.setStyleSheet(f"""
-            QMessageBox {{
-                background-color: #222222;
-            }}
-            QMessageBox QLabel {{
-                color: {FG};
-                font-size: 11pt;
-                font-family: Consolas;
-            }}
-            QMessageBox QPushButton {{
-                background: #1a1a1a; color: {FG};
-                font-size: 11pt; font-family: Consolas;
-                border: 1px solid #333333; border-radius: 6px;
-                padding: 6px 20px; min-width: 70px;
-            }}
-            QMessageBox QPushButton:hover {{ background: #222222; border: 1px solid {ACC}; }}
-            QMessageBox QPushButton:default {{ background: {ACC}; color: #111111; border: none; }}
-            QMessageBox QPushButton:default:hover {{ background: #eae8eb; }}
-        """)
+        style_msgbox(dlg)
+
+    def _place_dialog(self, dlg):
+        screen = QApplication.desktop().availableGeometry(self)
+        geo = self.frameGeometry()
+        x = geo.right() + 16
+        if x + dlg.width() > screen.right():
+            x = geo.center().x() - dlg.width() // 2
+        y = geo.center().y() - dlg.height() // 2
+        dlg.move(max(screen.left(), min(x, screen.right() - dlg.width())),
+                 max(screen.top(), min(y, screen.bottom() - dlg.height())))
 
     def _ask(self, title, msg, icon=QMessageBox.Warning):
         dlg = QMessageBox(self)
@@ -626,24 +1039,21 @@ class MainWindow(QWidget):
         self._style_msgbox(dlg)  # [1] tutarlı stil
         dlg.show()
         dlg.adjustSize()
-        geo = self.frameGeometry()
-        dlg.move(geo.right() + 16, geo.top() + (geo.height() - dlg.height()) // 2)
+        self._place_dialog(dlg)
         return dlg.exec_() == QMessageBox.Yes
 
     def _err(self, title, msg):
         dlg = QMessageBox(QMessageBox.Critical, title, msg, QMessageBox.Ok, self)
         self._style_msgbox(dlg)  # [1] tutarlı stil
         dlg.show(); dlg.adjustSize()
-        geo = self.frameGeometry()
-        dlg.move(geo.right() + 16, geo.top() + (geo.height() - dlg.height()) // 2)
+        self._place_dialog(dlg)
         dlg.exec_()
 
     def _info(self, title, msg):
         dlg = QMessageBox(QMessageBox.Information, title, msg, QMessageBox.Ok, self)
         self._style_msgbox(dlg)  # [1] tutarlı stil
         dlg.show(); dlg.adjustSize()
-        geo = self.frameGeometry()
-        dlg.move(geo.right() + 16, geo.top() + (geo.height() - dlg.height()) // 2)
+        self._place_dialog(dlg)
         dlg.exec_()
 
     # ── Routing ───────────────────────────────────────────────────────────────
@@ -662,6 +1072,12 @@ class MainWindow(QWidget):
             self._show_browse_screen()
 
     def _route(self):
+        try:
+            check_destination(self.scripts_dir)
+        except (OSError, ValueError) as e:
+            self._err("Invalid installation folder", str(e))
+            self._show_browse_screen()
+            return
         if is_installed(self.scripts_dir):
             self._show_main_screen()
         else:
@@ -699,7 +1115,7 @@ class MainWindow(QWidget):
         self.content.addSpacing(16)
         btn = QPushButton("Browse...")
         btn.setObjectName("actbtn"); btn.setCursor(Qt.PointingHandCursor)
-        btn.setFixedHeight(52); btn.clicked.connect(self._browse_scripts_dir)
+        btn.setMinimumHeight(self._action_height()); btn.clicked.connect(self._browse_scripts_dir)
         self.content.addWidget(btn)
         self.content.addStretch()
 
@@ -724,16 +1140,17 @@ class MainWindow(QWidget):
         self.content.addSpacing(12)
         for path in candidates:
             display = path.replace(os.environ.get("USERPROFILE", ""), "%USERPROFILE%")
-            btn = QPushButton(display)
+            btn = QPushButton(Path(path).parent.name)
+            btn.setToolTip(display)
             btn.setObjectName("actbtn"); btn.setCursor(Qt.PointingHandCursor)
-            btn.setFixedHeight(52)
+            btn.setMinimumHeight(self._action_height())
             btn.clicked.connect(lambda _, p=path: self._select_and_route(p))
             self.content.addWidget(btn)
             self.content.addSpacing(4)
         self.content.addSpacing(8)
         btn_browse = QPushButton("Browse other location...")
         btn_browse.setObjectName("secbtn"); btn_browse.setCursor(Qt.PointingHandCursor)
-        btn_browse.setFixedHeight(52); btn_browse.clicked.connect(self._browse_scripts_dir)
+        btn_browse.setMinimumHeight(self._action_height()); btn_browse.clicked.connect(self._browse_scripts_dir)
         self.content.addWidget(btn_browse)
         self.content.addStretch()
 
@@ -752,7 +1169,7 @@ class MainWindow(QWidget):
         lbl_logo.setAlignment(Qt.AlignCenter)
         if os.path.isfile(logo_path):
             pix = QPixmap(logo_path)
-            pix = pix.scaledToWidth(500, Qt.SmoothTransformation)
+            pix = pix.scaled(500, self.height() // 4, Qt.KeepAspectRatio, Qt.SmoothTransformation)
             lbl_logo.setPixmap(pix)
         self.content.addWidget(lbl_logo)
         self.content.addSpacing(24)
@@ -768,6 +1185,8 @@ class MainWindow(QWidget):
         info = QLabel(f"DCS Switch Randomizer will be installed to:\n\n"
                       f"{scripts_display}\\DSR\\")
         info.setObjectName("body"); info.setAlignment(Qt.AlignCenter); info.setWordWrap(True)
+        info.setMinimumWidth(0)
+        info.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.content.addWidget(head)
         self.content.addSpacing(10)
         self.content.addWidget(info)
@@ -775,7 +1194,7 @@ class MainWindow(QWidget):
         for text, obj, slot in [("Install", "actbtn", self._do_install),
                                  ("Change location...", "secbtn", self._browse_scripts_dir)]:
             btn = QPushButton(text); btn.setObjectName(obj)
-            btn.setCursor(Qt.PointingHandCursor); btn.setFixedHeight(52)
+            btn.setCursor(Qt.PointingHandCursor); btn.setMinimumHeight(self._action_height())
             btn.clicked.connect(slot)
             self.content.addWidget(btn)
             self.content.addSpacing(4)
@@ -783,17 +1202,8 @@ class MainWindow(QWidget):
 
     def _do_install(self):
         scripts = self.scripts_dir
-        export  = export_lua_path(scripts)
         try:
-            if os.path.isfile(export):
-                with open(export, "r", encoding="utf-8") as f:
-                    c = f.read()
-                if has_cr_block(c):
-                    self._do_update(); return
-            os.makedirs(scripts, exist_ok=True)
-            copy_lua_files(scripts)
-            save_json_defaults(scripts)
-            save_config(scripts, {key for _, key in AIRCRAFT[:5]})
+            copy_lua_files(scripts, install=True)
             self._show_main_screen()
             self.set_status("Initialization complete. Check the aircraft whose switch and knob positions you want randomized during cold starts, and uncheck those you want excluded. Then click Apply to activate the Randomizer.", color=GREEN)
             self._mark_pending(update_status=False)
@@ -807,7 +1217,8 @@ class MainWindow(QWidget):
         self._clear_content()
         head = QLabel("Update"); head.setObjectName("head"); head.setAlignment(Qt.AlignCenter)
         info = QLabel("Update Lua scripts in your DCS installation.\n\n"
-                      "Your switch settings will be preserved.")
+                      "Compatible custom settings will be preserved. "
+                      "Renamed or removed positions may reset. Export a backup first.")
         info.setObjectName("body"); info.setAlignment(Qt.AlignCenter); info.setWordWrap(True)
         self.content.addSpacing(6)
         self.content.addWidget(head)
@@ -817,17 +1228,24 @@ class MainWindow(QWidget):
         for text, obj, slot in [("Update now", "actbtn", self._do_update),
                                  ("Back", "secbtn", self._show_main_screen)]:
             btn = QPushButton(text); btn.setObjectName(obj)
-            btn.setCursor(Qt.PointingHandCursor); btn.setFixedHeight(52)
+            btn.setCursor(Qt.PointingHandCursor); btn.setMinimumHeight(self._action_height())
             btn.clicked.connect(slot)
             self.content.addWidget(btn)
             self.content.addSpacing(4)
         self.content.addStretch()
 
     def _do_update(self):
+        dlg = getattr(self, "_persistent_settings_dlg", None)
+        if dlg is not None and not dlg.confirm_leave():
+            return
         try:
+            selected = self._selected_keys() if self._rows else None
             copy_lua_files(self.scripts_dir)
-            save_json_defaults(self.scripts_dir)
+            self._refresh_settings()
             self._show_main_screen()
+            if selected is not None:
+                for row in self._rows:
+                    row.set_checked(row.key in selected)
             self.set_status("Update complete. Press Apply to refresh Export.lua.", color=GREEN)
             self._mark_pending(update_status=False)
         except Exception as e:
@@ -841,8 +1259,16 @@ class MainWindow(QWidget):
         self._rows = []
 
         cfg = load_config(self.scripts_dir)
-        saved = set(cfg.get("selected", [key for _, key in AIRCRAFT]))
+        saved = set(cfg.get("selected", DEFAULT_KEYS))
+        if "f14a" in saved:
+            saved.add("f14b")
 
+        # Keep the scrollbar flush with the window, independently of panel padding.
+        self.content.setContentsMargins(0, 0, 0, 0)
+        header = QVBoxLayout()
+        header.setContentsMargins(20, 0, 20, 0)
+        header.setSpacing(0)
+        self.content.addLayout(header)
         # Banner
         banner_path = os.path.join(THIS_DIR, "DSR", "dsrbanner4.png")
         lbl_banner = QLabel()
@@ -854,63 +1280,85 @@ class MainWindow(QWidget):
         else:
             lbl_banner.setText("DCS SWITCH RANDOMIZER")
             lbl_banner.setObjectName("title")
-        self.content.addSpacing(12)
-        self.content.addWidget(lbl_banner)
+        header.addSpacing(12)
+        header.addWidget(lbl_banner)
         lbl_ver2 = QLabel(f"v{APP_VERSION}")
         lbl_ver2.setObjectName("ver")
         lbl_ver2.setAlignment(Qt.AlignCenter)
-        self.content.addWidget(lbl_ver2)
-        self.content.addSpacing(12)
+        header.addWidget(lbl_ver2)
+        header.addSpacing(12)
 
+        inst_ver = installed_version(self.scripts_dir)
+        exe_ver = exe_version()
         # Aircraft panel
         panel = QFrame(); panel.setObjectName("panel")
         pl = QVBoxLayout(panel)
         pl.setContentsMargins(0, 4, 0, 4)
         pl.setSpacing(2)
         for label, key in AIRCRAFT:
-            row = AircraftRow(label, key, checked=(key in saved),
+            row = AircraftRow(label, key, saved,
                               scripts_dir=self.scripts_dir, parent_win=self)
+            row._gear_btn.setEnabled(inst_ver == exe_ver)
             self._rows.append(row)
             pl.addWidget(row)
-        self.content.addWidget(panel)
+        scroll = QScrollArea()
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setWidgetResizable(True)
+        scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+        bar = scroll.verticalScrollBar()
+        style = AircraftScrollStyle("Fusion")
+        style.setParent(bar)
+        bar.setStyle(style)
+        # Qt scrolls the existing viewport pixels. Paint an opaque surface
+        # behind the translucent rows so exposed strips cannot retain old text.
+        inner = QWidget()
+        inner.setObjectName("aircraftList")
+        inner.setStyleSheet("QWidget#aircraftList { background-color: #101010; }")
+        inset = QVBoxLayout(inner)
+        inset.setContentsMargins(20, 0, 16, 0)
+        inset.addWidget(panel)
+        scroll.setWidget(inner)
+        self.content.addWidget(scroll, 1)
 
+        footer = QVBoxLayout()
+        footer.setContentsMargins(20, 0, 20, 0)
+        footer.setSpacing(0)
+        self.content.addLayout(footer)
         # Update banner
-        inst_ver = installed_version(self.scripts_dir)
-        exe_ver  = exe_version()
-        if inst_ver and inst_ver != exe_ver:
+        if inst_ver != exe_ver:
             banner = QFrame(); banner.setStyleSheet("background:#2a1a0e; border-radius:6px;")
             bl = QHBoxLayout(banner); bl.setContentsMargins(10, 6, 10, 6)
-            bl.addWidget(QLabel(
-                f"New version available: v{exe_ver}  (installed: v{inst_ver})",
-            ))
+            message = QLabel(f"Update to v{exe_ver} before applying profiles. "
+                             f"Installed: {inst_ver or 'unknown'}")
+            message.setWordWrap(True)
+            bl.addWidget(message, 1)
             upd = QPushButton("Update now")
             upd.setObjectName("secbtn"); upd.setCursor(Qt.PointingHandCursor)
             upd.clicked.connect(self._do_update)
             bl.addWidget(upd)
-            self.content.addSpacing(8)
-            self.content.addWidget(banner)
+            footer.addSpacing(8)
+            footer.addWidget(banner)
 
         # Status + progress
-        self.content.addSpacing(8)
-        self.content.addWidget(self.status_lbl)
-        self.content.addSpacing(4)
-        self.content.addWidget(self.progress)
-
-        # Spacer
-        self.content.addStretch()
+        footer.addSpacing(8)
+        footer.addWidget(self.status_lbl)
+        footer.addSpacing(4)
+        footer.addWidget(self.progress)
 
         # Apply — tam genişlik, büyük
         btn_apply = self._make_btn("Apply", "apply", self._do_apply)
-        btn_apply.setFixedHeight(72)
+        btn_apply.setMinimumHeight(72)
         btn_apply.setToolTip("Write selected aircraft to Export.lua and activate the randomizer.")
-        self.content.addWidget(btn_apply)
-        self.content.addSpacing(6)
+        btn_apply.setEnabled(inst_ver == exe_ver)
+        footer.addWidget(btn_apply)
+        footer.addSpacing(6)
         self._btn_apply = btn_apply
 
         # 6 ikon butonu — tek satır
         _ICON_BTNS = [
             ("\uE72C", "iconbtn_update",   self._show_update_screen, "Update: copy updated Lua scripts to DCS."),
-            ("\uE7A7", "iconbtn_deactivate", self._do_reset, "Deactivate Randomizer: Deactivates the randomizer and restores your own Export.lua."),
+            ("\uE7A7", "iconbtn_deactivate", self._do_reset, "Deactivate DSR and keep other Export.lua hooks."),
             ("\uE896", "iconbtn_import",   self._do_import_settings, "Import Settings from a backup folder."),
             ("\uE898", "iconbtn_export",   self._do_export_settings, "Export Settings to a backup folder."),
             ("\uE734", "iconbtn_defaults", self._do_reset_settings,  "Defaults: reset switches to factory defaults."),
@@ -927,13 +1375,21 @@ class MainWindow(QWidget):
             btn.setToolTip(tip)
             btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
             btn.setFixedHeight(56)
+            if obj in ("iconbtn_import", "iconbtn_defaults"):
+                btn.setEnabled(inst_ver == exe_ver)
             btn.clicked.connect(slot)
             icon_row.addWidget(btn)
-        self.content.addLayout(icon_row)
-        self.content.addSpacing(8)
+        footer.addLayout(icon_row)
+        footer.addSpacing(8)
 
         # Kalıcı settings dialog — ilk açılışta placeholder, çark'a tıklanınca dolar
-        self._open_persistent_settings_dialog()
+        if QApplication.desktop().availableGeometry(self).width() >= self.width() + 810:
+            self._open_persistent_settings_dialog()
+
+    def _refresh_settings(self, keys=None):
+        dlg = getattr(self, "_persistent_settings_dlg", None)
+        if dlg is not None and dlg._key and (keys is None or dlg._key in keys):
+            dlg.load_aircraft(dlg._key, self.scripts_dir)
 
     def _open_persistent_settings_dialog(self):
         """Ana pencereyle birlikte sağında duran, kalıcı settings dialog'unu aç."""
@@ -964,17 +1420,21 @@ class MainWindow(QWidget):
         if x + dlg.width() > screen.right():
             x = geo.left() - dlg.width() - 10
         y = max(screen.top(), min(y, screen.bottom() - dlg.height()))
-        dlg.move(x, y)
+        dlg.move(max(screen.left(), x), y)
 
     def closeEvent(self, e):
         dlg = getattr(self, "_persistent_settings_dlg", None)
         if dlg is not None:
+            if not dlg.confirm_leave():
+                e.ignore()
+                return
             dlg.close()
         super().closeEvent(e)
         QApplication.quit()
 
     def moveEvent(self, e):
-        self._reposition_settings_dialog()
+        if not getattr(self, "_moving_pair", False):
+            self._reposition_settings_dialog()
         super().moveEvent(e)
 
     def _mark_pending(self, update_status=True):
@@ -996,54 +1456,28 @@ class MainWindow(QWidget):
             btn.setStyleSheet("")  # QSS'den #apply stilini yeniden uygular
 
     def _selected_keys(self):
-        return {row.key for row in self._rows if row.is_checked()}
+        return {row.key for row in self._rows if row._checked}
 
     # ── Apply ─────────────────────────────────────────────────────────────────
 
     def _do_apply(self):
         try:
             selected = self._selected_keys()
-            save_config(self.scripts_dir, selected)
-            export = export_lua_path(self.scripts_dir)
-
-            if not selected:
-                bak = backup_path(self.scripts_dir)
-                if os.path.isfile(bak):
-                    shutil.copy2(bak, export)
-                    self._clear_pending()
-                    self.set_status("No aircraft selected — stock Export.lua restored.", color=MUTED)
-                elif os.path.isfile(export):
-                    os.remove(export)
-                    self._clear_pending()
-                    self.set_status("No aircraft selected — Export.lua removed.", color=MUTED)
-                else:
-                    self._clear_pending()
-                    self.set_status("No aircraft selected.", color=MUTED)
-                return
-
-            bak = backup_path(self.scripts_dir)
-            if not os.path.isfile(bak) and os.path.isfile(export):
-                with open(export, "r", encoding="utf-8", errors="ignore") as f:
-                    c = f.read()
-                if not has_cr_block(c):
-                    shutil.copy2(export, bak)
-
-            if os.path.isfile(export):
-                with open(export, "r", encoding="utf-8", errors="ignore") as f:
-                    c = f.read()
-                cleaned = remove_cr_block(c).strip()
-                new_block = build_cr_block(selected)
-                content = (cleaned + "\n\n" + new_block + "\n") if cleaned else (new_block + "\n")
-            else:
-                content = build_fresh_export_lua(selected)
-
-            with open(export, "w", encoding="utf-8") as f:
-                f.write(content)
-
+            for key in ["core", *selected]:
+                path = Path(self.scripts_dir) / "DSR" / f"{key}.lua"
+                check_path(path.parent, directory=True)
+                check_path(path)
+                if not path.is_file():
+                    raise FileNotFoundError(f"Missing {path.name}. Run Update first.")
+            require_dsr_core(Path(self.scripts_dir) / "DSR" / "core.lua")
+            update_export(self.scripts_dir, selected, persist=True)
             self._clear_pending()
+            if not selected:
+                self.set_status("No aircraft selected.", color=MUTED)
+                return
             self.progress.show()
             self.progress.setValue(0)
-            self._progress_step(0, f"Export.lua updated — {len(selected)} aircraft active.", GREEN)
+            self._progress_step(0, f"Export.lua updated — {len(selected)} profiles active.", GREEN)
 
         except Exception as e:
             self._err("Apply failed", str(e))
@@ -1061,27 +1495,15 @@ class MainWindow(QWidget):
     # ── Reset ─────────────────────────────────────────────────────────────────
 
     def _do_reset(self):
-        if not self._ask("Reset",
-                         "All selections will be cleared and your original Export.lua will be restored.\n\nContinue?"):
+        if not self._ask("Deactivate",
+                         "Clear aircraft selections and remove only DSR from Export.lua?"):
             return
         try:
-            bak    = backup_path(self.scripts_dir)
-            export = export_lua_path(self.scripts_dir)
-            if os.path.isfile(bak):
-                shutil.copy2(bak, export)
-                for row in self._rows:
-                    row.set_checked(False)
-                save_config(self.scripts_dir, set())
-                self.set_status("Stock Export.lua restored.", color=GREEN)
-            else:
-                QMessageBox.warning(self, "No backup found",
-                    "No stock backup exists.\nExport.lua will be removed instead.")
-                if os.path.isfile(export):
-                    os.remove(export)
-                for row in self._rows:
-                    row.set_checked(False)
-                save_config(self.scripts_dir, set())
-                self.set_status("No backup found — Export.lua removed.", color=MUTED)
+            update_export(self.scripts_dir, set(), persist=True)
+            for row in self._rows:
+                row.set_checked(False)
+            self._clear_pending()
+            self.set_status("Randomizer deactivated.", color=GREEN)
         except Exception as e:
             self._err("Error", str(e))
             self.set_status(f"Error: {e}", color=HL)
@@ -1089,36 +1511,19 @@ class MainWindow(QWidget):
     # ── Uninstall ─────────────────────────────────────────────────────────────
 
     def _confirm_uninstall(self):
-        bak = backup_path(self.scripts_dir)
-        extra = ("Your original Export.lua will be restored from backup."
-                 if os.path.isfile(bak) else
-                 "No backup found — Export.lua will be deleted.")
-        if self._ask("Uninstall",
-                     f"This will remove DCS Switch Randomizer completely.\n\n{extra}\n\nContinue?"):
+        if self._ask("Uninstall", "Remove DSR and its settings? A backup will be kept in Scripts/DSR_Backups. Other Export.lua hooks will be kept."):
             self._do_uninstall()
 
     def _do_uninstall(self):
         try:
             scripts = self.scripts_dir
-            cr_dir  = os.path.join(scripts, "DSR")
-            export  = export_lua_path(scripts)
-            bak     = backup_path(scripts)
-            if os.path.isfile(bak):
-                shutil.copy2(bak, export)
-                os.remove(bak)
-            else:
-                if os.path.isfile(export):
-                    with open(export, "r", encoding="utf-8", errors="ignore") as f:
-                        c = f.read()
-                    cleaned = remove_cr_block(c).strip()
-                    if cleaned:
-                        with open(export, "w", encoding="utf-8") as f:
-                            f.write(cleaned + "\n")
-                    else:
-                        os.remove(export)
-            if os.path.isdir(cr_dir):
-                shutil.rmtree(cr_dir)
-            self._info("Uninstall complete", "DCS Switch Randomizer has been removed.")
+            dlg = getattr(self, "_persistent_settings_dlg", None)
+            if dlg is not None and not dlg.confirm_leave():
+                return
+            uninstall_files(scripts)
+            if dlg is not None:
+                dlg.load_aircraft(None)
+            self._info("Uninstall complete", "DSR removed. Previous files are in Scripts/DSR_Backups.")
             self.close()
         except Exception as e:
             self._err("Uninstall failed", str(e))
@@ -1127,23 +1532,12 @@ class MainWindow(QWidget):
     # ── Export / Import / Defaults ────────────────────────────────────────────
 
     def _do_reset_settings(self):
-        ddir = json_defaults_dir(self.scripts_dir)
-        if not os.path.isdir(ddir):
-            self._err("Reset to Defaults",
-                      "No factory defaults found.\n\n"
-                      "Defaults are saved during installation or update.\n"
-                      "Re-run the installer to restore them.")
-            return
-        available = {f[:-5]: f for f in os.listdir(ddir)
-                     if f.endswith(".json") and f != "gui_config.json"}
-        if not available:
-            self._err("Reset to Defaults", "Defaults folder is empty.")
-            return
+        available = set(PROFILE_KEYS)
 
         # [1] Aircraft seçim dialogu — Uninstall (_ask) penceresi ile aynı stil
         dlg = QDialog(self)
         dlg.setWindowTitle("Reset to Defaults")
-        dlg.setFixedWidth(340)
+        dlg.setMinimumWidth(340)
         dlg.setStyleSheet(f"""
             QDialog {{
                 background-color: #222222;
@@ -1180,13 +1574,21 @@ class MainWindow(QWidget):
         lay.addWidget(lbl)
         lay.addSpacing(6)
 
-        aircraft_map = {label: key for label, key in AIRCRAFT if key in available}
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setStyleSheet(SCROLL_AREA_STYLE)
+        scroll.setFixedHeight(min(500, QApplication.desktop().availableGeometry(self).height() // 2))
+        choices = QWidget()
+        choices.setStyleSheet(f"background:{PANEL};")
+        items = QVBoxLayout(choices)
+        scroll.setWidget(choices)
+        lay.addWidget(scroll)
         checkboxes = {}
         for label, key in AIRCRAFT:
             if key in available:
                 cb = QCheckBox(label)
                 cb.setChecked(False)
-                lay.addWidget(cb)
+                items.addWidget(cb)
                 checkboxes[key] = cb
 
         lay.addSpacing(10)
@@ -1208,8 +1610,7 @@ class MainWindow(QWidget):
         # [1] Uninstall (_ask) ile aynı açılma konumu: ana pencerenin sağında
         dlg.show()
         dlg.adjustSize()
-        geo = self.frameGeometry()
-        dlg.move(geo.right() + 16, geo.top() + (geo.height() - dlg.height()) // 2)
+        self._place_dialog(dlg)
 
         if dlg.exec_() != QDialog.Accepted:
             return
@@ -1219,12 +1620,13 @@ class MainWindow(QWidget):
             return
 
         try:
-            count = 0
-            cr_dir = os.path.join(self.scripts_dir, "DSR")
-            for key in selected_keys:
-                fname = available[key]
-                shutil.copy2(os.path.join(ddir, fname), os.path.join(cr_dir, fname))
-                count += 1
+            dlg = getattr(self, "_persistent_settings_dlg", None)
+            if dlg is not None and dlg._key in selected_keys and not dlg.confirm_leave():
+                return
+            profiles = {key: prepare_profile(key) for key in selected_keys}
+            restore_profiles(self.scripts_dir, profiles, "defaults")
+            count = len(profiles)
+            self._refresh_settings(selected_keys)
             self.set_status(f"Reset to defaults — {count} aircraft restored.", color=GREEN)
             self._info("Reset complete",
                        f"{count} aircraft settings restored to factory defaults.")
@@ -1232,36 +1634,50 @@ class MainWindow(QWidget):
             self._err("Reset failed", str(e))
             self.set_status(f"Reset error: {e}", color=HL)
 
-    def _json_search_dirs(self):
-        dirs = [THIS_DIR]
-        if self.scripts_dir:
-            dirs.append(os.path.join(self.scripts_dir, "DSR"))
-        return dirs
-
     def _do_export_settings(self):
         chosen = QFileDialog.getExistingDirectory(
             self, "Select folder to export settings into")
         if not chosen:
             return
         try:
-            from datetime import date
-            backup_name = f"DSR_Backup_{date.today().isoformat()}"
-            backup_dir  = os.path.join(chosen, backup_name)
-            os.makedirs(backup_dir, exist_ok=True)
-
-            collected = {}
-            for search_dir in reversed(self._json_search_dirs()):
-                if os.path.isdir(search_dir):
-                    for fname in os.listdir(search_dir):
-                        if fname.endswith(".json") and fname != "gui_config.json":
-                            collected[fname] = os.path.join(search_dir, fname)
-
+            from datetime import datetime
+            dlg = getattr(self, "_persistent_settings_dlg", None)
+            if dlg is not None and not dlg.confirm_leave():
+                return
+            root = Path(self.scripts_dir) / "DSR"
+            check_path(root, directory=True)
+            check_path(root / "json_defaults", directory=True)
+            collected = {p.name: p for key in PROFILE_KEYS
+                         if (p := root / f"{key}.json").is_file()}
             if not collected:
                 self._info("Export", "No JSON settings files found to export.")
                 return
-            for fname, fpath in collected.items():
-                shutil.copy2(fpath, os.path.join(backup_dir, fname))
-
+            stamp = datetime.now().strftime("DSR_Backup_%Y-%m-%d_%H-%M-%S")
+            with TemporaryDirectory(dir=chosen, prefix=".dsr-") as temp:
+                staged = Path(temp) / "profiles"
+                staged.mkdir()
+                for fname, fpath in collected.items():
+                    check_path(fpath)
+                    shutil.copy2(fpath, staged / fname)
+                    baseline = root / "json_defaults" / fname
+                    check_path(baseline)
+                    if baseline.is_file():
+                        folder = staged / "json_defaults"
+                        folder.mkdir(exist_ok=True)
+                        shutil.copy2(baseline, folder / fname)
+                for name in collected:
+                    prepare_profile(Path(name).stem, staged / name, staged / "json_defaults" / name)
+                suffix = 0
+                while True:
+                    backup_name = stamp if not suffix else f"{stamp}_{suffix}"
+                    backup_dir = os.path.join(chosen, backup_name)
+                    try:
+                        if not os.path.lexists(backup_dir):
+                            staged.rename(backup_dir)
+                            break
+                    except FileExistsError:
+                        pass
+                    suffix += 1
             self.set_status(f"Exported {len(collected)} file(s) to {backup_name}.", color=GREEN)
             self._info("Export complete",
                        "Settings exported to:\n" + backup_dir)
@@ -1275,8 +1691,11 @@ class MainWindow(QWidget):
         if not chosen:
             return
         try:
-            json_files = [f for f in os.listdir(chosen)
-                          if f.endswith(".json") and f != "gui_config.json"]
+            json_files = {key: p for key in PROFILE_KEYS
+                          if (p := Path(chosen) / f"{key}.json").is_file()}
+            tomcat = tomcat_source(Path(chosen))
+            if tomcat.is_file():
+                json_files["f14b"] = tomcat
             if not json_files:
                 self._info("Import", "No JSON settings files found in selected folder.")
                 return
@@ -1286,11 +1705,13 @@ class MainWindow(QWidget):
                 "in your DSR installation.\n\nContinue?"
             ):
                 return
-            for dest_dir in self._json_search_dirs():
-                if os.path.isdir(dest_dir):
-                    for fname in json_files:
-                        shutil.copy2(os.path.join(chosen, fname),
-                                     os.path.join(dest_dir, fname))
+            profiles = {key: prepare_profile(key, path, path.parent / "json_defaults" / path.name)
+                        for key, path in json_files.items()}
+            dlg = getattr(self, "_persistent_settings_dlg", None)
+            if dlg is not None and dlg._key in profiles and not dlg.confirm_leave():
+                return
+            restore_profiles(self.scripts_dir, profiles, "import")
+            self._refresh_settings(profiles)
             self.set_status(f"Imported {len(json_files)} file(s).", color=GREEN)
             self._info("Import complete",
                        f"{len(json_files)} settings file(s) imported successfully.")

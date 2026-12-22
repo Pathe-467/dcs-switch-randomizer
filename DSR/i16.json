@@ -1,0 +1,132 @@
+{
+  "aircraft": "I-16",
+  "display_name": "I-16",
+  "delay": 3.0,
+  "bios_module": "I-16",
+  "controls": [
+    {
+      "id": "clock_heat",
+      "label": "Clock heater",
+      "dev": 5,
+      "cmd": 3023,
+      "arg": 23,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "cpt_light",
+      "label": "Cockpit lighting",
+      "dev": 5,
+      "cmd": 3035,
+      "arg": 35,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "nav_light",
+      "label": "Navigation lights",
+      "dev": 5,
+      "cmd": 3025,
+      "arg": 25,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pitot_heat",
+      "label": "Pitot heater",
+      "dev": 5,
+      "cmd": 3024,
+      "arg": 24,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "Radio power",
+      "dev": 5,
+      "cmd": 3028,
+      "arg": 28,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "sight_dim",
+      "label": "Sight brightness",
+      "dev": 5,
+      "cmd": 3034,
+      "arg": 34,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "aircraft": "La-7",
+  "display_name": "La-7",
+  "delay": 3.0,
+  "bios_module": "La7",
+  "controls": [
+    {
+      "id": "elec_landing_light",
+      "label": "Landing light",
+      "dev": 4,
+      "cmd": 3023,
+      "arg": 23,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "elec_nav_lights",
+      "label": "Navigation lights",
+      "dev": 4,
+      "cmd": 3027,
+      "arg": 27,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "inst_panel_cockpit_lights",
+      "label": "Panel lighting",
+      "dev": 4,
+      "cmd": 3006,
+      "arg": 6,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "elec_pitot_heat",
+      "label": "Pitot heat",
+      "dev": 4,
+      "cmd": 3024,
+      "arg": 24,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "elec_radio",
+      "label": "Radio power",
+      "dev": 8,
+      "cmd": 3026,
+      "arg": 26,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio_volume",
+      "label": "Radio volume",
+      "dev": 8,
+      "cmd": 3115,
+      "arg": 115,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "inst_panel_sight_compass_lights",
+      "label": "Sight and compass lights",
+      "dev": 4,
+      "cmd": 3008,
+      "arg": 8,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "elec_uv_lights",
+      "label": "UV lights",
+      "dev": 4,
+      "cmd": 3028,
+      "arg": 28,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

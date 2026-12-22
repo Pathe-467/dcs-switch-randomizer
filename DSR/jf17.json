@@ -1,0 +1,280 @@
+{
+  "aircraft": "JF-17",
+  "display_name": "JF-17 Thunder",
+  "delay": 3.0,
+  "bios_module": "JF-17",
+  "controls": [
+    {
+      "id": "aap_bright_knb",
+      "label": "AAP brightness",
+      "dev": 7,
+      "cmd": 3411,
+      "arg": 909,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hud_bak_reticle_knb",
+      "label": "Backup reticle",
+      "dev": 46,
+      "cmd": 3233,
+      "arg": 731,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "com1_vol_knb",
+      "label": "COM 1 volume",
+      "dev": 29,
+      "cmd": 3436,
+      "arg": 934,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "com2_vol_knb",
+      "label": "COM 2 volume",
+      "dev": 29,
+      "cmd": 3440,
+      "arg": 938,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "console_light_knb",
+      "label": "Console lighting",
+      "dev": 4,
+      "cmd": 3447,
+      "arg": 945,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "flood_light_knb",
+      "label": "Flood lighting",
+      "dev": 4,
+      "cmd": 3448,
+      "arg": 946,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "gear_ind_light_knob",
+      "label": "Gear indicator brightness",
+      "dev": 32,
+      "cmd": 3006,
+      "arg": 504,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hud_bright_knb",
+      "label": "HUD brightness",
+      "dev": 46,
+      "cmd": 3231,
+      "arg": 729,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hud_contr_knb",
+      "label": "HUD contrast",
+      "dev": 46,
+      "cmd": 3230,
+      "arg": 728,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "inst_light_knb",
+      "label": "Instrument lighting",
+      "dev": 4,
+      "cmd": 3446,
+      "arg": 944,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "msl_vol_knb",
+      "label": "Missile tone volume",
+      "dev": 29,
+      "cmd": 3442,
+      "arg": 940,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "oxy_ind_bright_knb",
+      "label": "Oxygen gauge lighting",
+      "dev": 5,
+      "cmd": 3405,
+      "arg": 903,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "radio_vol",
+      "label": "Radio volume",
+      "dev": 24,
+      "cmd": 3047,
+      "arg": 545,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "aar_l_brt_knb",
+      "label": "Refueling light",
+      "dev": 4,
+      "cmd": 3466,
+      "arg": 964,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "tcn_ils_vol_knb",
+      "label": "TACAN and ILS volume",
+      "dev": 29,
+      "cmd": 3441,
+      "arg": 939,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ufcp_bright_knb",
+      "label": "UFCP brightness",
+      "dev": 46,
+      "cmd": 3234,
+      "arg": 732,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "warnpanel_bright_knb",
+      "label": "Warning lights",
+      "dev": 5,
+      "cmd": 3403,
+      "arg": 901,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

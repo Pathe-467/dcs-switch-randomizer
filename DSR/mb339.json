@@ -1,0 +1,281 @@
+{
+  "aircraft": "MB-339A",
+  "display_name": "MB-339A / PAN",
+  "delay": 3.0,
+  "bios_module": "MB-339",
+  "aliases": [
+    "MB-339APAN"
+  ],
+  "controls": [
+    {
+      "id": "fw_ics_adf_vol",
+      "label": "ADF volume",
+      "dev": 1,
+      "cmd": 3400,
+      "arg": 124,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_light_beacon",
+      "label": "Beacon lights",
+      "dev": 1,
+      "cmd": 3169,
+      "arg": 685,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "press_cabin_temp",
+      "label": "Cabin temperature",
+      "dev": 1,
+      "cmd": 3196,
+      "arg": 179,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_com1_squelch",
+      "label": "COM 1 squelch",
+      "dev": 1,
+      "cmd": 3334,
+      "arg": 173,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "fw_com2_bright",
+      "label": "COM 2 brightness",
+      "dev": 1,
+      "cmd": 3351,
+      "arg": 652,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_light_console",
+      "label": "Console lighting",
+      "dev": 1,
+      "cmd": 3160,
+      "arg": 505,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "fw_light_flood",
+      "label": "Flood lighting",
+      "dev": 1,
+      "cmd": 3159,
+      "arg": 504,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "fw_light_formation",
+      "label": "Formation lighting",
+      "dev": 1,
+      "cmd": 3157,
+      "arg": 502,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_com1_vol",
+      "label": "ICS COM 1 volume",
+      "dev": 1,
+      "cmd": 3392,
+      "arg": 116,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_com2_vol",
+      "label": "ICS COM 2 volume",
+      "dev": 1,
+      "cmd": 3394,
+      "arg": 118,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_light_instrument",
+      "label": "Instrument lighting",
+      "dev": 1,
+      "cmd": 3158,
+      "arg": 503,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_intph_vol",
+      "label": "Interphone volume",
+      "dev": 1,
+      "cmd": 3404,
+      "arg": 128,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_mark_vol",
+      "label": "Marker volume",
+      "dev": 1,
+      "cmd": 3402,
+      "arg": 126,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_master_vol",
+      "label": "Master volume",
+      "dev": 1,
+      "cmd": 3405,
+      "arg": 129,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_tcn_vol",
+      "label": "TACAN volume",
+      "dev": 1,
+      "cmd": 3396,
+      "arg": 120,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_vorloc_vol",
+      "label": "VOR and LOC volume",
+      "dev": 1,
+      "cmd": 3398,
+      "arg": 122,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

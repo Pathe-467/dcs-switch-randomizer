@@ -1,0 +1,387 @@
+{
+  "aircraft": "Ka-50",
+  "display_name": "Ka-50 / Ka-50 III",
+  "delay": 3.0,
+  "bios_module": "Ka-50",
+  "aliases": [
+    "Ka-50_3"
+  ],
+  "controls": [
+    {
+      "id": "abris_brightness",
+      "label": "ABRIS brightness",
+      "dev": 9,
+      "cmd": 3008,
+      "arg": 517,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "abris_power",
+      "label": "ABRIS power",
+      "dev": 9,
+      "cmd": 3009,
+      "arg": 130,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "adf_volume",
+      "label": "ADF volume",
+      "dev": 46,
+      "cmd": 3006,
+      "arg": 353,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_adi_sai",
+      "label": "ADI and SAI lights",
+      "dev": 51,
+      "cmd": 3003,
+      "arg": 298,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "light_beacon",
+      "label": "Anti-collision beacon",
+      "dev": 45,
+      "cmd": 3003,
+      "arg": 228,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "elec_aux_brightness",
+      "label": "Auxiliary panel brightness",
+      "dev": 51,
+      "cmd": 3006,
+      "arg": 451,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_rotor_tip",
+      "label": "Blade tip lights",
+      "dev": 45,
+      "cmd": 3001,
+      "arg": 296,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "light_cpt_int",
+      "label": "Cabin light",
+      "dev": 51,
+      "cmd": 3009,
+      "arg": 1001,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "hms_brightness",
+      "label": "Helmet sight brightness",
+      "dev": 23,
+      "cmd": 3001,
+      "arg": 405,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_hsi_adi_brightness",
+      "label": "HSI and ADI brightness",
+      "dev": 51,
+      "cmd": 3004,
+      "arg": 508,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hud_brightness",
+      "label": "HUD brightness",
+      "dev": 7,
+      "cmd": 3001,
+      "arg": 8,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_aux_brightness",
+      "label": "NVG brightness",
+      "dev": 51,
+      "cmd": 3008,
+      "arg": 507,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_cockpit_nvg",
+      "label": "NVG lighting",
+      "dev": 51,
+      "cmd": 3007,
+      "arg": 299,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "light_cockpit_brightness",
+      "label": "Panel brightness",
+      "dev": 51,
+      "cmd": 3002,
+      "arg": 593,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "light_cockpit",
+      "label": "Panel lighting",
+      "dev": 51,
+      "cmd": 3001,
+      "arg": 300,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pvi_brightness",
+      "label": "PVI brightness",
+      "dev": 20,
+      "cmd": 3029,
+      "arg": 327,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "r828_squelch",
+      "label": "R-828 squelch",
+      "dev": 49,
+      "cmd": 3004,
+      "arg": 374,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "r828_volume",
+      "label": "R-828 volume",
+      "dev": 49,
+      "cmd": 3002,
+      "arg": 372,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "shkval_brightness",
+      "label": "Shkval brightness",
+      "dev": 8,
+      "cmd": 3002,
+      "arg": 406,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "skhval_contrast",
+      "label": "Shkval contrast",
+      "dev": 8,
+      "cmd": 3003,
+      "arg": 407,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

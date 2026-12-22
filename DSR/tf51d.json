@@ -1,0 +1,363 @@
+{
+  "aircraft": "TF-51D",
+  "display_name": "TF-51D Mustang",
+  "delay": 3.0,
+  "controls": [
+    {
+      "id": "cockpit_lights",
+      "label": "Cockpit Lights",
+      "dev": 13,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 71,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "cold_air",
+      "label": "Cold Air",
+      "dev": 11,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 158,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "coolant_control_cover",
+      "label": "Coolant Control Cover",
+      "dev": 5,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 168
+    },
+    {
+      "id": "defroster",
+      "label": "Defroster",
+      "dev": 11,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 157,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "detrola_frequency",
+      "label": "Detrola Frequency",
+      "dev": 26,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 137
+    },
+    {
+      "id": "detrola_volume",
+      "label": "Detrola Volume",
+      "dev": 26,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 138,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "hot_air",
+      "label": "Hot Air",
+      "dev": 11,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 159,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "iff_power",
+      "label": "IFF Power",
+      "dev": 27,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 140
+    },
+    {
+      "id": "landing_light",
+      "label": "Landing Light",
+      "dev": 10,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 89
+    },
+    {
+      "id": "left_fluorescent_light",
+      "label": "Left Fluorescent Light",
+      "dev": 10,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 90,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "oil_control_cover",
+      "label": "Oil Control Cover",
+      "dev": 5,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 169
+    },
+    {
+      "id": "oxygen_auto_mix",
+      "label": "Oxygen Auto-Mix",
+      "dev": 7,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 131
+    },
+    {
+      "id": "pitot_heating",
+      "label": "Pitot Heating",
+      "dev": 14,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 105
+    },
+    {
+      "id": "radio_volume",
+      "label": "Radio Volume",
+      "dev": 24,
+      "cmd": 3015,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 116,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "right_fluorescent_light",
+      "label": "Right Fluorescent Light",
+      "dev": 14,
+      "cmd": 3007,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 100,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "starter_cover",
+      "label": "Starter Cover",
+      "dev": 15,
+      "cmd": 3009,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        }
+      ],
+      "arg": 64
+    },
+    {
+      "id": "tail_position_lights",
+      "label": "Tail Position Lights",
+      "dev": 14,
+      "cmd": 3009,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": -1,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ],
+      "arg": 107
+    },
+    {
+      "id": "wing_position_lights",
+      "label": "Wing Position Lights",
+      "dev": 14,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": -1,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ],
+      "arg": 106
+    }
+  ]
+}

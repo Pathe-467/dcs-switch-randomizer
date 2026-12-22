@@ -1,0 +1,164 @@
+{
+  "aircraft": "FW-190D9",
+  "display_name": "Fw 190 D-9",
+  "delay": 3.0,
+  "bios_module": "FW-190D9",
+  "controls": [
+    {
+      "id": "circ_br_cvr",
+      "label": "Breaker guard",
+      "dev": 1,
+      "cmd": 3001,
+      "arg": 138,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "oxy_flow_valve",
+      "label": "Oxygen flow",
+      "dev": 4,
+      "cmd": 3003,
+      "arg": 110,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_alt_knob",
+      "label": "Sight altitude correction",
+      "dev": 21,
+      "cmd": 3012,
+      "arg": 191,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_bright",
+      "label": "Sight brightness",
+      "dev": 21,
+      "cmd": 3004,
+      "arg": 135,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_disc_ctrl",
+      "label": "Sight distance",
+      "dev": 21,
+      "cmd": 3003,
+      "arg": 4,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_gyro",
+      "label": "Sight gyro power",
+      "dev": 21,
+      "cmd": 3001,
+      "arg": 132,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "sight_night",
+      "label": "Sight night filter",
+      "dev": 21,
+      "cmd": 3011,
+      "arg": 134,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OUT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "IN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "sight_wing_span",
+      "label": "Sight wingspan",
+      "dev": 21,
+      "cmd": 3002,
+      "arg": 131,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

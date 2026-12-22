@@ -1,0 +1,560 @@
+{
+  "aircraft": "AJS37",
+  "display_name": "AJS 37 Viggen",
+  "delay": 3.0,
+  "controls": [
+    {
+      "id": "anti_collision_lights",
+      "label": "Anti-Collision Lights",
+      "dev": 17,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 250
+    },
+    {
+      "id": "backup_generator",
+      "label": "Backup Generator",
+      "dev": 19,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 312
+    },
+    {
+      "id": "data_panel",
+      "label": "Data Panel",
+      "dev": 23,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OUT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "IN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 201
+    },
+    {
+      "id": "doppler",
+      "label": "Doppler",
+      "dev": 21,
+      "cmd": 3001,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LAND",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "SEA",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 213
+    },
+    {
+      "id": "emergency_lights",
+      "label": "Emergency Lights",
+      "dev": 17,
+      "cmd": 3010,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 3555
+    },
+    {
+      "id": "engine_de_ice",
+      "label": "Engine De-Ice",
+      "dev": 18,
+      "cmd": 3099,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 310
+    },
+    {
+      "id": "ep_13_brightness",
+      "label": "EP-13 Brightness",
+      "dev": 2,
+      "cmd": 3318,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 6901,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ep_13_contrast",
+      "label": "EP-13 Contrast",
+      "dev": 2,
+      "cmd": 3319,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 6902,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "flood_lights",
+      "label": "Flood Lights",
+      "dev": 17,
+      "cmd": 3007,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 393,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "formation_lights",
+      "label": "Formation Lights",
+      "dev": 17,
+      "cmd": 3003,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 252
+    },
+    {
+      "id": "iff_power",
+      "label": "IFF Power",
+      "dev": 32,
+      "cmd": 3100,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 2,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 308
+    },
+    {
+      "id": "indicator_brightness",
+      "label": "Indicator Brightness",
+      "dev": 17,
+      "cmd": 3021,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "FULL",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "HALF",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 3553
+    },
+    {
+      "id": "instrument_lights",
+      "label": "Instrument Lights",
+      "dev": 17,
+      "cmd": 3008,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 394,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "master_volume",
+      "label": "Master Volume",
+      "dev": 24,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 399,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "navigation_lights",
+      "label": "Navigation Lights",
+      "dev": 17,
+      "cmd": 3002,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": -1,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ],
+      "arg": 251
+    },
+    {
+      "id": "panel_lights",
+      "label": "Panel Lights",
+      "dev": 17,
+      "cmd": 3006,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 392,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "position_lights",
+      "label": "Position Lights",
+      "dev": 17,
+      "cmd": 3004,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 253
+    },
+    {
+      "id": "position_lights_brightness",
+      "label": "Position Lights Brightness",
+      "dev": 17,
+      "cmd": 3005,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "1",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "2",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "3",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 254
+    },
+    {
+      "id": "radar_brightness",
+      "label": "Radar Brightness",
+      "dev": 5,
+      "cmd": 3923,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 391,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "radar_gain",
+      "label": "Radar Gain",
+      "dev": 5,
+      "cmd": 3325,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 152,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "radar_gain_mode",
+      "label": "Radar Gain Mode",
+      "dev": 5,
+      "cmd": 3209,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LIN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "LOG",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 214
+    },
+    {
+      "id": "radio_volume",
+      "label": "Radio Volume",
+      "dev": 30,
+      "cmd": 3112,
+      "enabled": true,
+      "type": "continuous",
+      "arg": 385,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "taxi_landing_lights",
+      "label": "Taxi / Landing Lights",
+      "dev": 17,
+      "cmd": 3009,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LANDING",
+          "delta": -1,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "TAXI",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ],
+      "arg": 3554
+    },
+    {
+      "id": "tils_channel_bank",
+      "label": "TILS Channel Bank",
+      "dev": 22,
+      "cmd": 3511,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "1-10",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "11-20",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 285
+    },
+    {
+      "id": "transponder_mode",
+      "label": "Transponder Mode",
+      "dev": 32,
+      "cmd": 3921,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "A",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "A+C",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ],
+      "arg": 1204
+    },
+    {
+      "id": "transponder_power",
+      "label": "Transponder Power",
+      "dev": 32,
+      "cmd": 3920,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ],
+      "arg": 1203
+    }
+  ]
+}

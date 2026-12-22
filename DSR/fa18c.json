@@ -825,19 +825,19 @@
       "positions": [
         {
           "label": "NORM",
-          "delta": 1,
+          "delta": 0.2,
           "is_default": true,
           "weight": 94
         },
         {
           "label": "REJ 1",
-          "delta": 0,
+          "delta": 0.1,
           "is_default": false,
           "weight": 3
         },
         {
           "label": "REJ 2",
-          "delta": -1,
+          "delta": 0.0,
           "is_default": false,
           "weight": 3
         }
@@ -853,19 +853,19 @@
       "positions": [
         {
           "label": "W/B",
-          "delta": 1,
+          "delta": 0.2,
           "is_default": false,
           "weight": 4
         },
         {
           "label": "VID",
-          "delta": 0,
+          "delta": 0.1,
           "is_default": false,
           "weight": 4
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0.0,
           "is_default": true,
           "weight": 92
         }
@@ -1207,19 +1207,19 @@
       "positions": [
         {
           "label": "ORIDE",
-          "delta": 1,
+          "delta": 0.2,
           "is_default": false,
           "weight": 1
         },
         {
           "label": "NORM",
-          "delta": 0,
+          "delta": 0.1,
           "is_default": false,
           "weight": 1
         },
         {
           "label": "OFF",
-          "delta": -1,
+          "delta": 0.0,
           "is_default": true,
           "weight": 98
         }

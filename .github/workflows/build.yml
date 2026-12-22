@@ -19,10 +19,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11.9"
 
       - name: Install dependencies
-        run: pip install pyinstaller PyQt5
+        run: python -m pip install -r requirements-build.txt
 
       - name: Extract version from tag
         id: version
@@ -43,6 +43,7 @@ jobs:
           pyinstaller `
             --onefile `
             --windowed `
+            --hidden-import PyQt5.sip `
             --icon "DSR\dsricon.ico" `
             --name "dcs-switch-randomizer-${{ steps.version.outputs.tag }}" `
             --clean `
@@ -53,11 +54,7 @@ jobs:
         run: |
           $ver = "${{ steps.version.outputs.tag }}"
           $zipName = "dcs-switch-randomizer-$ver"
-          New-Item -ItemType Directory -Path $zipName
-          Copy-Item "dist\dcs-switch-randomizer-$ver.exe" "$zipName\"
-          Copy-Item "version.txt" "$zipName\"
-          Copy-Item "DSR" "$zipName\" -Recurse
-          Compress-Archive -Path "$zipName" -DestinationPath "$zipName.zip"
+          python -B tools/package_release.py "dist\$zipName.exe" "$zipName.zip"
 
       - name: Create Release
         uses: softprops/action-gh-release@v2

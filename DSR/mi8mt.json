@@ -1,0 +1,327 @@
+{
+  "aircraft": "Mi-8MT",
+  "display_name": "Mi-8MTV2",
+  "delay": 3.0,
+  "bios_module": "Mi-8MT",
+  "aliases": [
+    "Mi-8MTV2"
+  ],
+  "controls": [
+    {
+      "id": "lght_55v",
+      "label": "5.5 V lighting",
+      "dev": 46,
+      "cmd": 3011,
+      "arg": 924,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "arc9_vol",
+      "label": "ARC-9 volume",
+      "dev": 40,
+      "cmd": 3001,
+      "arg": 448,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "arcud_vol",
+      "label": "ARC-UD volume",
+      "dev": 41,
+      "cmd": 3005,
+      "arg": 455,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "c_red_lght_1",
+      "label": "Center red lights 1",
+      "dev": 46,
+      "cmd": 3009,
+      "arg": 894,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "c_red_lght_2",
+      "label": "Center red lights 2",
+      "dev": 46,
+      "cmd": 3010,
+      "arg": 895,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "clock_heat",
+      "label": "Clock heater",
+      "dev": 45,
+      "cmd": 3006,
+      "arg": 521,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "ko50_trg_temp",
+      "label": "KO-50 temperature",
+      "dev": 53,
+      "cmd": 3005,
+      "arg": 468,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "vol_knob_l",
+      "label": "Left master volume",
+      "dev": 36,
+      "cmd": 3009,
+      "arg": 841,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "lst_vol_knob_l",
+      "label": "Left monitor volume",
+      "dev": 36,
+      "cmd": 3002,
+      "arg": 548,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "defrost_left_pitot",
+      "label": "Left pitot heat",
+      "dev": 3,
+      "cmd": 3038,
+      "arg": 519,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "l_red_lght_1",
+      "label": "Left red lights 1",
+      "dev": 46,
+      "cmd": 3005,
+      "arg": 280,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "l_red_lght_2",
+      "label": "Left red lights 2",
+      "dev": 46,
+      "cmd": 3006,
+      "arg": 281,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "r828_vol",
+      "label": "R-828 volume",
+      "dev": 39,
+      "cmd": 3002,
+      "arg": 737,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "r863_vol",
+      "label": "R-863 volume",
+      "dev": 38,
+      "cmd": 3005,
+      "arg": 156,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fr_bck_lght",
+      "label": "Recorder lighting",
+      "dev": 56,
+      "cmd": 3002,
+      "arg": 308,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "defrost_right_pitot",
+      "label": "Right pitot heat",
+      "dev": 3,
+      "cmd": 3039,
+      "arg": 520,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "sgt_bright",
+      "label": "Sight brightness",
+      "dev": 47,
+      "cmd": 3001,
+      "arg": 589,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "jadr1a_vol",
+      "label": "YaDRO volume",
+      "dev": 37,
+      "cmd": 3007,
+      "arg": 743,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

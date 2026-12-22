@@ -4,790 +4,656 @@
 
 CR.register("A-10C_2", {
 
-    -- 0.025 MHz Selector
-    -- POS0=90%(default) / POS1=4% / POS2=3% / POS3=3%
-    { dev=54, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="0.025 MHz Selector" },
-
-    -- 0.1 MHz Selector
-    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=54, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="0.1 MHz Selector" },
-
-    -- 1 MHz Selector
-    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=54, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="1 MHz Selector" },
-
-    -- 10 MHz Selector
-    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=54, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="10 MHz Selector" },
-
-    -- 100 MHz Selector
-    -- POS0=90%(default) / POS1=5% / POS2=5%
-    { dev=54, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="100 MHz Selector" },
-
     -- ABLE-STOW ADI Localizer Bar
     -- OFF=90%(default) / ON=10%
-    { dev=46, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ABLE-STOW ADI Localizer Bar" },
+    { dev=46, cmd=3008, arg=621, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ABLE-STOW ADI Localizer Bar" },
 
     -- Accelerometer & Compass Lights
     -- OFF=90%(default) / ON=10%
-    { dev=49, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Accelerometer & Compass Lights" },
+    { dev=49, cmd=3004, arg=295, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Accelerometer & Compass Lights" },
 
     -- ADI Pitch Trim Knob
-    { dev=47, cmd=3001, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ADI Pitch Trim Knob" },
+    { dev=47, cmd=3001, arg=22, vals={-0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25}, label="ADI Pitch Trim Knob" },
 
     -- Adjust Display Brightness
-    { dev=5, cmd=3006, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Adjust Display Brightness" },
+    { dev=5, cmd=3006, arg=367, vals={0.15, 0.325, 0.325, 0.325, 0.325, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.675, 0.675, 0.675, 0.675, 0.85}, label="Adjust Display Brightness" },
 
     -- Adjust Display Brightness
-    { dev=4, cmd=3009, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Adjust Display Brightness" },
+    { dev=4, cmd=3009, arg=359, vals={0.15, 0.325, 0.325, 0.325, 0.325, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.675, 0.675, 0.675, 0.675, 0.85}, label="Adjust Display Brightness" },
 
     -- Adjust Display Brightness
-    { dev=29, cmd=3001, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Adjust Display Brightness" },
+    { dev=29, cmd=3001, arg=16, vals={0.15, 0.325, 0.325, 0.325, 0.325, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.675, 0.675, 0.675, 0.675, 0.85}, label="Adjust Display Brightness" },
 
     -- Adjust RWR Volume
-    { dev=5, cmd=3007, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Adjust RWR Volume" },
+    { dev=5, cmd=3007, arg=368, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Adjust RWR Volume" },
 
     -- Aerial Refueling Slipway Control Lever
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3016, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Aerial Refueling Slipway Control Lever" },
-
-    -- Aileron Emergency Disengage
-    -- LEFT=5% / OFF=90%(default) / RIGHT=5%
-    { dev=38, cmd=3021, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Aileron Emergency Disengage" },
+    { dev=36, cmd=3016, arg=121, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Aerial Refueling Slipway Control Lever" },
 
     -- AIM Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3009, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="AIM Switch" },
+    { dev=58, cmd=3009, arg=230, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="AIM Switch" },
 
     -- AIM Volume
-    { dev=58, cmd=3010, vals={0, 0.25, 0.5, 0.75, 1.0}, label="AIM Volume" },
+    { dev=58, cmd=3010, arg=229, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="AIM Volume" },
 
     -- Air Conditioner
-    -- MAN=90%(default) / AUTO=4% / COLD=3% / HOT=3%
-    { dev=41, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="Air Conditioner" },
+    -- MAN=90%(default) / AUTO=10%
+    { dev=41, cmd=3010, arg=285, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1}, label="Air Conditioner" },
 
     -- Altimeter Source
     -- RADAR=5% / DELTA=90%(default) / BARO=5%
-    { dev=7, cmd=3005, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Altimeter Source" },
-
-    -- [DISABLED] { dev=57, cmd=3004, vals=..., label="Altitude Above Target, 1000 ft (A-10C)" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
-
-    -- [DISABLED] { dev=57, cmd=3003, vals=..., label="Altitude Above Target, 10000 ft" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    { dev=7, cmd=3005, arg=379, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Altimeter Source" },
 
     -- Anti Skid
     -- OFF=90%(default) / ON=10%
-    { dev=38, cmd=3028, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Anti Skid" },
+    { dev=38, cmd=3028, arg=654, actions={[0]={cmd=3029}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Anti Skid" },
 
     -- Anticollision Lights
     -- OFF=90%(default) / ON=10%
-    { dev=49, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Anticollision Lights" },
-
-    -- APU Fire T-Handle
-    -- OFF=90%(default) / ON=10%
-    { dev=50, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="APU Fire T-Handle" },
+    { dev=49, cmd=3010, arg=289, actions={[0]={cmd=3011}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Anticollision Lights" },
 
     -- APU Generator On/Off
-    -- OFF=90%(default) / ON=10%
-    { dev=1, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="APU Generator On/Off" },
-
-    -- APU On/Off
-    -- OFF=90%(default) / ON=10%
-    { dev=37, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="APU On/Off" },
+    -- OFF=99%(default) / ON=1%
+    { dev=1, cmd=3001, arg=241, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="APU Generator On/Off" },
 
     -- ARC-210, 1 MHz Selector
     -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=55, cmd=3021, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 1 MHz Selector" },
+    { dev=55, cmd=3021, arg=556, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 1 MHz Selector" },
 
     -- ARC-210, 10 MHz Selector
     -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=55, cmd=3023, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 10 MHz Selector" },
+    { dev=55, cmd=3023, arg=555, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 10 MHz Selector" },
 
     -- ARC-210, 100 KHz Selector
     -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
-    { dev=55, cmd=3019, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 100 KHz Selector" },
+    { dev=55, cmd=3019, arg=557, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="ARC-210, 100 KHz Selector" },
 
     -- ARC-210, 100 MHz Selector
     -- POS0=90%(default) / POS1=4% / POS2=3% / POS3=3%
-    { dev=55, cmd=3025, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="ARC-210, 100 MHz Selector" },
+    { dev=55, cmd=3025, arg=554, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="ARC-210, 100 MHz Selector" },
 
     -- ARC-210, 25  KHz Selector
     -- POS0=90%(default) / POS1=4% / POS2=3% / POS3=3%
-    { dev=55, cmd=3017, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="ARC-210, 25  KHz Selector" },
+    { dev=55, cmd=3017, arg=558, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="ARC-210, 25  KHz Selector" },
 
     -- ARC-210, channel select knob
-    { dev=55, cmd=3027, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ARC-210, channel select knob" },
+    { dev=55, cmd=3027, arg=552, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ARC-210, channel select knob" },
 
     -- ARC-210, Global positioning system, NF
-    -- OFF=90%(default) / TR=5% / DF=5%
-    { dev=55, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="ARC-210, Global positioning system, NF" },
+    -- UNCHANGED=90%(default) / PRESS=10%
+    { dev=55, cmd=3003, arg=566, release=0, vals={false, false, false, false, false, false, false, false, false, 1}, label="ARC-210, Global positioning system, NF" },
 
     -- ARC-210, lower FSK
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=55, cmd=3007, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ARC-210, lower FSK" },
+    -- UNCHANGED=90%(default) / PRESS=10%
+    { dev=55, cmd=3007, arg=561, release=0, vals={false, false, false, false, false, false, false, false, false, 1}, label="ARC-210, lower FSK" },
 
-    -- [DISABLED] { dev=55, cmd=3043, vals=..., label="ARC-210, master switch" },
+    -- [DISABLED] { dev=55, cmd=3043, arg=551, vals=..., label="ARC-210, master switch" },
     -- POS0=90%(default) / POS1=5% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1%
 
     -- ARC-210, secondary switch
     -- ECCM MASTER=0%(default) / ECCM=100% / PRST=0% / MAN=0% / MAR=0% / 243=0% / 121 (PULL)=0%
-    { dev=55, cmd=3044, vals={0.1}, label="ARC-210, secondary switch" },
+    { dev=55, cmd=3044, arg=553, vals={0.1}, label="ARC-210, secondary switch" },
 
     -- ARC-210, Select receiv. - transmit., NF
-    -- FM=90%(default) / AM=4% / MAN=3% / PRE=3%
-    { dev=55, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="ARC-210, Select receiv. - transmit., NF" },
+    -- UNCHANGED=90%(default) / PRESS=10%
+    { dev=55, cmd=3004, arg=567, release=0, vals={false, false, false, false, false, false, false, false, false, 1}, label="ARC-210, Select receiv. - transmit., NF" },
 
     -- ARC-210, upper FSK
-    { dev=55, cmd=3005, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ARC-210, upper FSK" },
-
-    -- Arm Ground Safety Override Cover
-    -- OFF=90%(default) / ON=10%
-    { dev=12, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Arm Ground Safety Override Cover" },
-
-    -- Arm Ground Safety Override Switch
-    -- OFF=90%(default) / ON=10%
-    { dev=12, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Arm Ground Safety Override Switch" },
+    -- UNCHANGED=90%(default) / PRESS=10%
+    { dev=55, cmd=3005, arg=563, release=0, vals={false, false, false, false, false, false, false, false, false, 1}, label="ARC-210, upper FSK" },
 
     -- Audio/light
     -- LIGHT=5% / OFF=90%(default) / AUDIO=5%
-    { dev=43, cmd=3009, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Audio/light" },
+    { dev=43, cmd=3009, arg=201, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Audio/light" },
 
     -- Autopilot Mode Select Switch
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=38, cmd=3001, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Autopilot Mode Select Switch" },
+    { dev=38, cmd=3001, arg=132, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Autopilot Mode Select Switch" },
 
     -- Auxiliary Instruments Lights
-    { dev=49, cmd=3003, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Auxiliary Instruments Lights" },
-
-    -- [DISABLED] { dev=39, cmd=3008, vals=..., label="Auxiliary Landing Gear Handle" },
-    -- OFF=90%(default) / ON=10%
-
-    -- Auxiliary Landing Gear Handle Lock button
-    -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3009, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Auxiliary Landing Gear Handle Lock button" },
+    { dev=49, cmd=3003, arg=293, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Auxiliary Instruments Lights" },
 
     -- Battery Power
-    -- OFF=90%(default) / ON=10%
-    { dev=1, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Battery Power" },
+    -- OFF=99%(default) / ON=1%
+    { dev=1, cmd=3006, arg=246, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Battery Power" },
 
     -- Bleed Air
     -- OFF=90%(default) / ON=10%
-    { dev=41, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Bleed Air" },
+    { dev=41, cmd=3006, arg=280, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Bleed Air" },
 
     -- Boost Pumps Left Wing
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Left Wing" },
+    { dev=36, cmd=3005, arg=110, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Left Wing" },
 
     -- Boost Pumps Main Fuselage Left
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Main Fuselage Left" },
+    { dev=36, cmd=3007, arg=112, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Main Fuselage Left" },
 
     -- Boost Pumps Main Fuselage Right
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Main Fuselage Right" },
+    { dev=36, cmd=3008, arg=113, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Main Fuselage Right" },
 
     -- Boost Pumps Right Wing
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Right Wing" },
+    { dev=36, cmd=3006, arg=111, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Boost Pumps Right Wing" },
 
     -- C/RAD switch
     -- POS0=0%(default) / POS1=0% / POS2=100%
-    { dev=69, cmd=3004, vals={0.2}, label="C/RAD switch" },
+    { dev=69, cmd=3004, arg=781, vals={0.2}, label="C/RAD switch" },
 
     -- Canopy Defog
-    { dev=41, cmd=3003, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Canopy Defog" },
-
-    -- [DISABLED] { dev=39, cmd=3014, vals=..., label="Canopy Jettison" },
-    -- OFF=90%(default) / ON=10%
-
-    -- Canopy Jettison Lever Unlock Button
-    -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3015, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Canopy Jettison Lever Unlock Button" },
+    { dev=41, cmd=3003, arg=277, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Canopy Defog" },
 
     -- CDU Page Select
     -- OTHER=0%(default) / POSITION=0% / STEER=100% / WAYPT=0%
-    { dev=22, cmd=3004, vals={0.2}, label="CDU Page Select" },
+    { dev=22, cmd=3004, arg=475, vals={0.2}, label="CDU Page Select" },
 
     -- CDU Power On/Off
     -- OFF=90%(default) / ON=10%
-    { dev=22, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="CDU Power On/Off" },
+    { dev=22, cmd=3005, arg=476, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="CDU Power On/Off" },
 
-    -- [DISABLED] { dev=57, cmd=3005, vals=..., label="Code Wheel 1 (A-10C)" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100% / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    -- CMSP Dispenser (DISP)
+    -- OFF=90%(default) / ON=10%
+    { dev=4, cmd=3016, arg=363, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1}, label="CMSP Dispenser (DISP)" },
 
-    -- [DISABLED] { dev=57, cmd=3006, vals=..., label="Code Wheel 2 (A-10C)" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100% / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    -- CMSP Jammer (JMR)
+    -- OFF=90%(default) / ON=10%
+    { dev=4, cmd=3012, arg=361, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1}, label="CMSP Jammer (JMR)" },
 
-    -- [DISABLED] { dev=57, cmd=3007, vals=..., label="Code Wheel 3 (A-10C)" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100% / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    -- CMSP Missile Warning System (MWS)
+    -- OFF=90%(default) / ON=10%
+    { dev=4, cmd=3010, arg=360, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1}, label="CMSP Missile Warning System (MWS)" },
 
-    -- [DISABLED] { dev=57, cmd=3008, vals=..., label="Code Wheel 4 (A-10C)" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100% / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    -- CMSP Radar Warning Receiver (RWR)
+    -- OFF=90%(default) / ON=10%
+    { dev=4, cmd=3014, arg=362, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1}, label="CMSP Radar Warning Receiver (RWR)" },
 
     -- Console Light
-    { dev=49, cmd=3006, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Console Light" },
-
-    -- Countermeasure Dispenser (DISP)
-    -- OFF=90%(default) / ON=5% / (MENU)=5%
-    { dev=4, cmd=3016, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2}, label="Countermeasure Dispenser (DISP)" },
+    { dev=49, cmd=3006, arg=297, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Console Light" },
 
     -- Cross Feed
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Cross Feed" },
+    { dev=36, cmd=3004, arg=109, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Cross Feed" },
 
     -- Day/Night HUD Mode
     -- NIGHT=90%(default) / DAY=10%
-    { dev=7, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Day/Night HUD Mode" },
+    { dev=7, cmd=3006, arg=380, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Day/Night HUD Mode" },
 
     -- DAY/NIGHT/OFF
     -- OFF=90%(default) / NT=5% / DAY=5%
-    { dev=2, cmd=3036, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="DAY/NIGHT/OFF" },
+    { dev=2, cmd=3036, arg=325, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="DAY/NIGHT/OFF" },
 
     -- DAY/NIGHT/OFF
     -- OFF=90%(default) / NT=5% / DAY=5%
-    { dev=3, cmd=3036, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="DAY/NIGHT/OFF" },
+    { dev=3, cmd=3036, arg=351, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="DAY/NIGHT/OFF" },
 
     -- Delay Switch
     -- OFF=90%(default) / ON=10%
-    { dev=69, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Delay Switch" },
+    { dev=69, cmd=3003, arg=780, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Delay Switch" },
 
     -- EAC On/Off
     -- OFF=90%(default) / ON=10%
-    { dev=38, cmd=3026, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="EAC On/Off" },
-
-    -- EGI HQ TOD
-    -- OFF=90%(default) / ON=10%
-    { dev=54, cmd=3017, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="EGI HQ TOD" },
+    { dev=38, cmd=3026, arg=129, actions={[0]={cmd=3027}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="EAC On/Off" },
 
     -- EGI Power On/Off
     -- OFF=90%(default) / ON=10%
-    { dev=22, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="EGI Power On/Off" },
+    { dev=22, cmd=3006, arg=477, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="EGI Power On/Off" },
 
-    -- [DISABLED] { dev=62, cmd=3002, vals=..., label="ELECT/PNEU" },
+    -- [DISABLED] { dev=62, cmd=3002, arg=60, actions={[-1]={cmd=3002, release=0}, [1]={cmd=3001, release=0}}, vals=..., label="ELECT/PNEU" },
     -- POS0=5% / POS1=90%(default) / POS2=5%
-
-    -- Electronic Countermeasure Jammer (JMR) NF
-    -- OFF=90%(default) / ON=5% / (MENU)=5%
-    { dev=4, cmd=3012, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2}, label="Electronic Countermeasure Jammer (JMR) NF" },
-
-    -- Elevator Emergency Disengage
-    -- LEFT=5% / OFF=90%(default) / RIGHT=5%
-    { dev=38, cmd=3022, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Elevator Emergency Disengage" },
-
-    -- Emergency Brake
-    -- OFF=90%(default) / ON=10%
-    { dev=38, cmd=3030, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Emergency Brake" },
 
     -- Emergency Flood Light
     -- OFF=90%(default) / ON=10%
-    { dev=49, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Emergency Flood Light" },
+    { dev=49, cmd=3007, arg=243, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Emergency Flood Light" },
 
     -- Engine Instruments Lights
-    { dev=49, cmd=3001, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Engine Instruments Lights" },
-
-    -- Engine Operate Left
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=37, cmd=3003, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Engine Operate Left" },
-
-    -- Engine Operate Right
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=37, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Engine Operate Right" },
+    { dev=49, cmd=3001, arg=290, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Engine Instruments Lights" },
 
     -- Extend boarding ladder cover
     -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3011, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Extend boarding ladder cover" },
+    { dev=39, cmd=3011, arg=787, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Extend boarding ladder cover" },
 
     -- External Fuselage Tank Boost Pump
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="External Fuselage Tank Boost Pump" },
+    { dev=36, cmd=3002, arg=107, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="External Fuselage Tank Boost Pump" },
 
     -- External Wing Tanks Boost Pumps
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="External Wing Tanks Boost Pumps" },
-
-    -- Fire Extinguishing Agent Discharge
-    -- Left=5% / Off=90%(default) / Right=5%
-    { dev=50, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Fire Extinguishing Agent Discharge" },
+    { dev=36, cmd=3001, arg=106, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="External Wing Tanks Boost Pumps" },
 
     -- Flap Setting
-    -- DN=90%(default) / MVR=5% / UP=5%
-    { dev=39, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1}, label="Flap Setting" },
-
-    -- Flaps Emergency Retract
-    -- OFF=90%(default) / ON=10%
-    { dev=38, cmd=3023, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Flaps Emergency Retract" },
+    -- DN=2% / MVR=3% / UP=95%(default)
+    { dev=39, cmd=3002, arg=773, vals={0, 0, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Flap Setting" },
 
     -- Flight Instruments Lights
-    { dev=49, cmd=3002, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Flight Instruments Lights" },
+    { dev=49, cmd=3002, arg=292, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Flight Instruments Lights" },
 
     -- Flood Light
-    { dev=49, cmd=3005, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Flood Light" },
+    { dev=49, cmd=3005, arg=296, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Flood Light" },
 
     -- Flow Level Control
-    { dev=41, cmd=3009, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Flow Level Control" },
+    { dev=41, cmd=3009, arg=284, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Flow Level Control" },
 
     -- FM Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="FM Switch" },
+    { dev=58, cmd=3003, arg=224, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="FM Switch" },
 
     -- FM Volume
-    { dev=58, cmd=3004, vals={0, 0.25, 0.5, 0.75, 1.0}, label="FM Volume" },
+    { dev=58, cmd=3004, arg=223, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="FM Volume" },
 
     -- Formation Lights
-    { dev=49, cmd=3009, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Formation Lights" },
-
-    -- Frequency Mode Dial
-    -- MNL=5% / PRESET=90%(default) / GRD=5%
-    { dev=54, cmd=3007, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Frequency Mode Dial" },
-
-    -- Frequency Mode Dial
-    -- OFF=90%(default) / TR=5% / DF=5%
-    { dev=56, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Frequency Mode Dial" },
-
-    -- Frequency Selection Dial
-    -- FM=90%(default) / AM=4% / MAN=3% / PRE=3%
-    { dev=56, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="Frequency Selection Dial" },
+    { dev=49, cmd=3009, arg=288, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Formation Lights" },
 
     -- Fuel display selector
     -- POS0=90%(default) / POS1=4% / POS2=2% / POS3=2% / POS4=2%
-    { dev=36, cmd=3017, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Fuel display selector" },
+    { dev=36, cmd=3017, arg=645, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Fuel display selector" },
 
     -- Full switch
     -- POS0=90%(default) / POS1=2% / POS2=2% / POS3=2% / POS4=2% / POS5=2%
-    { dev=69, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 0.4, 0.5}, label="Full switch" },
+    { dev=69, cmd=3005, arg=782, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2, 0.3, 0.4, 0.5}, label="Full switch" },
 
     -- Function control toggle switch
     -- POS0=90%(default) / POS1=5% / POS2=5%
-    { dev=73, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Function control toggle switch" },
-
-    -- Function Dial
-    -- OFF=90%(default) / MAIN=4% / BOTH=3% / ADF=3%
-    { dev=54, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="Function Dial" },
+    { dev=73, cmd=3001, arg=789, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Function control toggle switch" },
 
     -- Gun Arm Mode
-    -- GUNARM=5% / SAFE=90%(default) / ARM=5%
-    { dev=7, cmd=3002, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Gun Arm Mode" },
+    -- GUNARM=1% / SAFE=98%(default) / ARM=1%
+    { dev=7, cmd=3002, arg=376, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Gun Arm Mode" },
 
     -- HARS Heading
-    { dev=44, cmd=3007, vals={0, 0.25, 0.5, 0.75, 1.0}, label="HARS Heading" },
+    { dev=44, cmd=3007, arg=268, vals={0, 0.25, 0.5, 0.75, 1.0}, label="HARS Heading" },
 
     -- HARS Latitude Dial
-    { dev=44, cmd=3005, vals={0, 0.25, 0.5, 0.75, 1.0}, label="HARS Latitude Dial" },
+    { dev=44, cmd=3005, arg=271, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="HARS Latitude Dial" },
 
     -- HARS MAG VAR
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=44, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS MAG VAR" },
+    { dev=44, cmd=3004, arg=272, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS MAG VAR" },
 
     -- HARS N/S toggle switch
     -- OFF=90%(default) / ON=10%
-    { dev=44, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS N/S toggle switch" },
+    { dev=44, cmd=3003, arg=273, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS N/S toggle switch" },
 
     -- HARS SLAVE-DG mode
     -- OFF=90%(default) / ON=10%
-    { dev=44, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS SLAVE-DG mode" },
+    { dev=44, cmd=3002, arg=270, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS SLAVE-DG mode" },
 
     -- HARS-SAS Override/NORM
     -- OFF=90%(default) / NORM=10%
-    { dev=38, cmd=3031, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS-SAS Override/NORM" },
+    { dev=38, cmd=3031, arg=196, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HARS-SAS Override/NORM" },
 
     -- Hide Stick toggle
     -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3016, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Hide Stick toggle" },
+    { dev=39, cmd=3016, arg=999, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Hide Stick toggle" },
 
     -- HM Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3017, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HM Switch" },
+    { dev=58, cmd=3017, arg=237, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="HM Switch" },
 
     -- IFF antenna switch
     -- ZERO=0%(default) / B=100% / A=0%
-    { dev=43, cmd=3019, vals={0.5}, label="IFF antenna switch" },
+    { dev=43, cmd=3019, arg=706, vals={0.5}, label="IFF antenna switch" },
 
     -- IFF On/Out
     -- OFF=90%(default) / ON=10%
-    { dev=43, cmd=3016, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="IFF On/Out" },
+    { dev=43, cmd=3016, arg=208, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="IFF On/Out" },
 
     -- IFF Reply Dim
-    { dev=43, cmd=3020, vals={0, 0.25, 0.5, 0.75, 1.0}, label="IFF Reply Dim" },
+    { dev=43, cmd=3020, arg=900, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="IFF Reply Dim" },
 
     -- IFF Switch
     -- OFF=100%(default) / ON=0%
-    { dev=58, cmd=3011, vals={0}, label="IFF Switch" },
+    { dev=58, cmd=3011, arg=232, vals={0}, label="IFF Switch" },
 
     -- IFF Volume
-    { dev=58, cmd=3012, vals={0, 0.25, 0.5, 0.75, 1.0}, label="IFF Volume" },
+    { dev=58, cmd=3012, arg=231, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="IFF Volume" },
 
     -- ILS Power
     -- OFF=90%(default) / ON=10%
-    { dev=53, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ILS Power" },
+    { dev=53, cmd=3001, arg=247, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ILS Power" },
 
     -- ILS Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3013, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ILS Switch" },
+    { dev=58, cmd=3013, arg=234, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="ILS Switch" },
 
     -- ILS Volume
-    { dev=53, cmd=3004, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ILS Volume" },
-
-    -- ILS Volume
-    { dev=58, cmd=3014, vals={0, 0.25, 0.5, 0.75, 1.0}, label="ILS Volume" },
+    { dev=53, cmd=3004, arg=250, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="ILS Volume" },
 
     -- INT Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="INT Switch" },
+    { dev=58, cmd=3001, arg=222, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="INT Switch" },
 
     -- INT Volume
-    { dev=58, cmd=3002, vals={0, 0.25, 0.5, 0.75, 1.0}, label="INT Volume" },
+    { dev=58, cmd=3002, arg=221, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="INT Volume" },
+
+    -- Intercom ILS Volume
+    { dev=58, cmd=3014, arg=233, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Intercom ILS Volume" },
 
     -- Intercom volume
-    { dev=58, cmd=3018, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Intercom volume" },
-
-    -- Internal canopy actuator disengage lever
-    -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3013, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Internal canopy actuator disengage lever" },
+    { dev=58, cmd=3018, arg=238, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Intercom volume" },
 
     -- Inverter Switch
     -- TEST=5% / OFF=90%(default) / STBY=5%
-    { dev=1, cmd=3055, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Inverter Switch" },
-
-    -- Jettison Countermeasures
-    -- JTSN=10% / OFF=90%(default)
-    { dev=4, cmd=3008, vals={0, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Jettison Countermeasures" },
+    { dev=1, cmd=3055, arg=242, actions={[-1]={cmd=3055, release=0}, [1]={cmd=3002}}, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Inverter Switch" },
 
     -- JTRS Datalink On/Off)
     -- OFF=90%(default) / ON=10%
-    { dev=7, cmd=3009, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="JTRS Datalink On/Off)" },
+    { dev=7, cmd=3009, arg=383, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="JTRS Datalink On/Off)" },
 
     -- Land Taxi Lights
     -- TAXI=5% / OFF=90%(default) / LAND=5%
-    { dev=49, cmd=3014, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Land Taxi Lights" },
-
-    -- Landing Gear Lever
-    -- DOWN=90%(default) / UP=10%
-    { dev=39, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Landing Gear Lever" },
+    { dev=49, cmd=3014, arg=655, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Land Taxi Lights" },
 
     -- Laser Arm
-    -- TRAIN=5% / SAFE=90%(default) / ARM=5%
-    { dev=7, cmd=3003, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Laser Arm" },
+    -- TRAIN=2% / SAFE=97%(default) / ARM=1%
+    { dev=7, cmd=3003, arg=377, vals={0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Laser Arm" },
 
     -- Left AC Generator Power
     -- OFF=0%(default) / ON=100%
-    { dev=1, cmd=3004, vals={1}, label="Left AC Generator Power" },
-
-    -- Left Engine Fire T-Handle
-    -- OFF=90%(default) / ON=10%
-    { dev=50, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Left Engine Fire T-Handle" },
-
-    -- Left Engine Fuel Flow Control
-    -- OFF=90%(default) / ON=10%
-    { dev=37, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Left Engine Fuel Flow Control" },
-
-    -- Load Button Cover
-    -- OFF=90%(default) / ON=10%
-    { dev=54, cmd=3014, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Load Button Cover" },
+    { dev=1, cmd=3004, arg=244, vals={1}, label="Left AC Generator Power" },
 
     -- Main Air Supply
     -- OFF=90%(default) / ON=10%
-    { dev=41, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Main Air Supply" },
+    { dev=41, cmd=3008, arg=283, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Main Air Supply" },
 
     -- Manual Reversion Flight Control System (MRFCS)
     -- REVERSION=100% / NORM=0%(default)
-    { dev=38, cmd=3024, vals={0}, label="Manual Reversion Flight Control System (MRFCS)" },
+    { dev=38, cmd=3024, arg=184, vals={0}, label="Manual Reversion Flight Control System (MRFCS)" },
 
     -- Master
     -- OFF=90%(default) / STBY=4% / LOW=2% / NORM=2% / EMER=2%
-    { dev=43, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Master" },
+    { dev=43, cmd=3008, arg=200, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Master" },
 
     -- Master Arm
-    -- TRAIN=5% / SAFE=90%(default) / ARM=5%
-    { dev=7, cmd=3001, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Master Arm" },
+    -- TRAIN=2% / SAFE=97%(default) / ARM=1%
+    { dev=7, cmd=3001, arg=375, vals={0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Master Arm" },
 
     -- Master CMS Mode Select
-    -- POS0=90%(default) / POS1=4% / POS2=2% / POS3=2% / POS4=2%
-    { dev=4, cmd=3018, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Master CMS Mode Select" },
-
-    -- Missile Warning System (MWS) NF
-    -- OFF=90%(default) / ON=5% / (MENU)=5%
-    { dev=4, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2}, label="Missile Warning System (MWS) NF" },
+    -- OFF=90%(default) / STBY=4% / MAN=2% / SEMI=2% / AUTO=2%
+    { dev=4, cmd=3018, arg=364, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="Master CMS Mode Select" },
 
     -- Mode Dial
     -- POS0=0%(default) / POS1=0% / POS2=100% / POS3=0% / POS4=0%
-    { dev=74, cmd=3006, vals={0.2}, label="Mode Dial" },
+    { dev=74, cmd=3006, arg=262, vals={0.2}, label="Mode Dial" },
 
     -- Mode switch
     -- POS0=90%(default) / POS1=5% / POS2=5%
-    { dev=69, cmd=3006, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Mode switch" },
+    { dev=69, cmd=3006, arg=783, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Mode switch" },
 
-    -- [DISABLED] { dev=43, cmd=3001, vals=..., label="MODE1-WHEEL1" },
+    -- [DISABLED] { dev=43, cmd=3001, arg=209, vals=..., label="MODE1-WHEEL1" },
     -- POS0=90%(default) / POS1=4% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1% / POS7=1%
 
-    -- [DISABLED] { dev=43, cmd=3002, vals=..., label="MODE1-WHEEL2" },
+    -- [DISABLED] { dev=43, cmd=3002, arg=210, vals=..., label="MODE1-WHEEL2" },
     -- POS0=90%(default) / POS1=4% / POS2=3% / POS3=3%
 
-    -- [DISABLED] { dev=43, cmd=3003, vals=..., label="MODE3A-WHEEL1" },
+    -- [DISABLED] { dev=43, cmd=3003, arg=211, vals=..., label="MODE3A-WHEEL1" },
     -- POS0=90%(default) / POS1=4% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1% / POS7=1%
 
-    -- [DISABLED] { dev=43, cmd=3004, vals=..., label="MODE3A-WHEEL2" },
+    -- [DISABLED] { dev=43, cmd=3004, arg=212, vals=..., label="MODE3A-WHEEL2" },
     -- POS0=90%(default) / POS1=4% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1% / POS7=1%
 
-    -- [DISABLED] { dev=43, cmd=3005, vals=..., label="MODE3A-WHEEL3" },
+    -- [DISABLED] { dev=43, cmd=3005, arg=213, vals=..., label="MODE3A-WHEEL3" },
     -- POS0=90%(default) / POS1=4% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1% / POS7=1%
 
-    -- [DISABLED] { dev=43, cmd=3006, vals=..., label="MODE3A-WHEEL4" },
+    -- [DISABLED] { dev=43, cmd=3006, arg=214, vals=..., label="MODE3A-WHEEL4" },
     -- POS0=90%(default) / POS1=4% / POS2=1% / POS3=1% / POS4=1% / POS5=1% / POS6=1% / POS7=1%
 
     -- Monitor Test Left/Right
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=38, cmd=3011, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Monitor Test Left/Right" },
+    { dev=38, cmd=3011, arg=189, actions={[-1]={cmd=3011, release=0}, [1]={cmd=3033, release=0}}, vals={-1, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 1}, label="Monitor Test Left/Right" },
 
     -- Nightvision Lights
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=49, cmd=3017, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Nightvision Lights" },
+    { dev=49, cmd=3017, arg=194, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Nightvision Lights" },
 
     -- NORM/Standby HUD Mode
     -- STBY=90%(default) / NORM=10%
-    { dev=7, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="NORM/Standby HUD Mode" },
+    { dev=7, cmd=3007, arg=381, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="NORM/Standby HUD Mode" },
 
     -- Nose Illumination
     -- OFF=90%(default) / ON=10%
-    { dev=49, cmd=3012, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Nose Illumination" },
+    { dev=49, cmd=3012, arg=291, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Nose Illumination" },
 
     -- Oxygen Flow Emergency/Normal/Test Mask
-    -- Emergency=5% / Normal=90%(default) / Test=5%
-    { dev=40, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Flow Emergency/Normal/Test Mask" },
+    -- Test=1% / Normal=98%(default) / Emergency=1%
+    { dev=40, cmd=3004, arg=601, actions={[-1]={cmd=3004, release=0}, [1]={cmd=3003}}, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Flow Emergency/Normal/Test Mask" },
 
     -- Oxygen Normal/100%
     -- OFF=90%(default) / ON=10%
-    { dev=40, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Normal/100%" },
+    { dev=40, cmd=3002, arg=602, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Normal/100%" },
 
     -- Oxygen Supply On/Off
     -- OFF=90%(default) / ON=10%
-    { dev=40, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Supply On/Off" },
+    { dev=40, cmd=3001, arg=603, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Oxygen Supply On/Off" },
 
     -- Peak Volume
-    { dev=52, cmd=3002, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Peak Volume" },
+    { dev=52, cmd=3002, arg=705, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Peak Volume" },
 
     -- Pitch SAS Engage left
     -- OFF=90%(default) / ENGAGE=10%
-    { dev=38, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitch SAS Engage left" },
+    { dev=38, cmd=3007, arg=187, actions={[0]={cmd=3008}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitch SAS Engage left" },
 
     -- Pitch SAS Engage right
     -- OFF=90%(default) / ENGAGE=10%
-    { dev=38, cmd=3009, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitch SAS Engage right" },
-
-    -- Pitch/Roll Trim Norm/Emergency Override
-    -- EMER=10% / NORM=90%(default)
-    { dev=38, cmd=3016, vals={0, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Pitch/Roll Trim Norm/Emergency Override" },
+    { dev=38, cmd=3009, arg=188, actions={[0]={cmd=3010}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitch SAS Engage right" },
 
     -- Pitot Heater
-    -- OFF=90%(default) / ON=10%
-    { dev=41, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitot Heater" },
+    -- OFF=98%(default) / ON=2%
+    { dev=41, cmd=3005, arg=279, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitot Heater" },
 
     -- Position Lights, FLASH/OFF/STEADY
     -- STEADY=0% / OFF=0%(default) / FLASH=100%
-    { dev=49, cmd=3008, vals={1}, label="Position Lights, FLASH/OFF/STEADY" },
+    { dev=49, cmd=3008, arg=287, vals={1}, label="Position Lights, FLASH/OFF/STEADY" },
 
     -- Power switch
     -- OFF=90%(default) / ON=10%
-    { dev=69, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Power switch" },
-
-    -- [DISABLED] { dev=54, cmd=3001, vals=..., label="Preset Channel Selector" },
-    -- 0=100%(default) / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100% / 1=0% / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 0=100%
+    { dev=69, cmd=3007, arg=784, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Power switch" },
 
     -- Radar Altimeter Normal/Disabled
     -- OFF=90%(default) / ON=10%
-    { dev=67, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Radar Altimeter Normal/Disabled" },
-
-    -- Radar Warning Receiver (RWR)
-    -- OFF=90%(default) / ON=5% / (MENU)=5%
-    { dev=4, cmd=3014, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2}, label="Radar Warning Receiver (RWR)" },
+    { dev=67, cmd=3001, arg=130, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Radar Altimeter Normal/Disabled" },
 
     -- Refuel Status Indexer Lights
-    { dev=49, cmd=3015, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Refuel Status Indexer Lights" },
+    { dev=49, cmd=3015, arg=193, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Refuel Status Indexer Lights" },
 
     -- Refueling Lighting Dial
-    { dev=49, cmd=3018, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Refueling Lighting Dial" },
+    { dev=49, cmd=3018, arg=116, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Refueling Lighting Dial" },
 
     -- Right AC generator Power
     -- OFF=90%(default) / ON=10%
-    { dev=1, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Right AC generator Power" },
-
-    -- Right Engine Fire T-Handle
-    -- OFF=90%(default) / ON=10%
-    { dev=50, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Right Engine Fire T-Handle" },
-
-    -- Right Engine Fuel Flow Control
-    -- OFF=90%(default) / ON=10%
-    { dev=37, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Right Engine Fuel Flow Control" },
+    { dev=1, cmd=3005, arg=245, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Right AC generator Power" },
 
     -- SAI Pitch Trim
-    { dev=48, cmd=3003, vals={0, 0.25, 0.5, 0.75, 1.0}, label="SAI Pitch Trim" },
+    { dev=48, cmd=3003, arg=66, vals={-0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5}, label="SAI Pitch Trim" },
 
     -- Scorpion HMCS Power
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=75, cmd=3001, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Scorpion HMCS Power" },
+    { dev=75, cmd=3001, arg=550, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Scorpion HMCS Power" },
 
     -- Seat Adjust
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=39, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Seat Adjust" },
-
-    -- Seat Arm Handle
-    -- OFF=90%(default) / ON=10%
-    { dev=39, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Seat Arm Handle" },
+    { dev=39, cmd=3004, arg=770, actions={[-1]={cmd=3004, release=0}, [1]={cmd=3005, release=0}}, vals={-1, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 1}, label="Seat Adjust" },
 
     -- Selector switch
     -- INT=0%(default) / FM=0% / VHF=0% / HF=100% / Blank=0%
-    { dev=58, cmd=3019, vals={0.3}, label="Selector switch" },
+    { dev=58, cmd=3019, arg=239, vals={0.3}, label="Selector switch" },
 
     -- Set Pressure
-    { dev=35, cmd=3001, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Set Pressure" },
+    { dev=35, cmd=3001, arg=62, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Set Pressure" },
 
     -- Signal Amplifier Norm/Override
     -- NORM=90%(default) / OVERRIDE=10%
-    { dev=36, cmd=3009, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Signal Amplifier Norm/Override" },
+    { dev=36, cmd=3009, arg=114, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Signal Amplifier Norm/Override" },
 
     -- Signal Lights
     -- OFF=90%(default) / ON=10%
-    { dev=49, cmd=3013, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Signal Lights" },
+    { dev=49, cmd=3013, arg=294, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Signal Lights" },
 
     -- Signal Volume
-    { dev=74, cmd=3005, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Signal Volume" },
-
-    -- [DISABLED] { dev=57, cmd=3002, vals=..., label="Slant Range UNDER 5 - 5 - 10 (A-10C)" },
-    -- 5=100% / 5=100%(default) / 10 (A-10C)=0%
-
-    -- Speed Brake Emergency Retract
-    -- OFF=90%(default) / ON=10%
-    { dev=38, cmd=3015, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Speed Brake Emergency Retract" },
-
-    -- Squelch
-    -- OFF=90%(default) / ON=10%
-    { dev=54, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Squelch" },
-
-    -- Squelch / TONE
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=56, cmd=3007, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Squelch / TONE" },
+    { dev=74, cmd=3005, arg=261, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Signal Volume" },
 
     -- Stall Volume
-    { dev=52, cmd=3001, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Stall Volume" },
-
-    -- T-Tone Button
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=54, cmd=3009, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="T-Tone Button" },
+    { dev=52, cmd=3001, arg=704, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Stall Volume" },
 
     -- TACAN Channel X/Y Toggle
     -- OFF=90%(default) / ON=10%
-    { dev=74, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="TACAN Channel X/Y Toggle" },
+    { dev=74, cmd=3003, arg=258, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="TACAN Channel X/Y Toggle" },
 
     -- Tank Gate
     -- OFF=90%(default) / ON=10%
-    { dev=36, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Tank Gate" },
+    { dev=36, cmd=3003, arg=108, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Tank Gate" },
 
     -- Targeting Pod Power On/Off
     -- OFF=90%(default) / ON=10%
-    { dev=7, cmd=3004, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Targeting Pod Power On/Off" },
+    { dev=7, cmd=3004, arg=378, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Targeting Pod Power On/Off" },
 
     -- TCN Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3015, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="TCN Switch" },
+    { dev=58, cmd=3015, arg=236, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="TCN Switch" },
 
     -- TCN Volume
-    { dev=58, cmd=3016, vals={0, 0.25, 0.5, 0.75, 1.0}, label="TCN Volume" },
+    { dev=58, cmd=3016, arg=235, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="TCN Volume" },
 
     -- Temp Level Control
-    { dev=41, cmd=3013, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Temp Level Control" },
+    { dev=41, cmd=3013, arg=286, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Temp Level Control" },
 
     -- Temperature/Pressure Control
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=41, cmd=3007, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Temperature/Pressure Control" },
+    { dev=41, cmd=3007, arg=282, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Temperature/Pressure Control" },
 
     -- TEST Reply Dim
-    { dev=43, cmd=3021, vals={0, 0.25, 0.5, 0.75, 1.0}, label="TEST Reply Dim" },
+    { dev=43, cmd=3021, arg=901, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="TEST Reply Dim" },
 
     -- Throttle Friction Control
-    { dev=37, cmd=3006, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Throttle Friction Control" },
+    { dev=37, cmd=3006, arg=128, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Throttle Friction Control" },
 
-    -- TISL AUX Switch (A-10C)
-    -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=57, cmd=3009, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="TISL AUX Switch (A-10C)" },
-
-    -- TISL Mode (A-10C)
-    -- POS0=90%(default) / POS1=4% / POS2=2% / POS3=2% / POS4=2%
-    { dev=57, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4}, label="TISL Mode (A-10C)" },
-
-    -- [DISABLED] { dev=0, cmd=3001, vals=..., label="Toggle Mirrors" },
+    -- [DISABLED] { dev=0, cmd=3001, arg=719, vals=..., label="Toggle Mirrors" },
     -- OFF=90%(default) / ON=10%
 
-    -- [DISABLED] { dev=22, cmd=3003, vals=..., label="Toggle Steerpoint" },
+    -- [DISABLED] { dev=22, cmd=3003, arg=474, actions={[-1]={cmd=3003, release=0}, [1]={cmd=3002, release=0}}, vals=..., label="Toggle Steerpoint" },
     -- POS0=5% / POS1=90%(default) / POS2=5%
 
     -- Turn On/Off CICU
     -- OFF=90%(default) / ON=10%
-    { dev=7, cmd=3008, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Turn On/Off CICU" },
+    { dev=7, cmd=3008, arg=382, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Turn On/Off CICU" },
 
     -- Turn On/Off/Test IFFCC
     -- OFF=90%(default) / TEST=5% / ON=5%
-    { dev=7, cmd=3010, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Turn On/Off/Test IFFCC" },
+    { dev=7, cmd=3010, arg=384, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Turn On/Off/Test IFFCC" },
 
-    -- UHF antenna switch
+    -- UHF 0.025 MHz Selector
+    -- POS0=90%(default) / POS1=4% / POS2=3% / POS3=3%
+    { dev=54, cmd=3006, arg=166, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="UHF 0.025 MHz Selector" },
+
+    -- UHF 0.1 MHz Selector
+    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
+    { dev=54, cmd=3005, arg=165, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="UHF 0.1 MHz Selector" },
+
+    -- UHF 1 MHz Selector
+    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
+    { dev=54, cmd=3004, arg=164, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="UHF 1 MHz Selector" },
+
+    -- UHF 10 MHz Selector
+    -- 0=90%(default) / 1=2% / 2=1% / 3=1% / 4=1% / 5=1% / 6=1% / 7=1% / 8=1% / 9=1%
+    { dev=54, cmd=3003, arg=163, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}, label="UHF 10 MHz Selector" },
+
+    -- UHF 100 MHz Selector
     -- POS0=90%(default) / POS1=5% / POS2=5%
-    { dev=54, cmd=3016, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1}, label="UHF antenna switch" },
+    { dev=54, cmd=3002, arg=162, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="UHF 100 MHz Selector" },
+
+    -- UHF Antenna Switch
+    -- POS0=90%(default) / POS1=5% / POS2=5%
+    { dev=54, cmd=3016, arg=707, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1}, label="UHF Antenna Switch" },
+
+    -- UHF EGI HQ TOD
+    -- OFF=90%(default) / ON=10%
+    { dev=54, cmd=3017, arg=708, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="UHF EGI HQ TOD" },
+
+    -- UHF Frequency Mode Dial
+    -- MNL=5% / PRESET=90%(default) / GRD=5%
+    { dev=54, cmd=3007, arg=167, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="UHF Frequency Mode Dial" },
+
+    -- UHF Function Dial
+    -- OFF=90%(default) / MAIN=4% / BOTH=3% / ADF=3%
+    { dev=54, cmd=3008, arg=168, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="UHF Function Dial" },
+
+    -- UHF Load Button Cover
+    -- OFF=90%(default) / ON=10%
+    { dev=54, cmd=3014, arg=734, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="UHF Load Button Cover" },
+
+    -- [DISABLED] { dev=54, cmd=3001, arg=161, vals=..., label="UHF Preset Channel Selector" },
+    -- 1=100%(default) / 2=0% / 3=0% / 4=0% / 5=0% / 6=0% / 7=0% / 8=0% / 9=0% / 10=0% / 11=0% / 12=0% / 13=0% / 14=0% / 15=0% / 16=0% / 17=0% / 18=0% / 19=0% / 20=0%
+
+    -- UHF Squelch
+    -- OFF=90%(default) / ON=10%
+    { dev=54, cmd=3010, arg=170, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="UHF Squelch" },
 
     -- UHF Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3007, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="UHF Switch" },
+    { dev=58, cmd=3007, arg=228, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="UHF Switch" },
+
+    -- UHF T-Tone Button
+    -- POS0=5% / POS1=90%(default) / POS2=5%
+    { dev=54, cmd=3009, arg=169, actions={[-1]={cmd=3009, release=0}, [1]={cmd=3009, release=0}}, vals={-1, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 1}, label="UHF T-Tone Button" },
 
     -- UHF Volume
-    { dev=58, cmd=3008, vals={0, 0.25, 0.5, 0.75, 1.0}, label="UHF Volume" },
+    { dev=58, cmd=3008, arg=227, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="UHF Volume" },
+
+    -- UHF Volume
+    { dev=54, cmd=3011, arg=171, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="UHF Volume" },
 
     -- Use Steerpoint From Active Flight Plan
     -- FLTPLAN=5% / MARK=90%(default) / MISSION=5%
-    { dev=22, cmd=3001, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Use Steerpoint From Active Flight Plan" },
+    { dev=22, cmd=3001, arg=473, vals={0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2}, label="Use Steerpoint From Active Flight Plan" },
+
+    -- VHF FM Frequency Mode Dial
+    -- OFF=90%(default) / TR=5% / DF=5%
+    { dev=56, cmd=3003, arg=152, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="VHF FM Frequency Mode Dial" },
+
+    -- VHF FM Frequency Selection Dial
+    -- EMER FM=2% / EMER AM=2% / MAN=86%(default) / PRE=10%
+    { dev=56, cmd=3004, arg=149, vals={0, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3}, label="VHF FM Frequency Selection Dial" },
+
+    -- VHF FM Squelch / TONE
+    -- POS0=5% / POS1=90%(default) / POS2=5%
+    { dev=56, cmd=3007, arg=148, actions={[1]={cmd=3008, release=0}}, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="VHF FM Squelch / TONE" },
+
+    -- VHF FM Volume
+    { dev=56, cmd=3005, arg=147, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VHF FM Volume" },
 
     -- VHF Switch
     -- OFF=90%(default) / ON=10%
-    { dev=58, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="VHF Switch" },
+    { dev=58, cmd=3005, arg=226, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="VHF Switch" },
 
     -- VHF Volume
-    { dev=58, cmd=3006, vals={0, 0.25, 0.5, 0.75, 1.0}, label="VHF Volume" },
+    { dev=58, cmd=3006, arg=225, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VHF Volume" },
 
     -- Video selector toggle switch (N/A)
     -- POS0=90%(default) / POS1=5% / POS2=5%
-    { dev=73, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Video selector toggle switch (N/A)" },
-
-    -- Volume
-    { dev=54, cmd=3011, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Volume" },
-
-    -- Volume
-    { dev=56, cmd=3005, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Volume" },
+    { dev=73, cmd=3002, arg=790, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Video selector toggle switch (N/A)" },
 
     -- Weapon Station Lights. No function
-    { dev=49, cmd=3016, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Weapon Station Lights. No function" },
+    { dev=49, cmd=3016, arg=195, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Weapon Station Lights. No function" },
 
     -- Windshield Defog/Deice
     -- OFF=90%(default) / ON=10%
-    { dev=41, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Windshield Defog/Deice" },
+    { dev=41, cmd=3002, arg=276, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Windshield Defog/Deice" },
 
     -- Windshield Rain Removal/Wash
     -- POS0=5% / POS1=90%(default) / POS2=5%
-    { dev=41, cmd=3004, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Windshield Rain Removal/Wash" },
+    { dev=41, cmd=3004, arg=278, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Windshield Rain Removal/Wash" },
 
     -- Yaw SAS Engage left
     -- OFF=90%(default) / ENGAGE=10%
-    { dev=38, cmd=3003, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Yaw SAS Engage left" },
+    { dev=38, cmd=3003, arg=185, actions={[0]={cmd=3004}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Yaw SAS Engage left" },
 
     -- Yaw SAS Engage right
     -- OFF=90%(default) / ENGAGE=10%
-    { dev=38, cmd=3005, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Yaw SAS Engage right" },
+    { dev=38, cmd=3005, arg=186, actions={[0]={cmd=3006}}, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Yaw SAS Engage right" },
 
     -- Yaw Trim
-    { dev=38, cmd=3013, vals={0, 0.25, 0.5, 0.75, 1.0}, label="Yaw Trim" },
-
-    -- Zeroise Cover
-    -- OFF=90%(default) / ON=10%
-    { dev=69, cmd=3001, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Zeroise Cover" },
-
-    -- Zeroise Switch
-    -- OFF=90%(default) / ON=10%
-    { dev=69, cmd=3002, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Zeroise Switch" },
+    { dev=38, cmd=3013, arg=192, vals={-0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5}, label="Yaw Trim" },
 
 }, 3.0)

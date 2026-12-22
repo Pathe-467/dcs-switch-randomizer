@@ -1,0 +1,123 @@
+{
+  "aircraft": "FW-190A8",
+  "display_name": "Fw 190 A-8",
+  "delay": 3.0,
+  "bios_module": "FW-190A8",
+  "controls": [
+    {
+      "id": "cbr_cover1",
+      "label": "Breaker guard 1",
+      "dev": 1,
+      "cmd": 3001,
+      "arg": 138,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "cbr_cover2",
+      "label": "Breaker guard 2",
+      "dev": 1,
+      "cmd": 3077,
+      "arg": 139,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "oxy_flow_valve",
+      "label": "Oxygen flow",
+      "dev": 4,
+      "cmd": 3003,
+      "arg": 110,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_bright",
+      "label": "Sight brightness",
+      "dev": 21,
+      "cmd": 3001,
+      "arg": 133,
+      "enabled": true,
+      "type": "continuous",
+      "values": [
+        1.0,
+        0.75,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "sight_smoke",
+      "label": "Sight filter",
+      "dev": 21,
+      "cmd": 3004,
+      "arg": 134,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OUT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "IN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

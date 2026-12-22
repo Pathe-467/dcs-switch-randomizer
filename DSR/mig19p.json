@@ -1,0 +1,235 @@
+{
+  "aircraft": "MiG-19P",
+  "display_name": "MiG-19P",
+  "delay": 3.0,
+  "bios_module": "MiG-19P",
+  "controls": [
+    {
+      "id": "ark5_inst_light",
+      "label": "ARK-5 lighting",
+      "dev": 20,
+      "cmd": 3351,
+      "arg": 351,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "ark5_vol",
+      "label": "ARK-5 volume",
+      "dev": 20,
+      "cmd": 3352,
+      "arg": 352,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "cpt_heating",
+      "label": "Cabin heater",
+      "dev": 8,
+      "cmd": 3246,
+      "arg": 246,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "cpt_vent_sw",
+      "label": "Cabin vent",
+      "dev": 8,
+      "cmd": 3225,
+      "arg": 225,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLOSED",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "OPEN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "arufosh_lamp_l",
+      "label": "Left UV lamp",
+      "dev": 6,
+      "cmd": 3226,
+      "arg": 226,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "pitot_pw_sw",
+      "label": "Pitot heat",
+      "dev": 3,
+      "cmd": 3209,
+      "arg": 209,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radar_scr_bright",
+      "label": "Radar brightness",
+      "dev": 14,
+      "cmd": 3486,
+      "arg": 486,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "radio_on_off",
+      "label": "Radio noise suppression",
+      "dev": 17,
+      "cmd": 3326,
+      "arg": 326,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "radio_vol",
+      "label": "Radio volume",
+      "dev": 17,
+      "cmd": 3327,
+      "arg": 327,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "flood_lamp_r",
+      "label": "Right flood light",
+      "dev": 6,
+      "cmd": 3522,
+      "arg": 522,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "arufosh_lamp_r",
+      "label": "Right UV lamp",
+      "dev": 6,
+      "cmd": 3227,
+      "arg": 227,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "asp5_bright",
+      "label": "Sight brightness",
+      "dev": 11,
+      "cmd": 3358,
+      "arg": 358,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    }
+  ]
+}

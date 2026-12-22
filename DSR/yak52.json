@@ -1,0 +1,102 @@
+{
+  "aircraft": "Yak-52",
+  "display_name": "Yak-52",
+  "delay": 3.0,
+  "bios_module": "Yak-52",
+  "controls": [
+    {
+      "id": "front_fuel_gauge_dim",
+      "label": "Fuel gauge dimmer",
+      "dev": 16,
+      "cmd": 3002,
+      "arg": 178,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "1",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "front_icom_vol",
+      "label": "Intercom volume",
+      "dev": 28,
+      "cmd": 3001,
+      "arg": 80,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_radio_vol",
+      "label": "Radio volume",
+      "dev": 28,
+      "cmd": 3004,
+      "arg": 81,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_rdf_volume",
+      "label": "RDF volume",
+      "dev": 21,
+      "cmd": 3001,
+      "arg": 247,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "front_vhf_radio_sq",
+      "label": "VHF squelch",
+      "dev": 27,
+      "cmd": 3020,
+      "arg": 91,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

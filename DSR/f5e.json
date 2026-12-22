@@ -23,7 +23,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 46
     },
     {
       "id": "armament_panel_lights_knob",
@@ -31,7 +32,15 @@
       "dev": 12,
       "cmd": 3007,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 363,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "armament_selector_centerline",
@@ -53,7 +62,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 349
     },
     {
       "id": "armament_selector_left_inbd",
@@ -75,7 +85,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 348
     },
     {
       "id": "armament_selector_left_outbd",
@@ -97,7 +108,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 347
     },
     {
       "id": "armament_selector_left_wingtip",
@@ -119,7 +131,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 346
     },
     {
       "id": "armament_selector_right_inbd",
@@ -141,7 +154,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 350
     },
     {
       "id": "armament_selector_right_outbd",
@@ -163,7 +177,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 351
     },
     {
       "id": "armament_selector_right_wingtip",
@@ -185,7 +200,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 352
     },
     {
       "id": "auto_flap_thumb_switch",
@@ -213,7 +229,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 115
     },
     {
       "id": "battery_switch",
@@ -235,7 +252,8 @@
           "is_default": true,
           "weight": 99
         }
-      ]
+      ],
+      "arg": 387
     },
     {
       "id": "bombs_arm_switch",
@@ -269,7 +287,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 341
     },
     {
       "id": "cabin_press_switch",
@@ -297,7 +316,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 371
     },
     {
       "id": "cabin_press_cover",
@@ -319,7 +339,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 370
     },
     {
       "id": "cabin_temp_switch",
@@ -371,7 +392,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 372
     },
     {
       "id": "cabin_temperature_knob",
@@ -379,7 +401,22 @@
       "dev": 9,
       "cmd": 3004,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 373,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "canopy_defog_knob",
@@ -387,7 +424,15 @@
       "dev": 9,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 374,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "cb_26_volt_ac_power",
@@ -410,7 +455,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 453
     },
     {
       "id": "cb_attd_hdg_ref_sys_a",
@@ -433,7 +479,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 454
     },
     {
       "id": "cb_attd_hdg_ref_sys_b",
@@ -456,7 +503,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 461
     },
     {
       "id": "cb_attd_hdg_ref_sys_c",
@@ -479,7 +527,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 468
     },
     {
       "id": "cb_cabin_air_valves",
@@ -502,7 +551,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 234
     },
     {
       "id": "cb_cabin_cond",
@@ -525,7 +575,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 464
     },
     {
       "id": "cb_caution_warn_lights_dim",
@@ -548,7 +599,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 244
     },
     {
       "id": "cb_central_air_data_computer",
@@ -571,7 +623,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 455
     },
     {
       "id": "cb_eng_ign_l_eng_inst_hyd_ind",
@@ -594,7 +647,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 456
     },
     {
       "id": "cb_fuel_qty_primary",
@@ -617,7 +671,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 467
     },
     {
       "id": "cb_ignition_inverter_power",
@@ -640,7 +695,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 473
     },
     {
       "id": "cb_inst_lights",
@@ -663,7 +719,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 238
     },
     {
       "id": "cb_jettison_control",
@@ -686,7 +743,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 286
     },
     {
       "id": "cb_l_boost_cl_tip_tank_fuel_cont",
@@ -709,7 +767,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 472
     },
     {
       "id": "cb_l_eng_aux_door",
@@ -732,7 +791,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 463
     },
     {
       "id": "cb_l_eng_start_ab_cont",
@@ -755,7 +815,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 474
     },
     {
       "id": "cb_ldg_taxi_lamp_pwr",
@@ -778,7 +839,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 246
     },
     {
       "id": "cb_left_aim_9_cont",
@@ -801,7 +863,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 290
     },
     {
       "id": "cb_left_aim_9_power",
@@ -824,7 +887,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 450
     },
     {
       "id": "cb_left_gun_firing",
@@ -847,7 +911,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 451
     },
     {
       "id": "cb_left_le_flap_cont",
@@ -870,7 +935,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 477
     },
     {
       "id": "cb_left_te_flap_cont",
@@ -893,7 +959,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 479
     },
     {
       "id": "cb_oxy_qty_canopy_seal",
@@ -916,7 +983,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 245
     },
     {
       "id": "cb_pitot_heater",
@@ -939,7 +1007,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 231
     },
     {
       "id": "cb_pylon_tank_fuel_cont",
@@ -962,7 +1031,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 471
     },
     {
       "id": "cb_r_eng_aux_doors",
@@ -985,7 +1055,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 239
     },
     {
       "id": "cb_r_eng_start_ab_cont",
@@ -1008,7 +1079,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 475
     },
     {
       "id": "cb_r_oil_hyd_ind_fuel_qty_sel",
@@ -1031,7 +1103,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 233
     },
     {
       "id": "cb_right_aim_9_cont",
@@ -1054,7 +1127,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 291
     },
     {
       "id": "cb_right_aim_9_power",
@@ -1077,7 +1151,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 457
     },
     {
       "id": "cb_right_gun_firing",
@@ -1100,7 +1175,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 458
     },
     {
       "id": "cb_right_le_flap_cont",
@@ -1123,7 +1199,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 478
     },
     {
       "id": "cb_right_te_flap_cont_ind",
@@ -1146,7 +1223,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 480
     },
     {
       "id": "cb_tacan",
@@ -1169,7 +1247,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 469
     },
     {
       "id": "cb_total_temp_probe_htr",
@@ -1192,7 +1271,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 462
     },
     {
       "id": "cb_trim_control",
@@ -1215,7 +1295,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 460
     },
     {
       "id": "cb_uhf_command_radio",
@@ -1238,7 +1319,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 476
     },
     {
       "id": "cb_wpn_arming",
@@ -1261,7 +1343,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 284
     },
     {
       "id": "cb_wpn_mode_sel_aim_9_intlk",
@@ -1284,7 +1367,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 288
     },
     {
       "id": "cb_wpn_pwr_center_line",
@@ -1307,7 +1391,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 281
     },
     {
       "id": "cb_wpn_pwr_left_inbd",
@@ -1330,7 +1415,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 280
     },
     {
       "id": "cb_wpn_pwr_left_outbd",
@@ -1353,7 +1439,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 283
     },
     {
       "id": "cb_wpn_pwr_right_inbd",
@@ -1376,7 +1463,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 282
     },
     {
       "id": "cb_wpn_pwr_right_outbd",
@@ -1399,7 +1487,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 285
     },
     {
       "id": "cb_wpn_release",
@@ -1422,7 +1511,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 287
     },
     {
       "id": "chaff_mode_selector",
@@ -1456,7 +1546,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 400
     },
     {
       "id": "compass_switch",
@@ -1478,7 +1569,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 220
     },
     {
       "id": "console_lights_knob",
@@ -1486,7 +1578,15 @@
       "dev": 12,
       "cmd": 3006,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 224,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "crossfeed_switch",
@@ -1508,7 +1608,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 381
     },
     {
       "id": "engine_anti_ice_switch",
@@ -1530,7 +1631,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 376
     },
     {
       "id": "engine_instruments_lights_knob",
@@ -1538,7 +1640,15 @@
       "dev": 12,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 223,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "ext_fuel_cl_switch",
@@ -1560,7 +1670,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 377
     },
     {
       "id": "ext_fuel_pylons_switch",
@@ -1582,7 +1693,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 378
     },
     {
       "id": "ext_lights_beacon_switch",
@@ -1604,7 +1716,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 229
     },
     {
       "id": "ext_lights_formation_knob",
@@ -1612,7 +1725,15 @@
       "dev": 11,
       "cmd": 3002,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 228,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "ext_lights_nav_knob",
@@ -1620,7 +1741,15 @@
       "dev": 11,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 227,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "external_stores_selector",
@@ -1654,7 +1783,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 344
     },
     {
       "id": "flaps_lever",
@@ -1668,28 +1798,29 @@
           "label": "THUMB SW",
           "delta": 0.0,
           "is_default": true,
-          "weight": 96
+          "weight": 98
         },
         {
           "label": "EMER UP",
           "delta": 1.0,
           "is_default": false,
-          "weight": 2
+          "weight": 1
         },
         {
           "label": "FULL",
           "delta": -1.0,
           "is_default": false,
-          "weight": 2
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 116
     },
     {
       "id": "flare_jettison_cover",
       "label": "Flare Jettison Switch Cover",
       "dev": 13,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -1704,7 +1835,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 408
     },
     {
       "id": "flare_mode_selector",
@@ -1732,7 +1864,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 404
     },
     {
       "id": "flight_instruments_lights_knob",
@@ -1740,7 +1873,15 @@
       "dev": 12,
       "cmd": 3004,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 222,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "flood_lights_knob",
@@ -1748,7 +1889,15 @@
       "dev": 12,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 221,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     },
     {
       "id": "guns_missile_camera_cover",
@@ -1770,7 +1919,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 342
     },
     {
       "id": "iff_master_selector",
@@ -1804,7 +1954,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 200
     },
     {
       "id": "iff_mode1_code_wheel_1",
@@ -1862,7 +2013,8 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 209
     },
     {
       "id": "iff_mode1_code_wheel_2",
@@ -1896,7 +2048,8 @@
           "is_default": false,
           "weight": 25
         }
-      ]
+      ],
+      "arg": 210
     },
     {
       "id": "iff_mode3a_code_wheel_1",
@@ -1954,7 +2107,8 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 211
     },
     {
       "id": "iff_mode3a_code_wheel_2",
@@ -2012,7 +2166,8 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 212
     },
     {
       "id": "iff_mode3a_code_wheel_3",
@@ -2070,7 +2225,8 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 213
     },
     {
       "id": "iff_mode3a_code_wheel_4",
@@ -2128,7 +2284,8 @@
           "is_default": false,
           "weight": 13
         }
-      ]
+      ],
+      "arg": 214
     },
     {
       "id": "iff_mode4_control_switch",
@@ -2150,7 +2307,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 208
     },
     {
       "id": "iff_mode4_monitor_switch",
@@ -2178,7 +2336,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 201
     },
     {
       "id": "interval_switch",
@@ -2206,7 +2365,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 340
     },
     {
       "id": "landing_taxi_light_switch",
@@ -2228,7 +2388,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 353
     },
     {
       "id": "left_boost_pump_switch",
@@ -2250,14 +2411,15 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 380
     },
     {
       "id": "left_fuel_shutoff_cover",
       "label": "Left Fuel Shutoff Switch Cover",
       "dev": 4,
       "cmd": 3010,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2272,7 +2434,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 359
     },
     {
       "id": "left_generator_switch",
@@ -2294,7 +2457,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 388
     },
     {
       "id": "magnetic_compass_light_switch",
@@ -2316,7 +2480,8 @@
           "is_default": false,
           "weight": 7
         }
-      ]
+      ],
+      "arg": 613
     },
     {
       "id": "missile_volume_knob",
@@ -2324,7 +2489,15 @@
       "dev": 15,
       "cmd": 3015,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 345,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "nav_mode_selector",
@@ -2342,11 +2515,12 @@
         },
         {
           "label": "TACAN",
-          "delta": 1.0,
+          "delta": 0.1,
           "is_default": false,
           "weight": 35
         }
-      ]
+      ],
+      "arg": 273
     },
     {
       "id": "oxygen_diluter_lever",
@@ -2368,7 +2542,8 @@
           "is_default": true,
           "weight": 85
         }
-      ]
+      ],
+      "arg": 602
     },
     {
       "id": "oxygen_emergency_lever",
@@ -2382,15 +2557,16 @@
           "label": "NORMAL",
           "delta": 0.0,
           "is_default": true,
-          "weight": 96
+          "weight": 99
         },
         {
           "label": "EMERGENCY",
           "delta": 1.0,
           "is_default": false,
-          "weight": 4
+          "weight": 1
         }
-      ]
+      ],
+      "arg": 601
     },
     {
       "id": "oxygen_supply_lever",
@@ -2412,7 +2588,8 @@
           "is_default": false,
           "weight": 4
         }
-      ]
+      ],
+      "arg": 603
     },
     {
       "id": "pitot_anti_ice_switch",
@@ -2434,15 +2611,24 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 375
     },
     {
       "id": "radar_bright_knob",
       "label": "Radar Bright Knob",
       "dev": 17,
-      "cmd": 3006,
+      "cmd": 3008,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 70,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "radar_mode_selector",
@@ -2476,15 +2662,24 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 316
     },
     {
       "id": "radar_persistence_knob",
       "label": "Radar Persistence Knob",
       "dev": 17,
-      "cmd": 3007,
+      "cmd": 3009,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 69,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "radar_range_selector",
@@ -2518,15 +2713,24 @@
           "is_default": false,
           "weight": 25
         }
-      ]
+      ],
+      "arg": 315
     },
     {
       "id": "radar_video_knob",
       "label": "Radar Video Knob",
       "dev": 17,
-      "cmd": 3008,
+      "cmd": 3010,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 68,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "reticle_intensity_knob",
@@ -2534,7 +2738,15 @@
       "dev": 18,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 41,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "right_boost_pump_switch",
@@ -2556,14 +2768,15 @@
           "is_default": false,
           "weight": 4
         }
-      ]
+      ],
+      "arg": 382
     },
     {
       "id": "right_fuel_shutoff_cover",
       "label": "Right Fuel Shutoff Switch Cover",
       "dev": 4,
       "cmd": 3011,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2578,7 +2791,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 361
     },
     {
       "id": "right_generator_switch",
@@ -2600,7 +2814,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 389
     },
     {
       "id": "rudder_trim_knob",
@@ -2608,7 +2823,22 @@
       "dev": 2,
       "cmd": 3003,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 324,
+      "values": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "sample_weights": [
+        0,
+        5,
+        90,
+        5,
+        0
+      ]
     },
     {
       "id": "rwr_altitude_button",
@@ -2630,7 +2860,8 @@
           "is_default": false,
           "weight": 12
         }
-      ]
+      ],
+      "arg": 561
     },
     {
       "id": "rwr_audio_knob",
@@ -2638,7 +2869,15 @@
       "dev": 19,
       "cmd": 3012,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 577,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "rwr_dim_knob",
@@ -2646,7 +2885,15 @@
       "dev": 19,
       "cmd": 3011,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 578,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "rwr_int_knob",
@@ -2654,7 +2901,22 @@
       "dev": 20,
       "cmd": 3001,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 140,
+      "values": [
+        0.15,
+        0.325,
+        0.5,
+        0.675,
+        0.85
+      ],
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "rwr_power_button",
@@ -2676,14 +2938,15 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 575
     },
     {
       "id": "select_jettison_switch",
       "label": "Select Jettison Switch",
       "dev": 14,
       "cmd": 3003,
-      "enabled": true,
+      "enabled": false,
       "type": "discrete",
       "positions": [
         {
@@ -2704,7 +2967,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 367
     },
     {
       "id": "sight_bit_switch",
@@ -2732,7 +2996,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 47
     },
     {
       "id": "sight_camera_fps_switch",
@@ -2754,7 +3019,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 80
     },
     {
       "id": "sight_camera_overrun_selector",
@@ -2788,7 +3054,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 84
     },
     {
       "id": "sight_mode_selector",
@@ -2828,7 +3095,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 40
     },
     {
       "id": "speed_brake_switch",
@@ -2856,7 +3124,8 @@
           "is_default": false,
           "weight": 3
         }
-      ]
+      ],
+      "arg": 101
     },
     {
       "id": "tacan_mode_selector",
@@ -2896,7 +3165,8 @@
           "is_default": false,
           "weight": 1
         }
-      ]
+      ],
+      "arg": 262
     },
     {
       "id": "tacan_volume_knob",
@@ -2904,7 +3174,15 @@
       "dev": 41,
       "cmd": 3005,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 261,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     },
     {
       "id": "uhf_antenna_selector",
@@ -2932,7 +3210,8 @@
           "is_default": false,
           "weight": 5
         }
-      ]
+      ],
+      "arg": 336
     },
     {
       "id": "uhf_freq_mode_selector",
@@ -2960,7 +3239,8 @@
           "is_default": false,
           "weight": 4
         }
-      ]
+      ],
+      "arg": 307
     },
     {
       "id": "uhf_function_selector",
@@ -2994,7 +3274,8 @@
           "is_default": false,
           "weight": 2
         }
-      ]
+      ],
+      "arg": 311
     },
     {
       "id": "uhf_squelch_switch",
@@ -3016,7 +3297,8 @@
           "is_default": false,
           "weight": 10
         }
-      ]
+      ],
+      "arg": 308
     },
     {
       "id": "uhf_volume_knob",
@@ -3024,7 +3306,15 @@
       "dev": 23,
       "cmd": 3011,
       "enabled": true,
-      "type": "continuous"
+      "type": "continuous",
+      "arg": 309,
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
     }
   ]
 }
