@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.1
+# dcs-switch-randomizer-qt.py v3.1.0-beta.2
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -13,9 +13,9 @@ from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QFrame, QSizePolicy,
     QFileDialog, QMessageBox, QProgressBar, QToolButton,
-    QDialog, QCheckBox, QScrollArea, QProxyStyle, QStyle
+    QDialog, QCheckBox, QScrollArea, QProxyStyle, QStyle, QPlainTextEdit
 )
-from PyQt5.QtCore import Qt, QPropertyAnimation, QEasingCurve, QTimer
+from PyQt5.QtCore import Qt, QPropertyAnimation, QEasingCurve, QTimer, QSettings, QStandardPaths
 from PyQt5.QtGui import QColor, QFont, QPainter, QPixmap, QIcon, QPainterPath
 
 # ── DPI awareness ─────────────────────────────────────────────────────────────
@@ -27,7 +27,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.1"
+APP_VERSION_FALLBACK = "3.1.0-beta.2"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
@@ -694,6 +694,116 @@ class TitleBar(DragBar):
         cls_btn.setToolTip("Close")
         cls_btn.clicked.connect(parent.close)
         lay.addWidget(cls_btn)
+
+
+NOTICE_REVISION = "1"  # Change only when the substance of the notice changes.
+
+
+class StartupNotice(QDialog):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Before you continue")
+        self.setWindowFlags(Qt.Dialog | Qt.FramelessWindowHint)
+        self.setObjectName("notice")
+        self.setStyleSheet(f"""
+            QDialog#notice {{ background: {BG}; border: 1px solid #383838; }}
+            QLabel#noticeHeading {{ font-size: 24px; color: {ACC}; font-weight: bold; }}
+            QLabel#noticeText, QCheckBox {{ font-size: 16px; color: #dedede; }}
+            QCheckBox {{ spacing: 10px; }}
+            QCheckBox::indicator {{ width: 18px; height: 18px; }}
+            QPushButton {{ padding: 9px 17px; font-size: 16px; border-radius: 6px;
+                           border: 1px solid #444; color: {FG}; background: #1a1a1a; }}
+            QPushButton:hover, QPushButton:focus {{ border-color: {ACC}; }}
+            QPushButton#tb_cls {{ padding: 0; border: none; background: transparent; color: #aaa; }}
+            QPushButton#tb_cls:hover {{ color: #e74c3c; }}
+            QPushButton#proceed {{ background: {ACC}; color: #111; font-weight: bold; }}
+            QPushButton#proceed:disabled {{ background: #292929; color: #999; }}
+        """)
+        screen = QApplication.desktop().availableGeometry()
+        self.setFixedWidth(min(610, screen.width()))
+        root = QVBoxLayout(self)
+        root.setContentsMargins(1, 1, 1, 1)
+        root.setSpacing(0)
+        root.addWidget(TitleBar(self))
+        body = QVBoxLayout()
+        body.setContentsMargins(24, 20, 24, 22)
+        body.setSpacing(16)
+        root.addLayout(body)
+        heading = QLabel("Before you continue")
+        heading.setObjectName("noticeHeading")
+        body.addWidget(heading)
+        for text in (
+            "DCS Switch Randomizer is a free community utility provided without warranty.",
+            "DSR changes files in your DCS Saved Games Scripts folder, including Export.lua. "
+            "Back up this folder before installing or updating DSR.",
+            "Use DSR at your own risk. Liability is excluded to the fullest extent permitted by applicable law.",
+        ):
+            label = QLabel(text)
+            label.setObjectName("noticeText")
+            label.setWordWrap(True)
+            body.addWidget(label)
+        self.confirm = QCheckBox("I have read and understood this notice.")
+        body.addWidget(self.confirm)
+        row = QHBoxLayout()
+        body.addLayout(row)
+        view = QPushButton("View License")
+        view.clicked.connect(self.view_license)
+        row.addWidget(view)
+        row.addStretch()
+        leave = QPushButton("Exit")
+        leave.clicked.connect(self.reject)
+        row.addWidget(leave)
+        self.proceed = QPushButton("Continue")
+        self.proceed.setObjectName("proceed")
+        self.proceed.setEnabled(False)
+        self.confirm.toggled.connect(self.proceed.setEnabled)
+        self.proceed.clicked.connect(self.accept)
+        row.addWidget(self.proceed)
+        for button in (view, leave, self.proceed):
+            button.setAutoDefault(False)
+            button.setCursor(Qt.PointingHandCursor)
+        self.confirm.setFocus()
+
+    def view_license(self):
+        try:
+            text = (Path(THIS_DIR) / "LICENSE").read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            QMessageBox.warning(self, "License unavailable",
+                                "Extract the LICENSE file from the DSR ZIP next to the application.")
+            return
+        reader = QDialog(self)
+        reader.setWindowTitle("GNU General Public License v3")
+        reader.setStyleSheet("QDialog, QPlainTextEdit { background: #111; color: #eee; }")
+        screen = QApplication.desktop().availableGeometry(self)
+        reader.resize(min(820, screen.width() - 40), min(720, screen.height() - 80))
+        layout = QVBoxLayout(reader)
+        body = QPlainTextEdit()
+        body.setReadOnly(True)
+        body.setPlainText(text)
+        layout.addWidget(body)
+        close = QPushButton("Close")
+        close.clicked.connect(reader.reject)
+        layout.addWidget(close, alignment=Qt.AlignRight)
+        reader.exec_()
+        reader.deleteLater()
+
+
+def acknowledge_notice():
+    # Keep this per user, independent of DCS installs and profile exports.
+    base = QStandardPaths.writableLocation(QStandardPaths.GenericDataLocation)
+    settings = QSettings(str(Path(base) / "DSR" / "notice.ini"), QSettings.IniFormat) if base else None
+    if settings is not None and settings.value("acknowledged") == NOTICE_REVISION:
+        return True
+    notice = StartupNotice()
+    if notice.exec_() != QDialog.Accepted or not notice.confirm.isChecked():
+        return False
+    if settings is not None:
+        settings.setValue("acknowledged", NOTICE_REVISION)
+        settings.sync()
+    if settings is None or settings.status() != QSettings.NoError:
+        QMessageBox.warning(None, APP_TITLE, "Could not save your acknowledgement. "
+                            "You may see this notice again next time.")
+    return True
 
 
 class AircraftScrollStyle(QProxyStyle):
@@ -1727,6 +1837,8 @@ if __name__ == "__main__":
     icon_path = os.path.join(THIS_DIR, "DSR", "dsricon.png")
     if os.path.isfile(icon_path):
         app.setWindowIcon(QIcon(icon_path))
+    if not acknowledge_notice():
+        sys.exit(0)
     win = MainWindow()
     win.show()
     sys.exit(app.exec_())

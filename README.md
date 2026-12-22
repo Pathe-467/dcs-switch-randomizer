@@ -1,8 +1,8 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.1 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.2 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.1.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+[What's new in this beta](release-notes/v3.1.0-beta.2.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -15,12 +15,38 @@ verified bindings. The mapping checks and simulated starts are documented in
 [MAPPINGS.md](MAPPINGS.md). Verification in a running cockpit is still pending
 for this build. DCS-BIOS is not required.
 
+## Disclaimer and limitation of liability
+
+DCS Switch Randomizer (DSR) is an independent community utility offered
+free of charge. The software is licensed under GNU GPL version 3 only.
+DSR is unaffiliated with Eagle Dynamics and aircraft developers. They
+do not endorse or support this utility.
+
+DSR is provided “as is”, without express or implied warranties, to the
+extent permitted by applicable law. Reliability, compatibility, performance
+and uninterrupted operation are not guaranteed.
+
+To the fullest extent permitted by applicable law, the author and
+contributors disclaim liability for direct, indirect, incidental or
+consequential damages arising from downloading, installing, using or
+being unable to use DSR. These include data loss, file corruption,
+configuration changes, software conflicts and system instability.
+See sections 15–17 of the included LICENSE.
+
+Download, install and use DSR at your own risk. **Back up your DCS
+Saved Games folder, especially `Scripts` and `Export.lua`, before
+installing or updating.**
+
 ## First flight
 
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.1.exe`. Select your DCS **Saved Games**
+2. Run `dcs-switch-randomizer-v3.1.0-beta.2.exe`. On first launch, read
+   **Before you continue**. **View License** opens the included license
+   offline. Check the box and click **Continue**, or **Exit** to quit
+   before DSR looks for DCS. DSR remembers this notice for your Windows
+   account in `%LOCALAPPDATA%\DSR\notice.ini`. Select your DCS **Saved Games**
    installation. If prompted to browse, choose its `Scripts` folder.
    Never select the game's installation folder.
 3. Choose **Install**. For an older installation, **Export** your settings
@@ -203,8 +229,5 @@ Copyright © 2026 Onur Karabiber. DSR software in this version is distributed
 under [GNU GPL v3 only](LICENSE), without warranty. The artwork is separate.
 See [third-party notices and dependency sources](THIRD_PARTY.md) for PyQt5,
 Qt, DCS-BIOS contributors and other components.
-
-DSR is an independent community utility. It is unaffiliated with Eagle
-Dynamics or any aircraft developer.
 
 [Project repository](https://github.com/onur-karabiber/dcs-switch-randomizer) · [Support development](https://www.patreon.com/16265834/join)

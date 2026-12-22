@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-12-22 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
+> Last updated: 2026-12-23 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
 
 ## What this project is
 
@@ -10,7 +10,11 @@ Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit
 
 ## Development status
 
-The latest published version is **3.0.1**. The workspace contains **3.1.0-beta.1**.
+The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.1**.
+The workspace contains **3.1.0-beta.2**. StartupNotice runs before MainWindow
+and DCS discovery. Only Continue after acknowledgement records NOTICE_REVISION
+in the user's local DSR/notice.ini, outside the DCS tree. Keep the disclaimer
+in README, release notes and the ED User Files draft in sync.
 The release workflow checks the tag against version.txt before building.
 Tags with a prerelease suffix do not replace the latest stable release.
 Put English notes in release-notes/<tag>.md for both GitHub and the ZIP.

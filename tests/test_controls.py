@@ -1,6 +1,10 @@
 """Mouse and caption regressions. Run with QT_QPA_PLATFORM=offscreen."""
+import importlib
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
 from PyQt5.QtCore import QPoint, Qt, QEvent
@@ -9,6 +13,79 @@ from PyQt5.QtWidgets import QApplication, QMessageBox, QStyle, QStyleOptionButto
 from PyQt5.QtTest import QTest
 
 from aircraft_settings import KnobEditor, style_msgbox
+
+gui = importlib.import_module("dcs-switch-randomizer-qt")
+
+
+class StartupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        path = patch.object(gui.QStandardPaths, "writableLocation", return_value=tmp.name)
+        path.start()
+        self.addCleanup(path.stop)
+
+    def run_notice(self, action):
+        dialog = gui.StartupNotice()
+        gui.QTimer.singleShot(0, lambda: action(dialog))
+        with patch.object(gui, "StartupNotice", return_value=dialog):
+            return gui.acknowledge_notice()
+
+    def test_exit_close_and_escape_never_record_acknowledgement(self):
+        for close in (lambda d: next(b for b in d.findChildren(gui.QPushButton)
+                                    if b.text() == "Exit").click(),
+                      lambda d: d.close(), lambda d: QTest.keyClick(d, Qt.Key_Escape)):
+            def leave(d):
+                d.confirm.click()
+                close(d)
+            self.assertFalse(self.run_notice(leave))
+            self.assertFalse((self.folder / "DSR" / "notice.ini").exists())
+
+    def test_continue_requires_checkbox_and_remembers_only_this_notice(self):
+        states = []
+        def proceed(d):
+            states.append(d.proceed.isEnabled())
+            d.proceed.click()
+            for _ in range(3):
+                d.confirm.click()
+                states.append(d.proceed.isEnabled())
+            d.proceed.click()
+        self.assertTrue(self.run_notice(proceed))
+        self.assertEqual(states, [False, True, False, True])
+        self.assertTrue((self.folder / "DSR" / "notice.ini").is_file())
+        with patch.object(gui, "StartupNotice", side_effect=AssertionError):
+            self.assertTrue(gui.acknowledge_notice())
+        with patch.object(gui, "NOTICE_REVISION", "next"):
+            self.assertFalse(self.run_notice(lambda d: d.reject()))
+
+    def test_license_is_local_read_only_and_does_not_check_box(self):
+        dialog = gui.StartupNotice()
+        observed = []
+        def inspect(reader):
+            text = reader.findChild(gui.QPlainTextEdit)
+            observed.append((text.isReadOnly(), text.toPlainText()))
+        with patch.object(gui.QDialog, "exec_", inspect):
+            dialog.view_license()
+        self.assertEqual(observed, [(True, (Path(gui.THIS_DIR) / "LICENSE").read_text(encoding="utf8"))])
+        with patch.object(gui, "THIS_DIR", self.folder), patch.object(QMessageBox, "warning") as warn:
+            dialog.view_license()
+            warn.assert_called_once()
+        self.assertFalse(dialog.confirm.isChecked())
+        self.assertFalse(dialog.proceed.isEnabled())
+
+    def test_unavailable_storage_warns_but_allows_this_session(self):
+        def accept(d):
+            d.confirm.click()
+            d.proceed.click()
+        with patch.object(gui.QStandardPaths, "writableLocation", return_value=""), \
+                patch.object(QMessageBox, "warning") as warn:
+            self.assertTrue(self.run_notice(accept))
+            warn.assert_called_once()
 
 
 class Controls(unittest.TestCase):
