@@ -10,7 +10,10 @@ Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit
 
 ## Development status
 
-The latest published version is **3.0.1**. The workspace contains **3.1.0-dev.7**.
+The latest published version is **3.0.1**. The workspace contains **3.1.0-beta.1**.
+The release workflow checks the tag against version.txt before building.
+Tags with a prerelease suffix do not replace the latest stable release.
+Put English notes in release-notes/<tag>.md for both GitHub and the ZIP.
 See [MAPPINGS.md](MAPPINGS.md) for the 15 locally checked and 29 DCS-BIOS profiles.
 For F/A-18C, only HUD Symbology Reject, HUD Video Control and IR Cooling
 changed. F-16C now uses the full stock JSON distribution. F-4E has a single

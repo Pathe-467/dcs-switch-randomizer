@@ -16,6 +16,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check release tag and select release notes
+        id: version
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
+            throw "Invalid release tag: $tag"
+          }
+          if ($tag -cne "v$((Get-Content -Raw version.txt).Trim())") {
+            throw "Release tag does not match version.txt"
+          }
+          $preview = $tag.Contains('-')
+          $notes = "release-notes/$tag.md"
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "prerelease=$($preview.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          "latest=$((!$preview).ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          if (Test-Path -LiteralPath $notes -PathType Leaf) {
+            "notes=$notes" >> $env:GITHUB_OUTPUT
+          }
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -24,18 +44,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements-build.txt
 
-      - name: Extract version from tag
-        id: version
-        shell: bash
-        run: |
-          TAG=${GITHUB_REF_NAME}
-          VER=${TAG#v}
-          echo "tag=$TAG" >> $GITHUB_OUTPUT
-          echo "ver=$VER" >> $GITHUB_OUTPUT
-
-      - name: Write version.txt
-        shell: bash
-        run: echo -n "${{ steps.version.outputs.ver }}" > version.txt
+      - name: Run offline regression tests
+        run: python -B -m unittest discover -s tests
 
       - name: Build EXE
         shell: pwsh
@@ -59,5 +69,9 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.latest }}
+          body_path: ${{ steps.version.outputs.notes }}
+          generate_release_notes: ${{ steps.version.outputs.notes == '' }}
+          fail_on_unmatched_files: true
           files: dcs-switch-randomizer-${{ steps.version.outputs.tag }}.zip
-          generate_release_notes: true

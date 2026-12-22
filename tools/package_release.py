@@ -12,6 +12,9 @@ from cockpit_policy import is_locked
 
 ROOT = DSR.parent
 DOCS = ["LICENSE", "THIRD_PARTY.md", "README.md", "MAPPINGS.md", "version.txt"]
+notes = "release-notes/v" + (ROOT / "version.txt").read_text(encoding="utf8").strip() + ".md"
+if (ROOT / notes).is_file():
+    DOCS.append(notes)
 MODULES = ["dcs-switch-randomizer-qt.py", "aircraft_settings.py",
            "cockpit_policy.py", "installation_files.py"]
 ART = ["dsricon.ico", "dsricon.png", "dsrbanner4.png", "dsrlogo1.png",
