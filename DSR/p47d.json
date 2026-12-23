@@ -172,6 +172,22 @@
         20,
         5
       ]
+    },
+    {
+      "id": "msb_uv",
+      "label": "UV instrument lighting",
+      "dev": 18,
+      "cmd": 3001,
+      "arg": 170,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
     }
   ]
 }

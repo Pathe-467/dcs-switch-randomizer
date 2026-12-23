@@ -5,11 +5,50 @@
   "bios_module": "AH-64D",
   "controls": [
     {
+      "id": "plt_com_adf_pw",
+      "label": "ADF audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3029,
+      "arg": 458,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
+      ]
+    },
+    {
       "id": "plt_com_adf_vol",
       "label": "ADF volume",
       "dev": 63,
       "cmd": 3010,
       "arg": 352,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_com_ata_vol",
+      "label": "ATA volume",
+      "dev": 63,
+      "cmd": 3008,
+      "arg": 350,
       "enabled": true,
       "type": "continuous",
       "sample_weights": [
@@ -140,6 +179,29 @@
       ]
     },
     {
+      "id": "plt_com_fm1_pw",
+      "label": "FM 1 audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3022,
+      "arg": 451,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
+      ]
+    },
+    {
       "id": "plt_com_fm1_vol",
       "label": "FM 1 volume",
       "dev": 63,
@@ -153,6 +215,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_com_fm2_pw",
+      "label": "FM 2 audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3023,
+      "arg": 452,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
       ]
     },
     {
@@ -185,6 +270,29 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "plt_com_hf_pw",
+      "label": "HF audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3024,
+      "arg": 453,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
       ]
     },
     {
@@ -252,6 +360,51 @@
       ]
     },
     {
+      "id": "plt_com_ics_mode",
+      "label": "Intercom mode",
+      "dev": 63,
+      "cmd": 3018,
+      "arg": 346,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "HOT MIC",
+          "delta": -1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "VOX",
+          "delta": 0,
+          "is_default": false,
+          "weight": 24
+        },
+        {
+          "label": "PTT",
+          "delta": 1,
+          "is_default": true,
+          "weight": 75
+        }
+      ]
+    },
+    {
+      "id": "plt_com_sens_knb",
+      "label": "Intercom sensitivity",
+      "dev": 63,
+      "cmd": 3012,
+      "arg": 345,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
       "id": "plt_ku_brt",
       "label": "Keyboard brightness",
       "dev": 29,
@@ -281,6 +434,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_mpd_l_mode",
+      "label": "Left MPD mode",
+      "dev": 42,
+      "cmd": 3034,
+      "arg": 26,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "MONO",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "NIGHT",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 12
+        },
+        {
+          "label": "DAY",
+          "delta": 1.0,
+          "is_default": true,
+          "weight": 85
+        }
       ]
     },
     {
@@ -316,6 +498,35 @@
       ]
     },
     {
+      "id": "plt_extl_nav_l_sw",
+      "label": "Navigation lights",
+      "dev": 10,
+      "cmd": 3002,
+      "arg": 326,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "BRT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "plt_intl_primary_l_knb",
       "label": "Primary lighting",
       "dev": 11,
@@ -345,6 +556,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_mpd_r_mode",
+      "label": "Right MPD mode",
+      "dev": 43,
+      "cmd": 3034,
+      "arg": 60,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "MONO",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "NIGHT",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 12
+        },
+        {
+          "label": "DAY",
+          "delta": 1.0,
+          "is_default": true,
+          "weight": 85
+        }
       ]
     },
     {
@@ -428,6 +668,29 @@
       ]
     },
     {
+      "id": "plt_com_uhf_pw",
+      "label": "UHF audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3021,
+      "arg": 450,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
+      ]
+    },
+    {
       "id": "plt_com_uhf_vol",
       "label": "UHF volume",
       "dev": 63,
@@ -441,6 +704,68 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_com_vcr_pw",
+      "label": "VCR audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3028,
+      "arg": 457,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "plt_com_vcr_vol",
+      "label": "VCR volume",
+      "dev": 63,
+      "cmd": 3009,
+      "arg": 351,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_com_vhf_pw",
+      "label": "VHF audio (pull to disable)",
+      "dev": 63,
+      "cmd": 3020,
+      "arg": 449,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "In",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "Out",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
       ]
     },
     {

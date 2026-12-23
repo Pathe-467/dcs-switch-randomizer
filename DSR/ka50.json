@@ -125,6 +125,29 @@
       ]
     },
     {
+      "id": "elec_aux_lights",
+      "label": "Auxiliary panel lighting",
+      "dev": 51,
+      "cmd": 3005,
+      "arg": 450,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ]
+    },
+    {
       "id": "light_rotor_tip",
       "label": "Blade tip lights",
       "dev": 45,
@@ -216,6 +239,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "comm_intercom_power",
+      "label": "Intercom power",
+      "dev": 50,
+      "cmd": 3001,
+      "arg": 284,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     },
     {
@@ -313,6 +359,29 @@
       ]
     },
     {
+      "id": "r800_adf",
+      "label": "R-800 ADF",
+      "dev": 48,
+      "cmd": 3004,
+      "arg": 422,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ]
+    },
+    {
       "id": "r828_squelch",
       "label": "R-828 squelch",
       "dev": 49,
@@ -381,6 +450,52 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "comm_vhf1_power",
+      "label": "VHF 1 power",
+      "dev": 49,
+      "cmd": 3005,
+      "arg": 285,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "id": "comm_vhf2_power",
+      "label": "VHF 2 power",
+      "dev": 48,
+      "cmd": 3011,
+      "arg": 286,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     }
   ]

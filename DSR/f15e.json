@@ -28,6 +28,22 @@
       ]
     },
     {
+      "id": "f_ac_cold_hot",
+      "label": "Cabin temperature",
+      "dev": 26,
+      "cmd": 3564,
+      "arg": 564,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
       "id": "f_vol_caution",
       "label": "Caution volume",
       "dev": 59,
@@ -40,6 +56,22 @@
         20,
         50,
         20,
+        5
+      ]
+    },
+    {
+      "id": "f_intl_chart",
+      "label": "Chart lamp",
+      "dev": 23,
+      "cmd": 3575,
+      "arg": 186,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
         5
       ]
     },
@@ -147,6 +179,35 @@
       ]
     },
     {
+      "id": "f_hud_d_a_n_mode",
+      "label": "HUD day / auto / night",
+      "dev": 55,
+      "cmd": 3122,
+      "arg": 122,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DAY",
+          "delta": -1,
+          "is_default": false,
+          "weight": 15
+        },
+        {
+          "label": "AUTO",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "NIGHT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "id": "f_hud_vid_bright",
       "label": "HUD video brightness",
       "dev": 55,
@@ -224,6 +285,38 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "f_s_nav_flir_gain",
+      "label": "Navigation FLIR gain",
+      "dev": 50,
+      "cmd": 3473,
+      "arg": 473,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "f_s_nav_flir_lvl",
+      "label": "Navigation FLIR level",
+      "dev": 50,
+      "cmd": 3474,
+      "arg": 474,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
       ]
     },
     {

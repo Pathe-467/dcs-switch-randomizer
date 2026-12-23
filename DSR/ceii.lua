@@ -4,6 +4,9 @@
 
 CR.register("Christen Eagle II", {
 
+    -- Air conditioning
+    { dev=1, cmd=3010, arg=369, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Air conditioning" },
+
     -- Cockpit lighting
     { dev=13, cmd=3053, arg=361, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Cockpit lighting" },
 

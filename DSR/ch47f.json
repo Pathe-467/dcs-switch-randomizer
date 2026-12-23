@@ -37,6 +37,22 @@
       ]
     },
     {
+      "id": "cabin_ramp_lights_dim",
+      "label": "Cabin / ramp light dimmer",
+      "dev": 64,
+      "cmd": 3004,
+      "arg": 1400,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
       "id": "heat_cabin_temp",
       "label": "Cabin temperature",
       "dev": 22,
@@ -117,6 +133,22 @@
       ]
     },
     {
+      "id": "plt_int_light_stalk_cb_brt",
+      "label": "Circuit breaker stalk lamp",
+      "dev": 22,
+      "cmd": 3248,
+      "arg": 1388,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
       "id": "chronometer_dim",
       "label": "Clock dimmer",
       "dev": 37,
@@ -146,6 +178,51 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "plt_int_light_stalk_dash_brt",
+      "label": "Dash stalk lamp",
+      "dev": 22,
+      "cmd": 3239,
+      "arg": 1382,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "int_light_dome",
+      "label": "Dome light",
+      "dev": 22,
+      "cmd": 3061,
+      "arg": 510,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "WHT",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "NVG",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {
@@ -197,6 +274,35 @@
       ]
     },
     {
+      "id": "ext_light_form_mode",
+      "label": "Formation light mode",
+      "dev": 22,
+      "cmd": 3076,
+      "arg": 515,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "NVG",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "NORM",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "ext_light_form_dim",
       "label": "Formation lighting",
       "dev": 22,
@@ -226,6 +332,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "int_light_inst",
+      "label": "Instrument floodlight",
+      "dev": 22,
+      "cmd": 3054,
+      "arg": 507,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 8
+        }
       ]
     },
     {
@@ -293,6 +422,58 @@
       ]
     },
     {
+      "id": "int_light_ovhd",
+      "label": "Overhead floodlight",
+      "dev": 22,
+      "cmd": 3056,
+      "arg": 508,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "plt_light_mode",
+      "label": "Pilot lighting mode",
+      "dev": 22,
+      "cmd": 3091,
+      "arg": 521,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DAY",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "NIGHT",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 16
+        },
+        {
+          "label": "NVG",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "anti_ice_pitot_heat",
       "label": "Pitot heat",
       "dev": 22,
@@ -312,6 +493,35 @@
           "delta": 1,
           "is_default": false,
           "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "ext_light_position_brightness",
+      "label": "Position light brightness",
+      "dev": 22,
+      "cmd": 3084,
+      "arg": 518,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "BRT",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 4
         }
       ]
     },
@@ -353,6 +563,22 @@
       "dev": 55,
       "cmd": 3033,
       "arg": 603,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ase_rwr_volume",
+      "label": "RWR volume",
+      "dev": 71,
+      "cmd": 3009,
+      "arg": 1448,
       "enabled": true,
       "type": "continuous",
       "sample_weights": [
@@ -408,6 +634,22 @@
         20,
         50,
         20,
+        5
+      ]
+    },
+    {
+      "id": "plt_int_light_util_brt",
+      "label": "Utility light brightness",
+      "dev": 22,
+      "cmd": 3207,
+      "arg": 1348,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
         5
       ]
     },

@@ -99,6 +99,35 @@
       ]
     },
     {
+      "id": "nose_lights",
+      "label": "Nose lights",
+      "dev": 5,
+      "cmd": 3262,
+      "arg": 262,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LANDING",
+          "delta": -1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "TAXI",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "pitot_pw_sw",
       "label": "Pitot heat",
       "dev": 3,

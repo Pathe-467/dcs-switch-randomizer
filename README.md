@@ -1,8 +1,8 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.2 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.3 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.2.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+[What's new in this beta](release-notes/v3.1.0-beta.3.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -10,6 +10,10 @@ in a position you didn't expect. DSR lets you decide which controls can
 change and how often.
 
 There are **44 selectable profiles** covering **62 DCS unit names**.
+Beta 3 adds 222 controls across 29 profiles, bringing the total to 1,987.
+Of these additions, 162 are enabled within their profiles and 60 are optional.
+To try the C-130J pull switches or F-100D breakers, choose the **Disabled**
+filter and enable the controls you want. Update keeps your aircraft selection.
 Profiles vary in scope. Some cover most of a cockpit and others cover a few
 verified bindings. The mapping checks and simulated starts are documented in
 [MAPPINGS.md](MAPPINGS.md). Verification in a running cockpit is still pending
@@ -42,7 +46,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.2.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0-beta.3.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows
@@ -50,9 +54,9 @@ installing or updating.**
    installation. If prompted to browse, choose its `Scripts` folder.
    Never select the game's installation folder.
 3. Choose **Install**. For an older installation, **Export** your settings
-   first, then choose **Update now**.
+   first, then choose **Update**.
 4. Select only the aircraft you want. The first five profiles are preselected
-   on a fresh installation. Click **Apply** to update the active list in
+   on a fresh installation. Click **Save & Apply** to update the active list in
    `Export.lua`. You can close the app before flying.
 5. Start a single-player cold mission. Wait a few seconds before touching the
    controls. Check the cockpit and run your normal startup checklist.
@@ -64,13 +68,19 @@ power, interlocks, relative inputs and multicrew behavior may affect results.
 
 ## Set up a profile
 
-Open the gear next to an aircraft. A checked control participates in the
-draw. Uncheck a control to leave it alone. Hover over a name to see the
-device, command, argument where known and the available inputs.
+Use **Find aircraft** to narrow the list. Click an aircraft name or gear
+to edit its profile on the right. The highlighted row shows the open profile.
+The checkbox on the left controls whether DSR runs for that aircraft.
+
+Use **Find a switch or knob** to search names and positions. The **All controls**
+menu filters by control type, enabled state or lock status. Filtering preserves
+hidden edits and aircraft selections. Click a control name or its checkbox to
+include it or leave it alone. Hover over the name to see the device, command,
+argument where known and the available inputs.
 
 | Setting | What to do |
 | --- | --- |
-| Switch positions | Change the percentages with the arrows. The starred row automatically receives the remainder. To free up points when it reaches zero, decrease another row first. |
+| Switch positions | Click or drag a bar to set its percentage. Use the arrows for 1% steps. The starred row receives the remainder automatically. When it reaches zero, decrease another row first. |
 | One switch position every time | Set its probability to 100%. For the starred position, set every other row to zero. |
 | Random knob | Select **Random**. Where weights are provided, hover over the button to see them. |
 | Fixed knob | Select **Fixed**, hold the left mouse button on the dial and drag **up** to increase or **down** to decrease. Clicking alone preserves the value. Use the wheel on a focused dial or the arrow keys for fine adjustments. |
@@ -82,10 +92,24 @@ probabilities are simulation presets. For example, the Hornet Master Arm
 defaults to 99% SAFE and 1% ARM. Master Arm and circuit breakers are editable.
 DSR protects 115 reviewed controls across 11 profiles.
 
-**Save & Apply** saves the open aircraft's settings. **Apply** in the main
-window saves the active aircraft list. When switching aircraft with unsaved
-edits, choose **Save**, **Discard** or **Cancel**. Drag either window by its
-title bar or an empty part of its bottom bar.
+**Save & Apply** saves the edited profile and updates the active aircraft list
+together. You can save settings for an unchecked aircraft without activating it.
+When switching aircraft, **Save** stores just the current profile. The aircraft
+selection stays pending until you apply it. When closing the window, **Save**
+applies both. **Discard** drops pending edits and **Cancel** keeps editing.
+Drag the window by an empty area of the top or bottom bar.
+
+Choose a theme beside the DSR status in the bottom left. **Porcelain** and
+**Mint** have light backgrounds. The dark themes are **Olive** (default),
+**Classic**, **Midnight**, **Ocean**, **Ember**, **Dim**, **Amethyst** and
+**Graphite**. A fresh **Install** starts with Olive, including after **Uninstall**.
+Reopening DSR or choosing **Update** keeps your saved Windows theme preference.
+Changing themes preserves pending edits. Hover over a starred position to see
+how DSR assigns the remaining probability.
+
+Import, export and reset results briefly appear in the bottom bar. Hover over
+the export message to see the backup path. The unsaved change count returns
+when the message clears. Confirmations and errors use the selected theme.
 
 ## Profiles
 
@@ -103,55 +127,55 @@ by DCS unit, control, device, command, position or probability.
 | [F-16C Viper](DSR/f16c.json) | 109 | 3 |
 | [F-5E (Remastered)](DSR/f5e.json) | 129 | 4 |
 | [F-4E Phantom II](DSR/f4e.json) | 78 | 3 |
-| [F-14A/B](DSR/f14b.json) | 41 | 1 |
-| [F-14B(U)](DSR/f14bu.json) | 41 | 1 |
+| [F-14A/B](DSR/f14b.json) | 49 | 1 |
+| [F-14B(U)](DSR/f14bu.json) | 46 | 1 |
 | [A-10C II](DSR/a10cii.json) | 203 | 27 |
-| [UH-1H Huey](DSR/uh1h.json) | 136 | 3 |
+| [UH-1H Huey](DSR/uh1h.json) | 139 | 3 |
 | [MiG-21bis](DSR/mig21bis.json) | 181 | 38 |
 | [Spitfire LF Mk. IX / CW](DSR/spitfirelfmkix.json) | 49 | 5 |
 | [A-10C Warthog](DSR/a10c.json) | 203 | 27 |
-| [AJS 37 Viggen](DSR/ajs37.json) | 26 | 0 |
-| [MiG-29 Fulcrum](DSR/mig29.json) | 28 | 0 |
-| [F-100D Super Sabre](DSR/f100d.json) | 20 | 0 |
-| [TF-51D Mustang](DSR/tf51d.json) | 18 | 0 |
+| [AJS 37 Viggen](DSR/ajs37.json) | 31 | 0 |
+| [MiG-29 Fulcrum](DSR/mig29.json) | 40 | 0 |
+| [F-100D Super Sabre](DSR/f100d.json) | 47 | 0 |
+| [TF-51D Mustang](DSR/tf51d.json) | 21 | 0 |
 
 ### DCS-BIOS beta profiles
 
 | Profile | Controls | Locked |
 | --- | ---: | ---: |
-| [AH-64D Apache](DSR/ah64d.json) | 28 | 0 |
-| [Bf 109 K-4](DSR/bf109k4.json) | 9 | 0 |
-| [C-101CC / EB](DSR/c101.json) | 17 | 0 |
-| [C-130J-30](DSR/c130j.json) | 23 | 0 |
-| [CH-47F Chinook](DSR/ch47f.json) | 27 | 0 |
-| [Christen Eagle II](DSR/ceii.json) | 7 | 0 |
-| [F-15E Strike Eagle](DSR/f15e.json) | 23 | 0 |
-| [F-86F Sabre](DSR/f86f.json) | 7 | 0 |
-| [F4U-1D Corsair](DSR/f4u1d.json) | 10 | 0 |
+| [AH-64D Apache](DSR/ah64d.json) | 42 | 0 |
+| [Bf 109 K-4](DSR/bf109k4.json) | 13 | 0 |
+| [C-101CC / EB](DSR/c101.json) | 26 | 0 |
+| [C-130J](DSR/c130j.json) | 62 | 0 |
+| [CH-47F Chinook](DSR/ch47f.json) | 38 | 0 |
+| [Christen Eagle II](DSR/ceii.json) | 8 | 0 |
+| [F-15E Strike Eagle](DSR/f15e.json) | 28 | 0 |
+| [F-86F Sabre](DSR/f86f.json) | 10 | 0 |
+| [F4U-1D Corsair](DSR/f4u1d.json) | 22 | 0 |
 | [Fw 190 A-8](DSR/fw190a8.json) | 5 | 0 |
 | [Fw 190 D-9](DSR/fw190d9.json) | 8 | 0 |
 | [I-16](DSR/i16.json) | 6 | 0 |
-| [JF-17 Thunder](DSR/jf17.json) | 17 | 0 |
-| [Ka-50 / Ka-50 III](DSR/ka50.json) | 20 | 0 |
-| [L-39C / ZA](DSR/l39.json) | 13 | 0 |
+| [JF-17 Thunder](DSR/jf17.json) | 24 | 0 |
+| [Ka-50 / Ka-50 III](DSR/ka50.json) | 25 | 0 |
+| [L-39C / ZA](DSR/l39.json) | 17 | 0 |
 | [La-7](DSR/la7.json) | 8 | 0 |
-| [M-2000C](DSR/m2000c.json) | 18 | 0 |
-| [MB-339A / PAN](DSR/mb339.json) | 16 | 0 |
-| [Mi-24P Hind](DSR/mi24p.json) | 16 | 0 |
-| [Mi-8MTV2](DSR/mi8mt.json) | 18 | 0 |
+| [M-2000C](DSR/m2000c.json) | 23 | 0 |
+| [MB-339A / PAN](DSR/mb339.json) | 25 | 0 |
+| [Mi-24P Hind](DSR/mi24p.json) | 23 | 0 |
+| [Mi-8MTV2](DSR/mi8mt.json) | 29 | 0 |
 | [MiG-15bis](DSR/mig15bis.json) | 15 | 0 |
-| [MiG-19P](DSR/mig19p.json) | 12 | 0 |
-| [Mirage F1](DSR/miragef1.json) | 17 | 0 |
-| [Mosquito FB Mk. VI](DSR/mosquito.json) | 17 | 0 |
+| [MiG-19P](DSR/mig19p.json) | 13 | 0 |
+| [Mirage F1](DSR/miragef1.json) | 20 | 0 |
+| [Mosquito FB Mk. VI](DSR/mosquito.json) | 19 | 0 |
 | [OH-58D Kiowa Warrior](DSR/oh58d.json) | 21 | 0 |
-| [P-47D Thunderbolt](DSR/p47d.json) | 9 | 0 |
-| [P-51D Mustang](DSR/p51d.json) | 14 | 0 |
-| [SA342 Gazelle](DSR/sa342.json) | 11 | 0 |
+| [P-47D Thunderbolt](DSR/p47d.json) | 10 | 0 |
+| [P-51D Mustang](DSR/p51d.json) | 15 | 0 |
+| [SA342 Gazelle](DSR/sa342.json) | 16 | 0 |
 | [Yak-52](DSR/yak52.json) | 5 | 0 |
 
 ### Upgrading from an earlier build
 
-- The three classic F-14A variants and F-14B share the same 41 controls.
+- The three classic F-14A variants and F-14B share the same 49 controls.
   Either previous selection enables **F-14A/B**. If both were customized,
   the B settings take priority. The A settings are used when B is absent or
   the previous defaults establish that only A changed. **F-14B(U)** is separate.
@@ -161,13 +185,15 @@ by DCS unit, control, device, command, position or probability.
   Defog Handle as unsimulated.
 - Update recognizes hand-edited F/A-18C, F-16C and F-4E Lua files. Back up
   manual Lua edits separately before saving, importing or resetting settings.
-- Former lights-only profiles are hidden. After updating, click **Apply**
+- Former lights-only profiles are hidden. After updating, click **Save & Apply**
   to refresh the DSR block and remove outdated selections.
 
 ## Backups and removal
 
 The usual destination is `%USERPROFILE%\Saved Games\DCS\Scripts`. Use the
 matching installation name if you have more than one Saved Games folder.
+The top bar contains **Import**, **Export**, **Update**, **Defaults**,
+**Deactivate** and **Uninstall**. They occupy two rows on narrower screens.
 
 | Action | Effect |
 | --- | --- |
@@ -182,7 +208,7 @@ keeps a snapshot of the affected files in `Scripts\DSR_Backups`. Use a
 snapshot's `DSR` subfolder to import the saved preferences. Remove old
 snapshots manually when you no longer need them.
 
-Apply creates `Export.lua.stock_backup` when adding DSR to an existing
+**Save & Apply** creates `Export.lua.stock_backup` when adding DSR to an existing
 file without that backup. DSR preserves later additions outside its own
 markers. If the block is incomplete, duplicated or contains unfamiliar
 code, review the file before retrying. A stock copy can be outdated.

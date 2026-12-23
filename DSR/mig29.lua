@@ -4,6 +4,10 @@
 
 CR.register("MiG-29 Fulcrum", {
 
+    -- ADF Channel
+    -- 1=52%(default) / 2=20% / 3=14% / 4=10% / P=4%
+    { dev=54, cmd=3001, arg=144, vals={0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5}, label="ADF Channel" },
+
     -- ADF Compass / Antenna
     -- ANT=85%(default) / COMP=15%
     { dev=54, cmd=3003, arg=146, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="ADF Compass / Antenna" },
@@ -29,6 +33,10 @@ CR.register("MiG-29 Fulcrum", {
     -- Floodlight
     { dev=13, cmd=3004, arg=549, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Floodlight" },
 
+    -- HDD Source
+    -- DUPLICATION=25% / TACTICAL=75%(default)
+    { dev=50, cmd=3002, arg=869, vals={0, 1, 1, 1}, label="HDD Source" },
+
     -- Helmet Ventilation
     -- OFF=90%(default) / ON=10%
     { dev=9, cmd=3022, arg=119, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Helmet Ventilation" },
@@ -40,11 +48,19 @@ CR.register("MiG-29 Fulcrum", {
     -- REMOVE=85%(default) / ERECT=15%
     { dev=49, cmd=3004, arg=50, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="HUD Filter" },
 
+    -- HUD Mode
+    -- RETICLE=2% / DAY=84%(default) / NIGHT=14%
+    { dev=49, cmd=3003, arg=535, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1}, label="HUD Mode" },
+
     -- IR Gain / Helmet Brightness
     { dev=15, cmd=3008, arg=524, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="IR Gain / Helmet Brightness" },
 
     -- IR Volume
     { dev=57, cmd=3001, arg=98, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="IR Volume" },
+
+    -- Landing / Taxi Lights
+    -- OFF=94%(default) / TAXI=5% / LAND=1%
+    { dev=12, cmd=3003, arg=178, vals={-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 1}, label="Landing / Taxi Lights" },
 
     -- Lights Brightness
     { dev=13, cmd=3005, arg=545, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Lights Brightness" },
@@ -52,17 +68,45 @@ CR.register("MiG-29 Fulcrum", {
     -- Map Illumination
     { dev=13, cmd=3008, arg=541, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Map Illumination" },
 
+    -- Navigation Circle Direction
+    -- LEFT=72%(default) / RIGHT=28%
+    { dev=39, cmd=3006, arg=415, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1}, label="Navigation Circle Direction" },
+
+    -- Navigation Course Sector
+    -- 0-179=69%(default) / 180-359=31%
+    { dev=39, cmd=3005, arg=414, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Navigation Course Sector" },
+
     -- Navigation Supply
     -- OFF=90%(default) / ON=10%
     { dev=3, cmd=3024, arg=500, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Navigation Supply" },
+
+    -- Navigation WP / A-D
+    -- WP=86%(default) / A/D=14%
+    { dev=39, cmd=3003, arg=412, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1}, label="Navigation WP / A-D" },
 
     -- Pitot Heat
     -- OFF=90%(default) / ON=10%
     { dev=2, cmd=3003, arg=558, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitot Heat" },
 
+    -- Radar Mode
+    -- AUTO=88%(default) / CLOSE CMBT=4% / HEAD UP=5% / PURSUIT=3%
+    { dev=15, cmd=3021, arg=295, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3}, label="Radar Mode" },
+
+    -- Radar Target Elevation
+    -- -6=1% / -4=1% / -2=2% / -1=4% / 0=81%(default) / 1=4% / 2=2% / 4=2% / 6=1% / 8=1% / 10=1%
+    { dev=15, cmd=3025, arg=294, vals={-0.4, -0.3, -0.2, -0.2, -0.1, -0.1, -0.1, -0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6}, label="Radar Target Elevation" },
+
+    -- Radar Zone
+    -- LEFT=4% / CENTER=92%(default) / RIGHT=4%
+    { dev=15, cmd=3006, arg=525, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Radar Zone" },
+
     -- Radio Supply
     -- OFF=90%(default) / ON=10%
     { dev=3, cmd=3016, arg=504, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Radio Supply" },
+
+    -- Recorder Supply
+    -- OFF=95%(default) / ON=5%
+    { dev=3, cmd=3030, arg=507, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Recorder Supply" },
 
     -- Relative Bearing
     -- RSBN=85%(default) / ADF=15%
@@ -85,6 +129,10 @@ CR.register("MiG-29 Fulcrum", {
 
     -- SPO-15 Warning Tone Volume
     { dev=47, cmd=3006, arg=187, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="SPO-15 Warning Tone Volume" },
+
+    -- Transponder Supply
+    -- OFF=96%(default) / ON=4%
+    { dev=3, cmd=3028, arg=508, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Transponder Supply" },
 
     -- VHF/UHF ADF
     -- OFF=90%(default) / ON=10%

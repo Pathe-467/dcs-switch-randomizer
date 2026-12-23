@@ -4,6 +4,10 @@
 
 CR.register("TF-51D", {
 
+    -- Amber Recognition Light
+    -- KEY=4% / OFF=92%(default) / STEADY=4%
+    { dev=14, cmd=3023, arg=110, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Amber Recognition Light" },
+
     -- Cockpit Lights
     { dev=13, cmd=3001, arg=71, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Cockpit Lights" },
 
@@ -22,6 +26,10 @@ CR.register("TF-51D", {
 
     -- Detrola Volume
     { dev=26, cmd=3001, arg=138, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Detrola Volume" },
+
+    -- Green Recognition Light
+    -- KEY=4% / OFF=92%(default) / STEADY=4%
+    { dev=14, cmd=3022, arg=109, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Green Recognition Light" },
 
     -- Hot Air
     { dev=11, cmd=3003, arg=159, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Hot Air" },
@@ -51,6 +59,10 @@ CR.register("TF-51D", {
 
     -- Radio Volume
     { dev=24, cmd=3015, arg=116, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Radio Volume" },
+
+    -- Red Recognition Light
+    -- KEY=4% / OFF=92%(default) / STEADY=4%
+    { dev=14, cmd=3021, arg=108, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Red Recognition Light" },
 
     -- Right Fluorescent Light
     { dev=14, cmd=3007, arg=100, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Right Fluorescent Light" },

@@ -4,6 +4,9 @@
 
 CR.register("L-39C", {
 
+    -- ASP-3NMU sight brightness
+    { dev=1, cmd=3004, arg=102, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="ASP-3NMU sight brightness" },
+
     -- Cabin temperature
     { dev=7, cmd=3003, arg=173, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Cabin temperature" },
 
@@ -17,8 +20,20 @@ CR.register("L-39C", {
     -- Instrument lighting
     { dev=20, cmd=3009, arg=331, vals={0.1, 0.3, 0.3, 0.3, 0.3, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, 0.7, 0.9}, label="Instrument lighting" },
 
+    -- Instrument lighting color
+    -- Red=5% / OFF=91%(default) / White=4%
+    { dev=20, cmd=3008, arg=330, vals={-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1}, label="Instrument lighting color" },
+
     -- Intercom volume
     { dev=34, cmd=3001, arg=288, vals={0.0, 0.2, 0.2, 0.2, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.6, 0.6, 0.6, 0.8}, label="Intercom volume" },
+
+    -- Landing / taxi lights
+    -- TAXI=5% / OFF=91%(default) / LANDING=4%
+    { dev=20, cmd=3006, arg=311, vals={-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1}, label="Landing / taxi lights" },
+
+    -- Navigation lights mode
+    -- FLICKER=4% / OFF=88%(default) / FIXED=8%
+    { dev=20, cmd=3003, arg=176, vals={0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1}, label="Navigation lights mode" },
 
     -- Radio squelch
     -- OFF=90%(default) / ON=10%

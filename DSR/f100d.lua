@@ -4,6 +4,14 @@
 
 CR.register("F-100D", {
 
+    -- ADF Band (kHz)
+    -- 100-200=10% / 200-410=48%(default) / 410-850=33% / 850-1750=9%
+    { dev=5, cmd=3003, arg=551, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3}, label="ADF Band (kHz)" },
+
+    -- ADF Function
+    -- OFF=86%(default) / ADF=9% / ANT=3% / LOOP=1% / CONT=1%
+    { dev=5, cmd=3001, arg=553, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4}, label="ADF Function" },
+
     -- ADF Voice / CW
     -- VOICE=85%(default) / CW=15%
     { dev=5, cmd=3010, arg=552, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="ADF Voice / CW" },
@@ -15,8 +23,55 @@ CR.register("F-100D", {
     -- OFF=90%(default) / ON=10%
     { dev=21, cmd=3025, arg=491, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Anti-Collision Light" },
 
+    -- Armrest Left
+    -- UP=95%(default) / DOWN=5%
+    { dev=12, cmd=3025, arg=807, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Armrest Left" },
+
+    -- Armrest Right
+    -- UP=95%(default) / DOWN=5%
+    { dev=12, cmd=3027, arg=808, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Armrest Right" },
+
     -- Cabin Temperature
     { dev=19, cmd=3003, arg=464, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Cabin Temperature" },
+
+    -- [DISABLED] { dev=2, cmd=3096, arg=758, vals=..., label="CB AIC-10 DC Power" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3098, arg=760, vals=..., label="CB ARA-50 DC Power" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3095, arg=757, vals=..., label="CB ARC-34 Command" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3093, arg=755, vals=..., label="CB ARN-21 AC Power" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3094, arg=756, vals=..., label="CB ARN-21 DC Power" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3089, arg=751, vals=..., label="CB ARN-6 DC Power" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3119, arg=783, vals=..., label="CB Console Flood Light" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3120, arg=784, vals=..., label="CB Instrument Flood Light" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3116, arg=780, vals=..., label="CB Position & Fuselage Light" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3102, arg=764, vals=..., label="CB Sight Heater 1" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3103, arg=765, vals=..., label="CB Sight Heater 2" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3118, arg=782, vals=..., label="CB Standby Compass & Console Indirect Light" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
+
+    -- [DISABLED] { dev=2, cmd=3121, arg=785, vals=..., label="CB Thunderstorm Light" },
+    -- Leave as is=99%(default) / TRIP=1% / RESET=0%
 
     -- Comm Volume
     { dev=4, cmd=3016, arg=363, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Comm Volume" },
@@ -27,6 +82,9 @@ CR.register("F-100D", {
     -- Console Indirect Lighting
     { dev=21, cmd=3010, arg=444, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Console Indirect Lighting" },
 
+    -- DCU-9/A Dimmer
+    { dev=17, cmd=3005, arg=132, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="DCU-9/A Dimmer" },
+
     -- Foot Warmer
     -- OFF=90%(default) / ON=10%
     { dev=19, cmd=3020, arg=290, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Foot Warmer" },
@@ -35,11 +93,18 @@ CR.register("F-100D", {
     -- AUTO=85%(default) / ON=15%
     { dev=19, cmd=3016, arg=452, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Guide Vane Anti-Ice" },
 
+    -- Hydraulic Pressure Gauge Selector
+    -- SYS 1=72%(default) / SYS 2=14% / UTILITY=10% / RUD ALT=4%
+    { dev=9, cmd=3035, arg=88, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3}, label="Hydraulic Pressure Gauge Selector" },
+
     -- Instrument Flood Lighting
     { dev=21, cmd=3007, arg=441, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Instrument Flood Lighting" },
 
     -- Instrument Indirect Lighting
     { dev=21, cmd=3004, arg=442, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Instrument Indirect Lighting" },
+
+    -- Missile Tone Volume
+    { dev=15, cmd=3054, arg=400, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Missile Tone Volume" },
 
     -- Pitot Heat
     -- OFF=90%(default) / ON=10%
@@ -48,6 +113,14 @@ CR.register("F-100D", {
     -- Position Light Brightness
     -- DIM=85%(default) / BRIGHT=15%
     { dev=21, cmd=3021, arg=449, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Position Light Brightness" },
+
+    -- Position Lights Mode
+    -- STEADY=9% / OFF=86%(default) / FLASH=5%
+    { dev=21, cmd=3020, arg=448, vals={-1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1}, label="Position Lights Mode" },
+
+    -- Refueling Probe Lights
+    -- ALL=2% / OFF=95%(default) / FUS=3%
+    { dev=21, cmd=3019, arg=450, vals={-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Refueling Probe Lights" },
 
     -- RHAW Dimmer
     { dev=36, cmd=3015, arg=821, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="RHAW Dimmer" },
@@ -61,11 +134,31 @@ CR.register("F-100D", {
     -- Sight Dimmer
     { dev=25, cmd=3014, arg=375, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight Dimmer" },
 
+    -- Standby Compass / Fuel Quantity Light
+    -- COMPASS + FUEL=3% / OFF=88%(default) / COMPASS=9%
+    { dev=21, cmd=3016, arg=445, vals={-1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Standby Compass / Fuel Quantity Light" },
+
+    -- TACAN Function
+    -- OFF=85%(default) / REC=6% / T/R=8% / A/A=1%
+    { dev=3, cmd=3001, arg=535, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3}, label="TACAN Function" },
+
     -- TACAN Volume
     { dev=3, cmd=3003, arg=536, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="TACAN Volume" },
 
+    -- Taxi / Landing Lights
+    -- OFF=97%(default) / ON=3%
+    { dev=21, cmd=3023, arg=270, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Taxi / Landing Lights" },
+
     -- Thunderstorm Lights
     { dev=21, cmd=3001, arg=440, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Thunderstorm Lights" },
+
+    -- UHF Frequency Mode
+    -- MANUAL=54%(default) / PRESET=42% / GUARD=4%
+    { dev=4, cmd=3011, arg=364, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2}, label="UHF Frequency Mode" },
+
+    -- UHF Function
+    -- OFF=83%(default) / MAIN=10% / BOTH=6% / ADF=1%
+    { dev=4, cmd=3013, arg=361, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3}, label="UHF Function" },
 
     -- Windshield Air
     -- OFF=90%(default) / ON=10%

@@ -21,6 +21,10 @@ CR.register("MiG-19P", {
     -- Left UV lamp
     { dev=6, cmd=3226, arg=226, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Left UV lamp" },
 
+    -- Nose lights
+    -- LANDING=2% / OFF=94%(default) / TAXI=4%
+    { dev=5, cmd=3262, arg=262, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1}, label="Nose lights" },
+
     -- Pitot heat
     -- OFF=90%(default) / ON=10%
     { dev=3, cmd=3209, arg=209, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitot heat" },

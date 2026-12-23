@@ -4,6 +4,35 @@
   "delay": 3.0,
   "controls": [
     {
+      "id": "recognition_amber",
+      "label": "Amber Recognition Light",
+      "dev": 14,
+      "cmd": 3023,
+      "arg": 110,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "KEY",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "STEADY",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "cockpit_lights",
       "label": "Cockpit Lights",
       "dev": 13,
@@ -97,6 +126,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "recognition_green",
+      "label": "Green Recognition Light",
+      "dev": 14,
+      "cmd": 3022,
+      "arg": 109,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "KEY",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "STEADY",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {
@@ -260,6 +318,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "recognition_red",
+      "label": "Red Recognition Light",
+      "dev": 14,
+      "cmd": 3021,
+      "arg": 108,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "KEY",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "STEADY",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {

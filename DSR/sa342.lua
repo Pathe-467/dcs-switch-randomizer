@@ -4,6 +4,10 @@
 
 CR.register("SA342M", {
 
+    -- Anti-collision lights
+    -- NOR=5% / OFF=91%(default) / ATT=4%
+    { dev=14, cmd=3002, arg=228, vals={-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1}, label="Anti-collision lights" },
+
     -- Autopilot test cover
     -- CLOSED=90%(default) / OPEN=10%
     { dev=7, cmd=3014, arg=197, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Autopilot test cover" },
@@ -24,8 +28,16 @@ CR.register("SA342M", {
     -- OFF=90%(default) / ON=10%
     { dev=14, cmd=3011, arg=229, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Formation lights" },
 
+    -- Landing lights
+    -- Off=94%(default) / Vario=4% / On=2%
+    { dev=14, cmd=3003, arg=105, vals={-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 1}, label="Landing lights" },
+
     -- NADIR brightness
     { dev=22, cmd=3001, arg=330, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="NADIR brightness" },
+
+    -- Navigation lights
+    -- CLI=5% / OFF=91%(default) / FIX=4%
+    { dev=14, cmd=3001, arg=146, vals={-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1}, label="Navigation lights" },
 
     -- Panel lighting
     -- OFF=90%(default) / ON=10%
@@ -35,8 +47,14 @@ CR.register("SA342M", {
     -- OFF=90%(default) / ON=10%
     { dev=13, cmd=3006, arg=154, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Red lens" },
 
+    -- Roof lamp
+    { dev=13, cmd=3005, arg=147, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Roof lamp" },
+
     -- RWR audio volume
     { dev=35, cmd=3064, arg=121, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="RWR audio volume" },
+
+    -- RWR brightness
+    { dev=35, cmd=3065, arg=122, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="RWR brightness" },
 
     -- UV illumination
     { dev=13, cmd=3003, arg=145, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="UV illumination" },

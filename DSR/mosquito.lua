@@ -36,6 +36,9 @@ CR.register("MosquitoFBMkVI", {
     -- Left flood lamp
     { dev=4, cmd=3015, arg=12, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Left flood lamp" },
 
+    -- Loop antenna floodlight
+    { dev=4, cmd=3092, arg=17, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Loop antenna floodlight" },
+
     -- Navigation lights
     -- OFF=90%(default) / ON=10%
     { dev=4, cmd=3080, arg=162, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Navigation lights" },
@@ -59,5 +62,9 @@ CR.register("MosquitoFBMkVI", {
 
     -- Sight brightness
     { dev=4, cmd=3009, arg=13, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight brightness" },
+
+    -- UV lighting
+    -- OFF=92%(default) / ON=8%
+    { dev=4, cmd=3082, arg=163, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1}, label="UV lighting" },
 
 }, 3.0)

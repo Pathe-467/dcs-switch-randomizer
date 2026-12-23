@@ -5,6 +5,51 @@
   "bios_module": "M-2000C",
   "controls": [
     {
+      "id": "anti_col_lgt_switch",
+      "label": "Anti-collision lights",
+      "dev": 16,
+      "cmd": 3453,
+      "arg": 453,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "A",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "FAIB",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "FORT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "caut_adv_lgt",
+      "label": "Caution / advisory light brightness",
+      "dev": 16,
+      "cmd": 3643,
+      "arg": 643,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        4,
+        20,
+        45,
+        30
+      ]
+    },
+    {
       "id": "cons_panel_lgt_knob",
       "label": "Console lighting",
       "dev": 16,
@@ -60,6 +105,35 @@
       ]
     },
     {
+      "id": "form_lgt_switch",
+      "label": "Formation lights",
+      "dev": 16,
+      "cmd": 3455,
+      "arg": 455,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "A",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "FAIB",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "FORT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
       "id": "hud_bright_knob",
       "label": "HUD brightness",
       "dev": 36,
@@ -108,6 +182,35 @@
       ]
     },
     {
+      "id": "nav_lgt_switch",
+      "label": "Navigation lights",
+      "dev": 16,
+      "cmd": 3454,
+      "arg": 454,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "A",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "FAIB",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 7
+        },
+        {
+          "label": "FORT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
       "id": "nvg_light_filter_sw",
       "label": "NVG light filter",
       "dev": 16,
@@ -144,6 +247,29 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "police_lgt_sw",
+      "label": "Police light",
+      "dev": 16,
+      "cmd": 3449,
+      "arg": 449,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 98
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
       ]
     },
     {

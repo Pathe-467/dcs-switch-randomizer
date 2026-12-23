@@ -1,4 +1,4 @@
-# Cockpit mappings for 3.1.0-beta.2
+# Cockpit mappings for 3.1.0-beta.3
 
 The app lists 44 profiles. Fifteen were checked against installed cockpit
 definitions and 29 against published DCS-BIOS mappings. The release CSV covers
@@ -14,9 +14,12 @@ requires a stable registered name. A missing name, an unsupported unit or
 a change of unit before the first draw restarts the timer. After one draw
 the engine waits for a new export session.
 
-The final simulation exercised 18,600 cold starts and 744 hot, threshold
-or missing-RPM scenarios over installation, update and reset. All 1,622
-enabled control distributions matched their profiles at each stage.
+The beta 3 simulation exercised 18,600 cold starts and 744 hot, threshold
+or missing-RPM scenarios across fresh install, update and reset in temporary
+Scripts folders. An upgrade from the previous local beta 2 build preserved
+56 custom settings, aircraft selection and a separate Export.lua hook
+through two updates. The test suite also exercises individual positions,
+including manually enabled controls and every fixed knob percentage.
 These tests verify emitted commands, not cockpit movement.
 
 The F/A-18C audit matched 86 device/command pairs to installed definitions
@@ -37,6 +40,30 @@ When merging old settings, a single customized distribution takes priority.
 If both were customized, the last enabled writer wins. The local Defog Handle
 is 26/3019, argument 1359. The installed clickable definition explicitly
 marks it as not simulated. The binding alone cannot confirm any effect.
+
+## Beta 3 additions
+
+The 44 profiles contain 1,987 controls. Of the 222 additions, 162 are enabled
+within their profiles. The other 60 require explicit selection. Existing
+control IDs, bindings, factory weights and the 115 locks are unchanged.
+
+- C-130J has 62 controls. Pilot radio volume and pull-to-monitor use different
+  commands and arguments. For VHF 1, device 69 uses 3008/213 for volume and
+  3020/212 for monitor. The 20 monitor switches and the reference selector
+  start disabled. The published monitor inputs are 0 and 1. Confirm the
+  inferred IN/OUT direction in the cockpit before relying on it.
+- F-100D has 47 controls. Its 13 new breakers start disabled. Once enabled,
+  they leave the breaker alone 99% of the time and send TRIP 1% of the time.
+  RESET sends 0 and has zero factory weight. These percentages are presets.
+- AH-64D pilot MPD modes use 0, 0.5 and 1. Pull-to-disable and intercom
+  mode are opt-in. Bf 109 K-4 adds four opt-in entries. The radio, sight
+  screen and IFF direction labels still need in-cockpit checks.
+- The Tomcat ARC-159 function selector uses thirds, TACAN uses quarters.
+  The NORMAL/INVERSE switch is omitted because the local direct inputs and
+  clickable range disagree. Only the classic profile adds the HUD filter,
+  pitch ladder brightness and VDI display selector.
+- MiG-29 landing lights use -1 for OFF, 0 for TAXI and 1 for LAND. AJS 37
+  radar antenna elevation uses a signed range. Zero is the center input.
 
 ## Reading the list
 
@@ -109,18 +136,18 @@ retain their existing knob distributions.
 | A-10C | 203 | VHF AM on 55, VHF FM on 56, legacy TISL on 57 |
 | A-10C II | 203 | ARC-210 on 55, no legacy TISL wheels, Scorpion HMCS |
 | F-5E-3 | 129 | Radar brightness 17/3008/70, persistence 17/3009/69, video 17/3010/68. DF/TACAN uses 0 and 0.1 |
-| F-14A/B | 41 | 135-GR, 95-GR, 135-GR-Early and B share the same pilot controls and 3.1 s delay. VDI landing mode 3225, navigation steering buttons and radio volumes |
-| F-14BU | 41 | HUD day/night and altimeter, DFCS, NVG flood. BU loads the shared F14 cockpit with its own submodel |
+| F-14A/B | 49 | 135-GR, 95-GR, 135-GR-Early and B share the same pilot controls and 3.1 s delay. VDI landing mode 3225, navigation steering buttons and radio volumes |
+| F-14BU | 46 | HUD day/night and altimeter, DFCS, NVG flood. BU loads the shared F14 cockpit with its own submodel |
 | MiG-21Bis | 181 | 13 discrete controls have more than one weighted outcome. Check radio, lights and ventilation |
-| UH-1H | 136 | Pressure torque breaker 1/3095, UHF PRESET/MAN/GD XMIT at 0/0.1/0.2 |
+| UH-1H | 139 | Pressure torque breaker 1/3095, UHF PRESET/MAN/GD XMIT at 0/0.1/0.2 |
 | SpitfireLFMkIX | 49 | Includes CW. Oxygen valve, mixture and identification lamps |
-| AJS37 | 26 | Lighting, radio, radar, TILS, navigation, transponder. Device 32 command 3100 uses 2 for IFF on and 1 for toggle |
-| MiG-29 Fulcrum | 28 | Full-fidelity unit name includes the space. ADF, navigation, HUD, lighting, SPO-15 |
-| F-100D | 20 | Console flood argument 443 and indirect lighting 444, RHAW, radio, environmental controls |
-| TF-51D | 18 | Lighting, ventilation, oxygen, radio, IFF power and covers |
+| AJS37 | 31 | Lighting, radio, radar, TILS, navigation, transponder. Device 32 command 3100 uses 2 for IFF on and 1 for toggle |
+| MiG-29 Fulcrum | 40 | Full-fidelity unit name includes the space. ADF, navigation, HUD, lighting, SPO-15 |
+| F-100D | 47 | Console flood argument 443 and indirect lighting 444, RHAW, radio, environmental controls |
+| TF-51D | 21 | Lighting, ventilation, oxygen, radio, IFF power and covers |
 
-The 15 local profiles contain 1,348 controls, 1,205 enabled by default.
-Their 1,397 distinct per-profile device/command/argument combinations match
+The 15 local profiles contain 1,411 controls, 1,255 enabled by default.
+Their 1,460 distinct per-profile device/command/argument combinations match
 the local definitions in DCS 2.9.34.31370. The audit checks each alias too.
 It does not establish that the control label, direction, initial state or
 timing is correct. In particular, verify A-10C electrically held switches,
@@ -138,49 +165,51 @@ accessory and has no independent unit profile.
 
 ## Additional profiles from DCS-BIOS
 
-These 29 opt-in profiles cover 43 DCS unit names and 417 controls (319 knobs
-and 98 two-position switches). Each uses a subset of the published controls.
+These 29 opt-in profiles cover 43 DCS unit names and 576 controls (360 knobs
+and 216 switches and selectors). Each uses a subset of the published controls.
 The release CSV check column identifies the mapping source. The lowercase control ID maps to
 the original identifier in the [DCS-BIOS catalog at 23d07a4](https://github.com/DCS-Skunkworks/dcs-bios/tree/23d07a46764a5ec481c17eb3238414c4d342dfe4/Scripts/DCS-BIOS/lib/modules/aircraft_modules).
-The audit reads direct potentiometer and toggle declarations as text and checks
-unit names, IDs, device, command, argument, type and inputs. DSR supplies the
+The audit reads direct declarations as text. It checks unit names, IDs,
+device, command, argument, type and inputs. For fixed-step selectors it also
+checks the position labels and their order. It skips expressions, cyclic
+selectors and unlabelled multi-position switches. DSR supplies the
 weights, labels, sampling and timing. This is a consistency check against the
 source used for the profiles. It cannot confirm the installed module version
 or actual feedback. No DCS-BIOS installation is required to use the profiles.
 
 | Profile | Controls | Knobs | Switches |
 |---|---:|---:|---:|
-| AH-64D Apache | 28 | 27 | 1 |
-| Bf 109 K-4 | 9 | 3 | 6 |
-| C-101CC / EB | 17 | 14 | 3 |
-| C-130J-30 | 23 | 21 | 2 |
-| CH-47F Chinook | 27 | 26 | 1 |
-| Christen Eagle II | 7 | 2 | 5 |
-| F-15E Strike Eagle | 23 | 20 | 3 |
-| F-86F Sabre | 7 | 7 | 0 |
-| F4U-1D Corsair | 10 | 9 | 1 |
+| AH-64D Apache | 42 | 30 | 12 |
+| Bf 109 K-4 | 13 | 3 | 10 |
+| C-101CC / EB | 26 | 14 | 12 |
+| C-130J-30 | 62 | 30 | 32 |
+| CH-47F Chinook | 38 | 31 | 7 |
+| Christen Eagle II | 8 | 3 | 5 |
+| F-15E Strike Eagle | 28 | 24 | 4 |
+| F-86F Sabre | 10 | 7 | 3 |
+| F4U-1D Corsair | 22 | 13 | 9 |
 | Fw 190 A-8 | 5 | 2 | 3 |
 | Fw 190 D-9 | 8 | 5 | 3 |
 | I-16 | 6 | 2 | 4 |
-| JF-17 Thunder | 17 | 17 | 0 |
-| Ka-50 / Ka-50 III | 20 | 12 | 8 |
-| L-39C / ZA | 13 | 11 | 2 |
+| JF-17 Thunder | 24 | 21 | 3 |
+| Ka-50 / Ka-50 III | 25 | 12 | 13 |
+| L-39C / ZA | 17 | 12 | 5 |
 | La-7 | 8 | 3 | 5 |
-| M-2000C | 18 | 16 | 2 |
-| MB-339A / PAN | 16 | 14 | 2 |
-| Mi-24P Hind | 16 | 11 | 5 |
-| Mi-8MTV2 | 18 | 15 | 3 |
+| M-2000C | 23 | 17 | 6 |
+| MB-339A / PAN | 25 | 16 | 9 |
+| Mi-24P Hind | 23 | 11 | 12 |
+| Mi-8MTV2 | 29 | 15 | 14 |
 | MiG-15bis | 15 | 8 | 7 |
-| MiG-19P | 12 | 7 | 5 |
-| Mirage F1 | 17 | 15 | 2 |
-| Mosquito FB Mk. VI | 17 | 12 | 5 |
+| MiG-19P | 13 | 7 | 6 |
+| Mirage F1 | 20 | 17 | 3 |
+| Mosquito FB Mk. VI | 19 | 13 | 6 |
 | OH-58D Kiowa Warrior | 21 | 15 | 6 |
-| P-47D Thunderbolt | 9 | 5 | 4 |
-| P-51D Mustang | 14 | 10 | 4 |
-| SA342 Gazelle | 11 | 7 | 4 |
+| P-47D Thunderbolt | 10 | 6 | 4 |
+| P-51D Mustang | 15 | 11 | 4 |
+| SA342 Gazelle | 16 | 9 | 7 |
 | Yak-52 | 5 | 3 | 2 |
 
-The supplied cockpit lists also supported the selected argument numbers for
+For the beta 2 baseline, the supplied cockpit lists also supported the selected argument numbers for
 AH-64D (28), CH-47F (27), F4U-1D (10), MB-339 (16), Mosquito (17), SA342 (11)
 and P-47D (9). AV-8B is omitted because the two sources associate the same
 argument numbers with different controls.
@@ -206,7 +235,7 @@ argument numbers with different controls.
 - [CLICKABLE-FC3](https://github.com/RedK0d/CLICKABLE-FC3) is a separate mod.
   This build assumes no additional cockpit mod. See also the
   [F-15EX discussion](https://forum.dcs.world/topic/387372-f-15ex-eagle-ii-standalone-mod-by-spino-virhed/).
-- User-provided lists matched 71/129 F-5E, 19/20 F-100D, 43/49 Spitfire
+- For the beta 2 baseline, user-provided lists matched 71/129 F-5E, 19/20 F-100D, 43/49 Spitfire
   and 170/203 classic A-10C argument numbers after normalizing leading zeros.
   The A-10C comparison uses column C of the first two sheets. These are
   number matches only. The F-100D list repeats a lighting label, and

@@ -21,6 +21,35 @@
       ]
     },
     {
+      "id": "anti_col_light_sw",
+      "label": "Anti-collision lights",
+      "dev": 4,
+      "cmd": 3454,
+      "arg": 952,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Tow",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Anti-Collision",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "hud_bak_reticle_knb",
       "label": "Backup reticle",
       "dev": 46,
@@ -101,6 +130,70 @@
       ]
     },
     {
+      "id": "flood_light_direct_1",
+      "label": "Floodlight 1 direction",
+      "dev": 4,
+      "cmd": 3467,
+      "arg": 965,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "flood_light_direct_2",
+      "label": "Floodlight 2 direction",
+      "dev": 4,
+      "cmd": 3468,
+      "arg": 966,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "flood_light_direct_3",
+      "label": "Floodlight 3 direction",
+      "dev": 4,
+      "cmd": 3469,
+      "arg": 967,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "flood_light_direct_4",
+      "label": "Floodlight 4 direction",
+      "dev": 4,
+      "cmd": 3470,
+      "arg": 968,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        7,
+        84,
+        7,
+        1
+      ]
+    },
+    {
       "id": "gear_ind_light_knob",
       "label": "Gear indicator brightness",
       "dev": 32,
@@ -165,6 +258,35 @@
       ]
     },
     {
+      "id": "lnd_tax_light_sw",
+      "label": "Landing / taxi light",
+      "dev": 4,
+      "cmd": 3014,
+      "arg": 512,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Land",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Taxi",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "msl_vol_knb",
       "label": "Missile tone volume",
       "dev": 29,
@@ -178,6 +300,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "nav_light_bright_sw",
+      "label": "Navigation lights",
+      "dev": 4,
+      "cmd": 3452,
+      "arg": 950,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Bright",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Dim",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {

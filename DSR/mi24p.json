@@ -21,6 +21,29 @@
       ]
     },
     {
+      "id": "plt_tip_l_sw",
+      "label": "Blade tip lights",
+      "dev": 15,
+      "cmd": 3006,
+      "arg": 415,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 6
+        }
+      ]
+    },
+    {
       "id": "plt_heat_clock",
       "label": "Clock heater",
       "dev": 11,
@@ -95,6 +118,110 @@
           "delta": 1,
           "is_default": false,
           "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_map_light",
+      "label": "Map light",
+      "dev": 45,
+      "cmd": 3011,
+      "arg": 192,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "BRIGHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "DIM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "plt_map_pw",
+      "label": "Map power",
+      "dev": 45,
+      "cmd": 3008,
+      "arg": 984,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "plt_nav_l_sw",
+      "label": "Navigation lights",
+      "dev": 15,
+      "cmd": 3003,
+      "arg": 207,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "BRIGHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "DIM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "plt_fan",
+      "label": "Pilot fan",
+      "dev": 11,
+      "cmd": 3024,
+      "arg": 420,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 6
         }
       ]
     },
@@ -293,6 +420,52 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_strobe_l_sw",
+      "label": "Strobe light",
+      "dev": 15,
+      "cmd": 3007,
+      "arg": 417,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "plt_taxi_l_sw",
+      "label": "Taxi light",
+      "dev": 15,
+      "cmd": 3001,
+      "arg": 34,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 6
+        }
       ]
     }
   ]

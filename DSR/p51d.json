@@ -251,6 +251,22 @@
         20,
         5
       ]
+    },
+    {
+      "id": "warning_radar_light",
+      "label": "Tail warning radar lamp",
+      "dev": 25,
+      "cmd": 3004,
+      "arg": 113,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        4,
+        20,
+        45,
+        30
+      ]
     }
   ]
 }

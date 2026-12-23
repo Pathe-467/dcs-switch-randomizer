@@ -5,6 +5,29 @@
   "bios_module": "C-130J",
   "controls": [
     {
+      "id": "plt_ics_mon_adf_1_button",
+      "label": "ADF 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3071,
+      "arg": 431,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_adf_1_volume",
       "label": "ADF 1 volume",
       "dev": 69,
@@ -21,6 +44,29 @@
       ]
     },
     {
+      "id": "plt_ics_mon_adf_2_button",
+      "label": "ADF 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3072,
+      "arg": 441,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_adf_2_volume",
       "label": "ADF 2 volume",
       "dev": 69,
@@ -34,6 +80,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_mon_bcn_button",
+      "label": "Beacon monitor (pull)",
+      "dev": 69,
+      "cmd": 3075,
+      "arg": 435,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
       ]
     },
     {
@@ -66,6 +135,35 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "plt_cc_lighting_master_switch",
+      "label": "Cockpit lighting master",
+      "dev": 39,
+      "cmd": 3029,
+      "arg": 1337,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "TSTORM",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "NORM",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "NVIS",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {
@@ -156,6 +254,29 @@
       ]
     },
     {
+      "id": "plt_ics_h1_button",
+      "label": "HF 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3017,
+      "arg": 206,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_h1_volume",
       "label": "HF 1 volume",
       "dev": 69,
@@ -172,6 +293,29 @@
       ]
     },
     {
+      "id": "plt_ics_h2_button",
+      "label": "HF 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3018,
+      "arg": 208,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_h2_volume",
       "label": "HF 2 volume",
       "dev": 69,
@@ -185,6 +329,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_int_button",
+      "label": "Intercom monitor (pull)",
+      "dev": 69,
+      "cmd": 3016,
+      "arg": 204,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
       ]
     },
     {
@@ -227,6 +394,126 @@
       ]
     },
     {
+      "id": "landing_lights_l",
+      "label": "Left landing lights",
+      "dev": 39,
+      "cmd": 3002,
+      "arg": 32,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 97
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "ext_light_strobe_bot_mode",
+      "label": "Lower strobe",
+      "dev": 39,
+      "cmd": 3013,
+      "arg": 419,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "WHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "RED",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_master_volume",
+      "label": "Master volume",
+      "dev": 69,
+      "cmd": 3001,
+      "arg": 1355,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        14,
+        60,
+        24,
+        1
+      ]
+    },
+    {
+      "id": "ext_light_nav_brightness",
+      "label": "Navigation light brightness",
+      "dev": 39,
+      "cmd": 3010,
+      "arg": 423,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "BRIGHT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 70
+        },
+        {
+          "label": "DIM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "id": "ext_light_nav_mode",
+      "label": "Navigation light mode",
+      "dev": 39,
+      "cmd": 3009,
+      "arg": 422,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "STEADY",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "FLASH",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "plt_ics_pa_gain",
       "label": "PA gain",
       "dev": 69,
@@ -240,6 +527,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_pa_button",
+      "label": "PA monitor (pull)",
+      "dev": 69,
+      "cmd": 3019,
+      "arg": 210,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
       ]
     },
     {
@@ -291,6 +601,132 @@
       ]
     },
     {
+      "id": "plt_ref_mode_select",
+      "label": "Pilot reference selector",
+      "dev": 37,
+      "cmd": 3001,
+      "arg": 110,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "HP",
+          "delta": -0.8,
+          "is_default": false,
+          "weight": 9
+        },
+        {
+          "label": "RAD ALT",
+          "delta": -0.4,
+          "is_default": false,
+          "weight": 8
+        },
+        {
+          "label": "IAS",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 65
+        },
+        {
+          "label": "FPA",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 8
+        },
+        {
+          "label": "MINS",
+          "delta": 0.8,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_pvt_button",
+      "label": "PVT monitor (pull)",
+      "dev": 69,
+      "cmd": 3023,
+      "arg": 218,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_pvt_volume",
+      "label": "PVT volume",
+      "dev": 69,
+      "cmd": 3011,
+      "arg": 219,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "landing_lights_r",
+      "label": "Right landing lights",
+      "dev": 39,
+      "cmd": 3001,
+      "arg": 33,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 97
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_mon_rwr_button",
+      "label": "RWR monitor (pull)",
+      "dev": 69,
+      "cmd": 3076,
+      "arg": 445,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_rwr_volume",
       "label": "RWR volume",
       "dev": 69,
@@ -304,6 +740,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_mon_sar_button",
+      "label": "SAR monitor (pull)",
+      "dev": 69,
+      "cmd": 3073,
+      "arg": 433,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
       ]
     },
     {
@@ -323,6 +782,68 @@
       ]
     },
     {
+      "id": "plt_ics_satcom_button",
+      "label": "SATCOM monitor (pull)",
+      "dev": 69,
+      "cmd": 3022,
+      "arg": 216,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_satcom_volume",
+      "label": "SATCOM volume",
+      "dev": 69,
+      "cmd": 3010,
+      "arg": 217,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_ics_mon_tacan_1_button",
+      "label": "TACAN 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3069,
+      "arg": 429,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_tacan_1_volume",
       "label": "TACAN 1 volume",
       "dev": 69,
@@ -336,6 +857,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_mon_tacan_2_button",
+      "label": "TACAN 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3070,
+      "arg": 439,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
       ]
     },
     {
@@ -355,6 +899,237 @@
       ]
     },
     {
+      "id": "taxi_lights",
+      "label": "Taxi lights",
+      "dev": 39,
+      "cmd": 3006,
+      "arg": 34,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 97
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_u1_button",
+      "label": "UHF 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3025,
+      "arg": 222,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_u1_volume",
+      "label": "UHF 1 volume",
+      "dev": 69,
+      "cmd": 3013,
+      "arg": 223,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_ics_u2_button",
+      "label": "UHF 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3026,
+      "arg": 224,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_u2_volume",
+      "label": "UHF 2 volume",
+      "dev": 69,
+      "cmd": 3014,
+      "arg": 225,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "ext_light_strobe_top_mode",
+      "label": "Upper strobe",
+      "dev": 39,
+      "cmd": 3012,
+      "arg": 418,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "WHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "RED",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_v1_button",
+      "label": "VHF 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3020,
+      "arg": 212,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_v1_volume",
+      "label": "VHF 1 volume",
+      "dev": 69,
+      "cmd": 3008,
+      "arg": 213,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_ics_v2_button",
+      "label": "VHF 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3021,
+      "arg": 214,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_v2_volume",
+      "label": "VHF 2 volume",
+      "dev": 69,
+      "cmd": 3009,
+      "arg": 215,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "plt_ics_mon_vor_1_button",
+      "label": "VOR 1 monitor (pull)",
+      "dev": 69,
+      "cmd": 3067,
+      "arg": 427,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_vor_1_volume",
       "label": "VOR 1 volume",
       "dev": 69,
@@ -371,6 +1146,29 @@
       ]
     },
     {
+      "id": "plt_ics_mon_vor_2_button",
+      "label": "VOR 2 monitor (pull)",
+      "dev": 69,
+      "cmd": 3068,
+      "arg": 437,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
       "id": "plt_ics_mon_vor_2_volume",
       "label": "VOR 2 volume",
       "dev": 69,
@@ -384,6 +1182,84 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "plt_ics_vox_sensitivity",
+      "label": "VOX sensitivity",
+      "dev": 69,
+      "cmd": 3007,
+      "arg": 1354,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        1,
+        14,
+        60,
+        24,
+        1
+      ]
+    },
+    {
+      "id": "plt_ics_voxhm_button",
+      "label": "VOX/HM monitor (pull)",
+      "dev": 69,
+      "cmd": 3024,
+      "arg": 220,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "IN",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "OUT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "plt_ics_voxhm_volume",
+      "label": "VOX/HM volume",
+      "dev": 69,
+      "cmd": 3012,
+      "arg": 221,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "taxi_lights_wingtip",
+      "label": "Wingtip taxi lights",
+      "dev": 39,
+      "cmd": 3007,
+      "arg": 35,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 97
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 3
+        }
       ]
     }
   ]

@@ -4,8 +4,14 @@
 
 CR.register("AH-64D_BLK_II", {
 
+    -- [DISABLED] { dev=63, cmd=3029, arg=458, vals=..., label="ADF audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
+
     -- ADF volume
     { dev=63, cmd=3010, arg=352, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="ADF volume" },
+
+    -- ATA volume
+    { dev=63, cmd=3008, arg=350, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="ATA volume" },
 
     -- Automatic contrast
     -- OFF=90%(default) / ON=10%
@@ -29,14 +35,23 @@ CR.register("AH-64D_BLK_II", {
     -- Flood lighting
     { dev=11, cmd=3008, arg=330, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Flood lighting" },
 
+    -- [DISABLED] { dev=63, cmd=3022, arg=451, vals=..., label="FM 1 audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
+
     -- FM 1 volume
     { dev=63, cmd=3003, arg=336, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="FM 1 volume" },
+
+    -- [DISABLED] { dev=63, cmd=3023, arg=452, vals=..., label="FM 2 audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
 
     -- FM 2 volume
     { dev=63, cmd=3004, arg=337, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="FM 2 volume" },
 
     -- Formation lights
     { dev=10, cmd=3001, arg=329, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Formation lights" },
+
+    -- [DISABLED] { dev=63, cmd=3024, arg=453, vals=..., label="HF audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
 
     -- HF volume
     { dev=63, cmd=3005, arg=338, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="HF volume" },
@@ -50,11 +65,21 @@ CR.register("AH-64D_BLK_II", {
     -- IHADSS contrast
     { dev=3, cmd=3010, arg=279, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="IHADSS contrast" },
 
+    -- [DISABLED] { dev=63, cmd=3018, arg=346, vals=..., label="Intercom mode" },
+    -- HOT MIC=1% / VOX=24% / PTT=75%(default)
+
+    -- Intercom sensitivity
+    { dev=63, cmd=3012, arg=345, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Intercom sensitivity" },
+
     -- Keyboard brightness
     { dev=29, cmd=3050, arg=316, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Keyboard brightness" },
 
     -- Left MPD brightness
     { dev=42, cmd=3032, arg=18, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Left MPD brightness" },
+
+    -- Left MPD mode
+    -- MONO=3% / NIGHT=12% / DAY=85%(default)
+    { dev=42, cmd=3034, arg=26, vals={0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Left MPD mode" },
 
     -- Left MPD video
     { dev=42, cmd=3033, arg=19, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Left MPD video" },
@@ -62,11 +87,19 @@ CR.register("AH-64D_BLK_II", {
     -- Master volume
     { dev=63, cmd=3011, arg=344, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Master volume" },
 
+    -- Navigation lights
+    -- DIM=5% / OFF=91%(default) / BRT=4%
+    { dev=10, cmd=3002, arg=326, vals={-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1}, label="Navigation lights" },
+
     -- Primary lighting
     { dev=11, cmd=3007, arg=328, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Primary lighting" },
 
     -- Right MPD brightness
     { dev=43, cmd=3032, arg=52, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Right MPD brightness" },
+
+    -- Right MPD mode
+    -- MONO=3% / NIGHT=12% / DAY=85%(default)
+    { dev=43, cmd=3034, arg=60, vals={0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, label="Right MPD mode" },
 
     -- Right MPD video
     { dev=43, cmd=3033, arg=53, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Right MPD video" },
@@ -83,8 +116,20 @@ CR.register("AH-64D_BLK_II", {
     -- Symbology brightness
     { dev=3, cmd=3012, arg=280, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Symbology brightness" },
 
+    -- [DISABLED] { dev=63, cmd=3021, arg=450, vals=..., label="UHF audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
+
     -- UHF volume
     { dev=63, cmd=3002, arg=335, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="UHF volume" },
+
+    -- [DISABLED] { dev=63, cmd=3028, arg=457, vals=..., label="VCR audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
+
+    -- VCR volume
+    { dev=63, cmd=3009, arg=351, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VCR volume" },
+
+    -- [DISABLED] { dev=63, cmd=3020, arg=449, vals=..., label="VHF audio (pull to disable)" },
+    -- In=98%(default) / Out=2%
 
     -- VHF volume
     { dev=63, cmd=3001, arg=334, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VHF volume" },

@@ -86,6 +86,58 @@
       ]
     },
     {
+      "id": "front_lights_for",
+      "label": "Formation lights",
+      "dev": 2,
+      "cmd": 3108,
+      "arg": 367,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "OFF",
+          "delta": 0.5,
+          "is_default": true,
+          "weight": 88
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "front_inter_hm_sw",
+      "label": "HM audio",
+      "dev": 6,
+      "cmd": 3005,
+      "arg": 283,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
+      ]
+    },
+    {
       "id": "front_inter_hm_vol",
       "label": "HM volume",
       "dev": 6,
@@ -115,6 +167,29 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "front_inter_int_sw",
+      "label": "INT audio",
+      "dev": 6,
+      "cmd": 3001,
+      "arg": 280,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 15
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 85
+        }
       ]
     },
     {
@@ -182,6 +257,58 @@
       ]
     },
     {
+      "id": "front_lights_taxi_l",
+      "label": "Left taxi / landing light",
+      "dev": 2,
+      "cmd": 3109,
+      "arg": 329,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "RETRACT",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "TAXI",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "LAND",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "front_inter_mk_sw",
+      "label": "Marker audio",
+      "dev": 6,
+      "cmd": 3009,
+      "arg": 286,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
+      ]
+    },
+    {
       "id": "front_inter_mk_vol",
       "label": "Marker volume",
       "dev": 6,
@@ -195,6 +322,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "front_lights_nav",
+      "label": "Navigation lights",
+      "dev": 2,
+      "cmd": 3107,
+      "arg": 368,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DIM",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "OFF",
+          "delta": 0.5,
+          "is_default": true,
+          "weight": 88
+        },
+        {
+          "label": "BRIGHT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 6
+        }
       ]
     },
     {
@@ -227,6 +383,35 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "front_lights_taxi_r",
+      "label": "Right taxi / landing light",
+      "dev": 2,
+      "cmd": 3110,
+      "arg": 330,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "RETRACT",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "TAXI",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "LAND",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 1
+        }
       ]
     },
     {
@@ -269,6 +454,29 @@
       ]
     },
     {
+      "id": "front_inter_vhf_sw",
+      "label": "VHF audio",
+      "dev": 6,
+      "cmd": 3003,
+      "arg": 282,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 15
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 85
+        }
+      ]
+    },
+    {
       "id": "front_inter_vhf_vol",
       "label": "VHF volume",
       "dev": 6,
@@ -282,6 +490,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "front_inter_vor_sw",
+      "label": "VOR audio",
+      "dev": 6,
+      "cmd": 3007,
+      "arg": 285,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 80
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 20
+        }
       ]
     },
     {

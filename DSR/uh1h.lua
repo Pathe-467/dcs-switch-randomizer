@@ -4,6 +4,10 @@
 
 CR.register("UH-1H", {
 
+    -- ADF Mode
+    -- OFF=86%(default) / ADF=9% / ANT=4% / LOOP=1%
+    { dev=27, cmd=3001, arg=43, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3}, label="ADF Mode" },
+
     -- ADF/VOR Control Switch
     -- ADF=50%(default) / VOR=50%
     { dev=10, cmd=3004, arg=164, vals={0, 1}, label="ADF/VOR Control Switch" },
@@ -350,6 +354,10 @@ CR.register("UH-1H", {
     -- Engine Instrument Lights Brightness Rheostat
     { dev=7, cmd=3018, arg=233, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Engine Instrument Lights Brightness Rheostat" },
 
+    -- Flexible Sight Lamp
+    -- BACKUP=2% / OFF=92%(default) / MAIN=6%
+    { dev=32, cmd=3003, arg=408, vals={-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Flexible Sight Lamp" },
+
     -- Force Trim Switch, ON/OFF
     -- ON=95%(default) / OFF=5%
     { dev=4, cmd=3004, arg=89, vals={1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0}, label="Force Trim Switch, ON/OFF" },
@@ -377,6 +385,10 @@ CR.register("UH-1H", {
     -- INT Receiver Switch, ON/OFF
     -- ON=80%(default) / OFF=20%
     { dev=21, cmd=3005, arg=27, vals={1, 1, 1, 1, 0}, label="INT Receiver Switch, ON/OFF" },
+
+    -- Intercom Mode
+    -- PVT=2% / INT=82%(default) / 1=6% / 2=5% / 3=3% / 4=2%
+    { dev=21, cmd=3008, arg=30, vals={0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5}, label="Intercom Mode" },
 
     -- Intercom Volume Knob
     { dev=21, cmd=3007, arg=29, vals={0.3, 0.475, 0.475, 0.475, 0.475, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65, 0.825, 0.825, 0.825, 0.825, 1.0}, label="Intercom Volume Knob" },

@@ -8,6 +8,22 @@
   ],
   "controls": [
     {
+      "id": "front_gunside_bright",
+      "label": "ASP-3NMU sight brightness",
+      "dev": 1,
+      "cmd": 3004,
+      "arg": 102,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
       "id": "front_cabin_temp",
       "label": "Cabin temperature",
       "dev": 7,
@@ -86,6 +102,35 @@
       ]
     },
     {
+      "id": "front_inst_lights",
+      "label": "Instrument lighting color",
+      "dev": 20,
+      "cmd": 3008,
+      "arg": 330,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Red",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "White",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "front_spu_vol",
       "label": "Intercom volume",
       "dev": 34,
@@ -106,6 +151,64 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "front_land_lights",
+      "label": "Landing / taxi lights",
+      "dev": 20,
+      "cmd": 3006,
+      "arg": 311,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "TAXI",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "LANDING",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "front_nav_lights_flash",
+      "label": "Navigation lights mode",
+      "dev": 20,
+      "cmd": 3003,
+      "arg": 176,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "FLICKER",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "OFF",
+          "delta": 0.5,
+          "is_default": true,
+          "weight": 88
+        },
+        {
+          "label": "FIXED",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 8
+        }
       ]
     },
     {

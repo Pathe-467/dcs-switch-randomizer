@@ -5,6 +5,52 @@
   "bios_module": "Bf-109K-4",
   "controls": [
     {
+      "id": "fug25_mode",
+      "label": "FuG 25 mode",
+      "dev": 14,
+      "cmd": 3012,
+      "arg": 132,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "1",
+          "delta": 0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "2",
+          "delta": 1,
+          "is_default": false,
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "id": "iff_on_off",
+      "label": "IFF power CB",
+      "dev": 1,
+      "cmd": 3021,
+      "arg": 122,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "id": "l_uv_bright",
       "label": "Left UV lamp",
       "dev": 1,
@@ -90,6 +136,29 @@
       ]
     },
     {
+      "id": "ft_zf_switch",
+      "label": "Radio homing mode",
+      "dev": 14,
+      "cmd": 3006,
+      "arg": 131,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "FT",
+          "delta": 0,
+          "is_default": true,
+          "weight": 90
+        },
+        {
+          "label": "ZF",
+          "delta": 1,
+          "is_default": false,
+          "weight": 10
+        }
+      ]
+    },
+    {
       "id": "radio_on_off",
       "label": "Radio power",
       "dev": 1,
@@ -165,6 +234,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "sight_screen",
+      "label": "Sight smoked glass",
+      "dev": 3,
+      "cmd": 3010,
+      "arg": 47,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UP",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "DOWN",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
+        }
       ]
     },
     {

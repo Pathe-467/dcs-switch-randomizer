@@ -153,6 +153,22 @@
       ]
     },
     {
+      "id": "p_radio_mkr_tp_knb",
+      "label": "MKR + TP volume",
+      "dev": 1,
+      "cmd": 3124,
+      "arg": 320,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
       "id": "p_il_light_brt_knb",
       "label": "Panel lighting",
       "dev": 1,
@@ -189,6 +205,22 @@
           "is_default": false,
           "weight": 10
         }
+      ]
+    },
+    {
+      "id": "p_radio_rap_cme_knb",
+      "label": "RAP + CME volume",
+      "dev": 1,
+      "cmd": 3121,
+      "arg": 317,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -275,6 +307,29 @@
           "delta": 1,
           "is_default": false,
           "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "p_vor_pw_sw",
+      "label": "VOR / ILS power",
+      "dev": 1,
+      "cmd": 3302,
+      "arg": 503,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
         }
       ]
     },

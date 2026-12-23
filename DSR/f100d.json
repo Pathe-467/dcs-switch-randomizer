@@ -4,6 +4,82 @@
   "delay": 3.0,
   "controls": [
     {
+      "id": "adf_band",
+      "label": "ADF Band (kHz)",
+      "dev": 5,
+      "cmd": 3003,
+      "arg": 551,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "100-200",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "200-410",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 48
+        },
+        {
+          "label": "410-850",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 33
+        },
+        {
+          "label": "850-1750",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "adf_mode",
+      "label": "ADF Function",
+      "dev": 5,
+      "cmd": 3001,
+      "arg": 553,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "ADF",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 9
+        },
+        {
+          "label": "ANT",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "LOOP",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "CONT",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
       "id": "adf_voice_cw",
       "label": "ADF Voice / CW",
       "dev": 5,
@@ -66,6 +142,52 @@
       "arg": 491
     },
     {
+      "id": "arm_rest_left",
+      "label": "Armrest Left",
+      "dev": 12,
+      "cmd": 3025,
+      "arg": 807,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UP",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "DOWN",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "arm_rest_right",
+      "label": "Armrest Right",
+      "dev": 12,
+      "cmd": 3027,
+      "arg": 808,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "UP",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "DOWN",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
+    },
+    {
       "id": "cabin_temperature",
       "label": "Cabin Temperature",
       "dev": 19,
@@ -79,6 +201,396 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "cb_aic_10_dc_power",
+      "label": "CB AIC-10 DC Power",
+      "dev": 2,
+      "cmd": 3096,
+      "arg": 758,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_ara_50_dc_power",
+      "label": "CB ARA-50 DC Power",
+      "dev": 2,
+      "cmd": 3098,
+      "arg": 760,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_arc_34_command",
+      "label": "CB ARC-34 Command",
+      "dev": 2,
+      "cmd": 3095,
+      "arg": 757,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_arn_21_ac_power",
+      "label": "CB ARN-21 AC Power",
+      "dev": 2,
+      "cmd": 3093,
+      "arg": 755,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_arn_21_dc_power",
+      "label": "CB ARN-21 DC Power",
+      "dev": 2,
+      "cmd": 3094,
+      "arg": 756,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_arn_6_dc_power",
+      "label": "CB ARN-6 DC Power",
+      "dev": 2,
+      "cmd": 3089,
+      "arg": 751,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_console_flood_light",
+      "label": "CB Console Flood Light",
+      "dev": 2,
+      "cmd": 3119,
+      "arg": 783,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_instrument_flood_light",
+      "label": "CB Instrument Flood Light",
+      "dev": 2,
+      "cmd": 3120,
+      "arg": 784,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_position_fuselage_light",
+      "label": "CB Position & Fuselage Light",
+      "dev": 2,
+      "cmd": 3116,
+      "arg": 780,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_sight_heater_1",
+      "label": "CB Sight Heater 1",
+      "dev": 2,
+      "cmd": 3102,
+      "arg": 764,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_sight_heater_2",
+      "label": "CB Sight Heater 2",
+      "dev": 2,
+      "cmd": 3103,
+      "arg": 765,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_standby_compass_console_indirect_light",
+      "label": "CB Standby Compass & Console Indirect Light",
+      "dev": 2,
+      "cmd": 3118,
+      "arg": 782,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "cb_thunderstorm_light",
+      "label": "CB Thunderstorm Light",
+      "dev": 2,
+      "cmd": 3121,
+      "arg": 785,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Leave as is",
+          "delta": 0,
+          "is_default": true,
+          "weight": 99,
+          "skip_command": true
+        },
+        {
+          "label": "TRIP",
+          "delta": 1,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "RESET",
+          "delta": 0,
+          "is_default": false,
+          "weight": 0
+        }
       ]
     },
     {
@@ -121,6 +633,22 @@
       "enabled": true,
       "type": "continuous",
       "arg": 444,
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "dcu9a_dimmer",
+      "label": "DCU-9/A Dimmer",
+      "dev": 17,
+      "cmd": 3005,
+      "arg": 132,
+      "enabled": true,
+      "type": "continuous",
       "sample_weights": [
         60,
         20,
@@ -176,6 +704,41 @@
       "arg": 452
     },
     {
+      "id": "hyd_gauge_select",
+      "label": "Hydraulic Pressure Gauge Selector",
+      "dev": 9,
+      "cmd": 3035,
+      "arg": 88,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "SYS 1",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 72
+        },
+        {
+          "label": "SYS 2",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 14
+        },
+        {
+          "label": "UTILITY",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "RUD ALT",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "instrument_flood_lighting",
       "label": "Instrument Flood Lighting",
       "dev": 21,
@@ -204,6 +767,22 @@
         20,
         10,
         5,
+        5
+      ]
+    },
+    {
+      "id": "missile_tone_volume",
+      "label": "Missile Tone Volume",
+      "dev": 15,
+      "cmd": 3054,
+      "arg": 400,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
         5
       ]
     },
@@ -252,6 +831,64 @@
         }
       ],
       "arg": 449
+    },
+    {
+      "id": "position_mode",
+      "label": "Position Lights Mode",
+      "dev": 21,
+      "cmd": 3020,
+      "arg": 448,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "STEADY",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 9
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "FLASH",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "probe_lights",
+      "label": "Refueling Probe Lights",
+      "dev": 21,
+      "cmd": 3019,
+      "arg": 450,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "ALL",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "FUS",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
     },
     {
       "id": "rhaw_dimmer",
@@ -318,6 +955,70 @@
       ]
     },
     {
+      "id": "compass_fuel_light",
+      "label": "Standby Compass / Fuel Quantity Light",
+      "dev": 21,
+      "cmd": 3016,
+      "arg": 445,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "COMPASS + FUEL",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 88
+        },
+        {
+          "label": "COMPASS",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 9
+        }
+      ]
+    },
+    {
+      "id": "tacan_function",
+      "label": "TACAN Function",
+      "dev": 3,
+      "cmd": 3001,
+      "arg": 535,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "REC",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "T/R",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 8
+        },
+        {
+          "label": "A/A",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
       "id": "tacan_volume",
       "label": "TACAN Volume",
       "dev": 3,
@@ -334,6 +1035,29 @@
       ]
     },
     {
+      "id": "taxi_landing_lights",
+      "label": "Taxi / Landing Lights",
+      "dev": 21,
+      "cmd": 3023,
+      "arg": 270,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 97
+        },
+        {
+          "label": "ON",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
       "id": "thunderstorm_lights",
       "label": "Thunderstorm Lights",
       "dev": 21,
@@ -347,6 +1071,70 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "uhf_frequency_mode",
+      "label": "UHF Frequency Mode",
+      "dev": 4,
+      "cmd": 3011,
+      "arg": 364,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "MANUAL",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 54
+        },
+        {
+          "label": "PRESET",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 42
+        },
+        {
+          "label": "GUARD",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "uhf_function",
+      "label": "UHF Function",
+      "dev": 4,
+      "cmd": 3013,
+      "arg": 361,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 83
+        },
+        {
+          "label": "MAIN",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "BOTH",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "ADF",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 1
+        }
       ]
     },
     {

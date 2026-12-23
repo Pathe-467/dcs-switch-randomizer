@@ -4,6 +4,9 @@
 
 CR.register("MB-339A", {
 
+    -- [DISABLED] { dev=1, cmd=3399, arg=123, vals=..., label="ADF audio" },
+    -- OFF=82%(default) / ON=18%
+
     -- ADF volume
     { dev=1, cmd=3400, arg=124, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="ADF volume" },
 
@@ -14,9 +17,15 @@ CR.register("MB-339A", {
     -- Cabin temperature
     { dev=1, cmd=3196, arg=179, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Cabin temperature" },
 
+    -- [DISABLED] { dev=1, cmd=3391, arg=115, vals=..., label="COM 1 audio" },
+    -- OFF=10% / ON=90%(default)
+
     -- COM 1 squelch
     -- OFF=90%(default) / ON=10%
     { dev=1, cmd=3334, arg=173, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="COM 1 squelch" },
+
+    -- [DISABLED] { dev=1, cmd=3393, arg=117, vals=..., label="COM 2 audio" },
+    -- OFF=82%(default) / ON=18%
 
     -- COM 2 brightness
     { dev=1, cmd=3351, arg=652, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="COM 2 brightness" },
@@ -39,8 +48,14 @@ CR.register("MB-339A", {
     -- Instrument lighting
     { dev=1, cmd=3158, arg=503, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Instrument lighting" },
 
+    -- [DISABLED] { dev=1, cmd=3403, arg=127, vals=..., label="Interphone audio" },
+    -- OFF=10% / ON=90%(default)
+
     -- Interphone volume
     { dev=1, cmd=3404, arg=128, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Interphone volume" },
+
+    -- [DISABLED] { dev=1, cmd=3401, arg=125, vals=..., label="Marker audio" },
+    -- OFF=82%(default) / ON=18%
 
     -- Marker volume
     { dev=1, cmd=3402, arg=126, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Marker volume" },
@@ -48,8 +63,20 @@ CR.register("MB-339A", {
     -- Master volume
     { dev=1, cmd=3405, arg=129, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Master volume" },
 
+    -- Sight brightness
+    { dev=1, cmd=3302, arg=479, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight brightness" },
+
+    -- Sight repeater brightness
+    { dev=1, cmd=3308, arg=408, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight repeater brightness" },
+
+    -- [DISABLED] { dev=1, cmd=3395, arg=119, vals=..., label="TACAN audio" },
+    -- OFF=82%(default) / ON=18%
+
     -- TACAN volume
     { dev=1, cmd=3396, arg=120, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="TACAN volume" },
+
+    -- [DISABLED] { dev=1, cmd=3397, arg=121, vals=..., label="VOR / LOC audio" },
+    -- OFF=82%(default) / ON=18%
 
     -- VOR and LOC volume
     { dev=1, cmd=3398, arg=122, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VOR and LOC volume" },

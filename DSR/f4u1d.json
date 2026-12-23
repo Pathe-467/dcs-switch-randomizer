@@ -8,6 +8,99 @@
   ],
   "controls": [
     {
+      "id": "pilot_distro_recognition_light_switch_amber",
+      "label": "Amber recognition light",
+      "dev": 11,
+      "cmd": 3718,
+      "arg": 157,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Steady",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Flash",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "receiver_c26_sensitivity_rotary",
+      "label": "C-26 sensitivity",
+      "dev": 9,
+      "cmd": 3615,
+      "arg": 98,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "receiver_c38_noise_level_rotary",
+      "label": "C-38 noise level",
+      "dev": 9,
+      "cmd": 3601,
+      "arg": 80,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "receiver_c38_pitch_rotary",
+      "label": "C-38 pitch",
+      "dev": 9,
+      "cmd": 3606,
+      "arg": 85,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "receiver_c38_sensitivity_rotary",
+      "label": "C-38 sensitivity",
+      "dev": 9,
+      "cmd": 3608,
+      "arg": 87,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
       "id": "receiver_c38_volume_rotary",
       "label": "C-38 volume",
       "dev": 8,
@@ -63,6 +156,93 @@
       ]
     },
     {
+      "id": "pilot_distro_exterior_lights_switch",
+      "label": "Exterior lights",
+      "dev": 11,
+      "cmd": 3704,
+      "arg": 132,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Flash",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Steady",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "pilot_distro_formation_lights_switch",
+      "label": "Formation lights",
+      "dev": 11,
+      "cmd": 3737,
+      "arg": 133,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Dim",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Bright",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "pilot_distro_recognition_light_switch_green",
+      "label": "Green recognition light",
+      "dev": 11,
+      "cmd": 3716,
+      "arg": 156,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Steady",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Flash",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "pilot_distro_left_instrument_board_light_knob",
       "label": "Left instrument lamp",
       "dev": 11,
@@ -108,6 +288,35 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "pilot_distro_recognition_light_switch_red",
+      "label": "Red recognition light",
+      "dev": 11,
+      "cmd": 3714,
+      "arg": 155,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Steady",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Flash",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {
@@ -159,6 +368,35 @@
       ]
     },
     {
+      "id": "pilot_distro_section_lights_switch",
+      "label": "Section lights",
+      "dev": 11,
+      "cmd": 3705,
+      "arg": 134,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Dim",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Bright",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "gun_box_light_intensity",
       "label": "Sight light",
       "dev": 13,
@@ -172,6 +410,64 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "pilot_distro_tail_lights_switch",
+      "label": "Tail lights",
+      "dev": 11,
+      "cmd": 3720,
+      "arg": 131,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Dim",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Bright",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "pilot_distro_wing_lights_switch",
+      "label": "Wing lights",
+      "dev": 11,
+      "cmd": 3702,
+      "arg": 130,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Dim",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "Off",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "Bright",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     }
   ]

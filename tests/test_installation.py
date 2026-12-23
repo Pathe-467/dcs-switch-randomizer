@@ -34,7 +34,7 @@ class InstallationTests(unittest.TestCase):
         env = patch.dict(os.environ, USERPROFILE=str(self.home))
         env.start()
         self.addCleanup(env.stop)
-        self.w = Mock(scripts_dir=str(self.scripts), _rows=[], _persistent_settings_dlg=None)
+        self.w = Mock(scripts_dir=str(self.scripts), _rows=[], _settings=None)
         self.w._ask.return_value = True
         self.assertEqual(self.home / "Scripts", Path(self.w.scripts_dir))
 
@@ -253,10 +253,13 @@ class InstallationTests(unittest.TestCase):
         self.install()
         version = self.root / "version.txt"
         version.write_bytes(b"3.0.1")
+        modified = {}
         for key in ["f5e", "ah64d"]:
             target = self.root / f"{key}.json"
             data = gui.read_profile(target)
-            data["controls"][0]["enabled"] = False
+            ctrl = next(c for c in data["controls"] if c["enabled"])
+            modified[key] = ctrl["id"]
+            ctrl["enabled"] = False
             target.write_text(json.dumps(data), encoding="utf8")
         prior = snapshot(self.scripts)
         original = os.replace
@@ -272,7 +275,8 @@ class InstallationTests(unittest.TestCase):
         gui.copy_lua_files(self.scripts)
         self.assertEqual(gui.installed_version(self.scripts), gui.exe_version())
         for key in ["f5e", "ah64d"]:
-            self.assertFalse(gui.read_profile(self.root / f"{key}.json")["controls"][0]["enabled"])
+            controls = gui.read_profile(self.root / f"{key}.json")["controls"]
+            self.assertFalse(next(c for c in controls if c["id"] == modified[key])["enabled"])
 
     def test_clean_reinstall_and_missing_selected_script(self):
         self.install()
@@ -303,9 +307,10 @@ class InstallationTests(unittest.TestCase):
         (backup / "f5e.json").write_text(json.dumps(a), encoding="utf8")
         b = gui.read_profile(self.root / "ah64d.json")
         target = backup / "ah64d.json"
+        knob = next(c for c in b["controls"] if c["type"] == "continuous")
         for invalid in [b"{", b"{}", json.dumps(a).encode(),
                         json.dumps(dict(b, controls=b["controls"] * 2)).encode(),
-                        json.dumps(dict(b, controls=[dict(b["controls"][0], fixed_percent=101)])).encode()]:
+                        json.dumps(dict(b, controls=[dict(knob, fixed_percent=101)])).encode()]:
             target.write_bytes(invalid)
             with patch.object(gui.QFileDialog, "getExistingDirectory", return_value=str(backup)):
                 gui.MainWindow._do_import_settings(self.w)
@@ -317,7 +322,7 @@ class InstallationTests(unittest.TestCase):
         self.install()
         profiles = {k: gui.prepare_profile(k) for k in ["f5e", "ah64d"]}
         for data in profiles.values():
-            data["controls"][0]["enabled"] = False
+            next(c for c in data["controls"] if c["enabled"])["enabled"] = False
         prior = snapshot(self.scripts)
         original = os.replace
         def fail_last(src, dst):
@@ -350,7 +355,7 @@ class InstallationTests(unittest.TestCase):
 
     def test_cancel_keeps_pending_settings(self):
         self.install()
-        dlg = self.w._persistent_settings_dlg = Mock(_key="f5e")
+        dlg = self.w._settings = Mock(_key="f5e")
         dlg.confirm_leave.return_value = False
         prior = snapshot(self.scripts)
         with patch.object(gui.QFileDialog, "getExistingDirectory", return_value=str(self.root)):

@@ -8,6 +8,29 @@
   ],
   "controls": [
     {
+      "id": "fw_ics_adf_sw",
+      "label": "ADF audio",
+      "dev": 1,
+      "cmd": 3399,
+      "arg": 123,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
+        }
+      ]
+    },
+    {
       "id": "fw_ics_adf_vol",
       "label": "ADF volume",
       "dev": 1,
@@ -63,6 +86,29 @@
       ]
     },
     {
+      "id": "fw_ics_com1_sw",
+      "label": "COM 1 audio",
+      "dev": 1,
+      "cmd": 3391,
+      "arg": 115,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 90
+        }
+      ]
+    },
+    {
       "id": "fw_com1_squelch",
       "label": "COM 1 squelch",
       "dev": 1,
@@ -82,6 +128,29 @@
           "delta": 1,
           "is_default": false,
           "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "fw_ics_com2_sw",
+      "label": "COM 2 audio",
+      "dev": 1,
+      "cmd": 3393,
+      "arg": 117,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
         }
       ]
     },
@@ -198,6 +267,29 @@
       ]
     },
     {
+      "id": "fw_ics_intph_sw",
+      "label": "Interphone audio",
+      "dev": 1,
+      "cmd": 3403,
+      "arg": 127,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 90
+        }
+      ]
+    },
+    {
       "id": "fw_ics_intph_vol",
       "label": "Interphone volume",
       "dev": 1,
@@ -211,6 +303,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "fw_ics_mark_sw",
+      "label": "Marker audio",
+      "dev": 1,
+      "cmd": 3401,
+      "arg": 125,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
+        }
       ]
     },
     {
@@ -246,6 +361,61 @@
       ]
     },
     {
+      "id": "gun_bright",
+      "label": "Sight brightness",
+      "dev": 1,
+      "cmd": 3302,
+      "arg": 479,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "gun_rep_bright",
+      "label": "Sight repeater brightness",
+      "dev": 1,
+      "cmd": 3308,
+      "arg": 408,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "fw_ics_tcn_sw",
+      "label": "TACAN audio",
+      "dev": 1,
+      "cmd": 3395,
+      "arg": 119,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
+        }
+      ]
+    },
+    {
       "id": "fw_ics_tcn_vol",
       "label": "TACAN volume",
       "dev": 1,
@@ -259,6 +429,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "fw_ics_vorloc_sw",
+      "label": "VOR / LOC audio",
+      "dev": 1,
+      "cmd": 3397,
+      "arg": 121,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 82
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 18
+        }
       ]
     },
     {

@@ -4,6 +4,47 @@
   "delay": 3.0,
   "controls": [
     {
+      "id": "adf_channel",
+      "label": "ADF Channel",
+      "dev": 54,
+      "cmd": 3001,
+      "arg": 144,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "1",
+          "delta": 0.1,
+          "is_default": true,
+          "weight": 52
+        },
+        {
+          "label": "2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 20
+        },
+        {
+          "label": "3",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 14
+        },
+        {
+          "label": "4",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "P",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "adf_compass_antenna",
       "label": "ADF Compass / Antenna",
       "dev": 54,
@@ -144,6 +185,29 @@
       ]
     },
     {
+      "id": "hdd_source",
+      "label": "HDD Source",
+      "dev": 50,
+      "cmd": 3002,
+      "arg": 869,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "DUPLICATION",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 25
+        },
+        {
+          "label": "TACTICAL",
+          "delta": 1.0,
+          "is_default": true,
+          "weight": 75
+        }
+      ]
+    },
+    {
       "id": "helmet_ventilation",
       "label": "Helmet Ventilation",
       "dev": 9,
@@ -206,6 +270,35 @@
       "arg": 50
     },
     {
+      "id": "hud_selector",
+      "label": "HUD Mode",
+      "dev": 49,
+      "cmd": 3003,
+      "arg": 535,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "RETICLE",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "DAY",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 84
+        },
+        {
+          "label": "NIGHT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 14
+        }
+      ]
+    },
+    {
       "id": "ir_gain_helmet_brightness",
       "label": "IR Gain / Helmet Brightness",
       "dev": 15,
@@ -235,6 +328,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "landing_taxi_lights",
+      "label": "Landing / Taxi Lights",
+      "dev": 12,
+      "cmd": 3003,
+      "arg": 178,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": -1.0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "TAXI",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "LAND",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 1
+        }
       ]
     },
     {
@@ -270,6 +392,52 @@
       ]
     },
     {
+      "id": "nav_circle",
+      "label": "Navigation Circle Direction",
+      "dev": 39,
+      "cmd": 3006,
+      "arg": 415,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LEFT",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 72
+        },
+        {
+          "label": "RIGHT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 28
+        }
+      ]
+    },
+    {
+      "id": "nav_course",
+      "label": "Navigation Course Sector",
+      "dev": 39,
+      "cmd": 3005,
+      "arg": 414,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "0-179",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 69
+        },
+        {
+          "label": "180-359",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 31
+        }
+      ]
+    },
+    {
       "id": "navigation_supply",
       "label": "Navigation Supply",
       "dev": 3,
@@ -291,6 +459,29 @@
         }
       ],
       "arg": 500
+    },
+    {
+      "id": "nav_wp_ad",
+      "label": "Navigation WP / A-D",
+      "dev": 39,
+      "cmd": 3003,
+      "arg": 412,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "WP",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 86
+        },
+        {
+          "label": "A/D",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 14
+        }
+      ]
     },
     {
       "id": "pitot_heat",
@@ -316,6 +507,147 @@
       "arg": 558
     },
     {
+      "id": "radar_mode",
+      "label": "Radar Mode",
+      "dev": 15,
+      "cmd": 3021,
+      "arg": 295,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "AUTO",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 88
+        },
+        {
+          "label": "CLOSE CMBT",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "HEAD UP",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "PURSUIT",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "radar_target_elevation",
+      "label": "Radar Target Elevation",
+      "dev": 15,
+      "cmd": 3025,
+      "arg": 294,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "-6",
+          "delta": -0.4,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "-4",
+          "delta": -0.3,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "-2",
+          "delta": -0.2,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "-1",
+          "delta": -0.1,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "0",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 81
+        },
+        {
+          "label": "1",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "2",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "4",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "6",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "8",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 1
+        },
+        {
+          "label": "10",
+          "delta": 0.6,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "radar_zone",
+      "label": "Radar Zone",
+      "dev": 15,
+      "cmd": 3006,
+      "arg": 525,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "LEFT",
+          "delta": -1.0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "CENTER",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "RIGHT",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "radio_supply",
       "label": "Radio Supply",
       "dev": 3,
@@ -337,6 +669,29 @@
         }
       ],
       "arg": 504
+    },
+    {
+      "id": "recorder_supply",
+      "label": "Recorder Supply",
+      "dev": 3,
+      "cmd": 3030,
+      "arg": 507,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 95
+        },
+        {
+          "label": "ON",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 5
+        }
+      ]
     },
     {
       "id": "relative_bearing",
@@ -460,6 +815,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "transponder_supply",
+      "label": "Transponder Supply",
+      "dev": 3,
+      "cmd": 3028,
+      "arg": 508,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 96
+        },
+        {
+          "label": "ON",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {

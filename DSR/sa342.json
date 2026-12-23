@@ -10,6 +10,35 @@
   ],
   "controls": [
     {
+      "id": "anticoll_lights",
+      "label": "Anti-collision lights",
+      "dev": 14,
+      "cmd": 3002,
+      "arg": 228,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "NOR",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "ATT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "gyro_test_cover",
       "label": "Autopilot test cover",
       "dev": 7,
@@ -120,6 +149,35 @@
       ]
     },
     {
+      "id": "landing_lights",
+      "label": "Landing lights",
+      "dev": 14,
+      "cmd": 3003,
+      "arg": 105,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "Off",
+          "delta": -1,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "Vario",
+          "delta": 0,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "On",
+          "delta": 1,
+          "is_default": false,
+          "weight": 2
+        }
+      ]
+    },
+    {
       "id": "nadir_on_off_brightness",
       "label": "NADIR brightness",
       "dev": 22,
@@ -133,6 +191,35 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "nav_lights",
+      "label": "Navigation lights",
+      "dev": 14,
+      "cmd": 3001,
+      "arg": 146,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "CLI",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "FIX",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {
@@ -182,11 +269,43 @@
       ]
     },
     {
+      "id": "roof_lamp",
+      "label": "Roof lamp",
+      "dev": 13,
+      "cmd": 3005,
+      "arg": 147,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
       "id": "rwr_audio",
       "label": "RWR audio volume",
       "dev": 35,
       "cmd": 3064,
       "arg": 121,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
+      ]
+    },
+    {
+      "id": "rwr_brightness",
+      "label": "RWR brightness",
+      "dev": 35,
+      "cmd": 3065,
+      "arg": 122,
       "enabled": true,
       "type": "continuous",
       "sample_weights": [

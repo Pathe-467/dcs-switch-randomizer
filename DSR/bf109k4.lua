@@ -4,6 +4,12 @@
 
 CR.register("Bf-109K-4", {
 
+    -- [DISABLED] { dev=14, cmd=3012, arg=132, vals=..., label="FuG 25 mode" },
+    -- 1=85%(default) / 2=15%
+
+    -- [DISABLED] { dev=1, cmd=3021, arg=122, vals=..., label="IFF power CB" },
+    -- OFF=95%(default) / ON=5%
+
     -- Left UV lamp
     { dev=1, cmd=3038, arg=80, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Left UV lamp" },
 
@@ -19,6 +25,9 @@ CR.register("Bf-109K-4", {
     -- OFF=90%(default) / ON=10%
     { dev=1, cmd=3012, arg=115, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Pitot and windscreen heat" },
 
+    -- [DISABLED] { dev=14, cmd=3006, arg=131, vals=..., label="Radio homing mode" },
+    -- FT=90%(default) / ZF=10%
+
     -- Radio power
     -- OFF=90%(default) / ON=10%
     { dev=1, cmd=3018, arg=121, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Radio power" },
@@ -32,6 +41,9 @@ CR.register("Bf-109K-4", {
 
     -- Sight brightness
     { dev=1, cmd=3044, arg=48, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight brightness" },
+
+    -- [DISABLED] { dev=3, cmd=3010, arg=47, vals=..., label="Sight smoked glass" },
+    -- UP=82%(default) / DOWN=18%
 
     -- UV lights
     -- OFF=90%(default) / ON=10%

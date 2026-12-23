@@ -5,6 +5,22 @@
   "bios_module": "Christen Eagle II",
   "controls": [
     {
+      "id": "aircond_lever",
+      "label": "Air conditioning",
+      "dev": 1,
+      "cmd": 3010,
+      "arg": 369,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
       "id": "cockpit_lights",
       "label": "Cockpit lighting",
       "dev": 13,

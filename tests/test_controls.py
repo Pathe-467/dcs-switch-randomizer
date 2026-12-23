@@ -7,12 +7,12 @@ import unittest
 from unittest.mock import patch
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
-from PyQt5.QtCore import QPoint, Qt, QEvent
+from PyQt5.QtCore import QPoint, Qt, QEvent, QTimer
 from PyQt5.QtGui import QMouseEvent, QWheelEvent
 from PyQt5.QtWidgets import QApplication, QMessageBox, QStyle, QStyleOptionButton
 from PyQt5.QtTest import QTest
 
-from aircraft_settings import KnobEditor, style_msgbox
+from aircraft_settings import KnobEditor, Prompt
 
 gui = importlib.import_module("dcs-switch-randomizer-qt")
 
@@ -32,7 +32,7 @@ class StartupTests(unittest.TestCase):
 
     def run_notice(self, action):
         dialog = gui.StartupNotice()
-        gui.QTimer.singleShot(0, lambda: action(dialog))
+        QTimer.singleShot(0, lambda: action(dialog))
         with patch.object(gui, "StartupNotice", return_value=dialog):
             return gui.acknowledge_notice()
 
@@ -72,7 +72,7 @@ class StartupTests(unittest.TestCase):
         with patch.object(gui.QDialog, "exec_", inspect):
             dialog.view_license()
         self.assertEqual(observed, [(True, (Path(gui.THIS_DIR) / "LICENSE").read_text(encoding="utf8"))])
-        with patch.object(gui, "THIS_DIR", self.folder), patch.object(QMessageBox, "warning") as warn:
+        with patch.object(gui, "THIS_DIR", self.folder), patch.object(Prompt, "exec_") as warn:
             dialog.view_license()
             warn.assert_called_once()
         self.assertFalse(dialog.confirm.isChecked())
@@ -83,7 +83,7 @@ class StartupTests(unittest.TestCase):
             d.confirm.click()
             d.proceed.click()
         with patch.object(gui.QStandardPaths, "writableLocation", return_value=""), \
-                patch.object(QMessageBox, "warning") as warn:
+                patch.object(Prompt, "exec_") as warn:
             self.assertTrue(self.run_notice(accept))
             warn.assert_called_once()
 
@@ -151,18 +151,14 @@ class Controls(unittest.TestCase):
         self.assertNotIn("fixed_percent", self.control)
 
     def test_caption_space(self):
-        for flags in (QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel,
-                      QMessageBox.Yes | QMessageBox.No, QMessageBox.Ok):
-            box = QMessageBox()
-            box.setText("Save changes to F-16C Viper?")
-            box.setStandardButtons(flags)
-            style_msgbox(box)
+        for choices in (Prompt.SAVE, Prompt.CONFIRM, (QMessageBox.Ok,)):
+            box = Prompt(None, "Unsaved changes", "Save changes to F-16C Viper?", choices)
             box.ensurePolished()
             box.layout().activate()
             box.resize(box.sizeHint())
             box.layout().activate()
             box.grab()
-            for b in [*box.buttons(), self.editor.random, self.editor.fixed]:
+            for b in [*box.findChildren(gui.QPushButton), self.editor.random, self.editor.fixed]:
                 opt = QStyleOptionButton()
                 b.initStyleOption(opt)
                 rect = b.style().subElementRect(QStyle.SE_PushButtonContents, opt, b)

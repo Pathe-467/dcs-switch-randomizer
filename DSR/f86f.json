@@ -28,6 +28,35 @@
       ]
     },
     {
+      "id": "arn_6_lght",
+      "label": "ARN-6 light",
+      "dev": 27,
+      "cmd": 3007,
+      "arg": 657,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "HI",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "LO",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "arn_6_vol",
       "label": "ARN-6 volume",
       "dev": 27,
@@ -96,6 +125,64 @@
         10,
         5,
         5
+      ]
+    },
+    {
+      "id": "lnd_taxi_lght",
+      "label": "Landing / taxi light",
+      "dev": 18,
+      "cmd": 3001,
+      "arg": 661,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "EXTEND&ON",
+          "delta": -1,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 94
+        },
+        {
+          "label": "RETRACT",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "pos_lght_sel",
+      "label": "Position lights",
+      "dev": 18,
+      "cmd": 3002,
+      "arg": 656,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "STEADY",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "FLASH",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
       ]
     },
     {

@@ -444,6 +444,29 @@
       "arg": 1020
     },
     {
+      "id": "hud_filter",
+      "label": "HUD Filter",
+      "dev": 40,
+      "cmd": 3228,
+      "arg": 1033,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "PUSHED",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 84
+        },
+        {
+          "label": "PULLED",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 16
+        }
+      ]
+    },
+    {
       "id": "hud_mode_select",
       "label": "HUD Mode",
       "dev": 40,
@@ -485,6 +508,22 @@
           "weight": 54,
           "arg": 1011
         }
+      ]
+    },
+    {
+      "id": "hud_ladder_brightness",
+      "label": "HUD Pitch Ladder Brightness",
+      "dev": 40,
+      "cmd": 3223,
+      "arg": 1007,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        5,
+        20,
+        50,
+        20,
+        5
       ]
     },
     {
@@ -835,6 +874,70 @@
       ]
     },
     {
+      "id": "tacan_band",
+      "label": "TACAN Band",
+      "dev": 47,
+      "cmd": 3336,
+      "arg": 2043,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "X",
+          "delta": -1.0,
+          "is_default": true,
+          "weight": 85
+        },
+        {
+          "label": "Y",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "id": "tacan_function",
+      "label": "TACAN Function",
+      "dev": 47,
+      "cmd": 3326,
+      "arg": 2041,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 83
+        },
+        {
+          "label": "REC",
+          "delta": 0.25,
+          "is_default": false,
+          "weight": 4
+        },
+        {
+          "label": "T/R",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 10
+        },
+        {
+          "label": "A/A",
+          "delta": 0.75,
+          "is_default": false,
+          "weight": 2
+        },
+        {
+          "label": "BCN",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
       "id": "taxi_light",
       "label": "Taxi Light",
       "dev": 12,
@@ -858,6 +961,93 @@
       "arg": 918
     },
     {
+      "id": "uhf_159_mode",
+      "label": "UHF ARC-159 Frequency Mode",
+      "dev": 3,
+      "cmd": 3375,
+      "arg": 2033,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "PRESET",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 50
+        },
+        {
+          "label": "MANUAL",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 47
+        },
+        {
+          "label": "GUARD",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "uhf_159_function",
+      "label": "UHF ARC-159 Function",
+      "dev": 3,
+      "cmd": 3371,
+      "arg": 2034,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 84
+        },
+        {
+          "label": "MAIN",
+          "delta": 0.3333333333333333,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "BOTH",
+          "delta": 0.6666666666666666,
+          "is_default": false,
+          "weight": 9
+        },
+        {
+          "label": "ADF",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "uhf_159_sql",
+      "label": "UHF ARC-159 Squelch",
+      "dev": 3,
+      "cmd": 3365,
+      "arg": 2035,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0.0,
+          "is_default": false,
+          "weight": 14
+        },
+        {
+          "label": "SQL",
+          "delta": 1.0,
+          "is_default": true,
+          "weight": 86
+        }
+      ]
+    },
+    {
       "id": "arc159_volume_pilot",
       "label": "UHF ARC-159 Volume Pilot",
       "dev": 3,
@@ -871,6 +1061,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "vdi_display",
+      "label": "VDI Display Mode",
+      "dev": 42,
+      "cmd": 3224,
+      "arg": 1019,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "NORM",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "TV",
+          "delta": 1.0,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     },
     {

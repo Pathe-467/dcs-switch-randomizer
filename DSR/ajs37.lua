@@ -34,12 +34,20 @@ CR.register("AJS37", {
     -- EP-13 Contrast
     { dev=2, cmd=3319, arg=6902, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="EP-13 Contrast" },
 
+    -- Flight Recorder
+    -- OFF=12% / MIDDLE=80%(default) / ON=8%
+    { dev=18, cmd=3924, arg=384, vals={-1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1}, label="Flight Recorder" },
+
     -- Flood Lights
     { dev=17, cmd=3007, arg=393, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Flood Lights" },
 
     -- Formation Lights
     -- OFF=90%(default) / ON=10%
     { dev=17, cmd=3003, arg=252, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, label="Formation Lights" },
+
+    -- FR 22 Modulation
+    -- FM=75%(default) / AM=25%
+    { dev=30, cmd=3014, arg=170, vals={0, 0, 0, 1}, label="FR 22 Modulation" },
 
     -- IFF Power
     -- OFF=90%(default) / ON=10%
@@ -70,6 +78,13 @@ CR.register("AJS37", {
     -- 1=80%(default) / 2=10% / 3=10%
     { dev=17, cmd=3005, arg=254, vals={0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2}, label="Position Lights Brightness" },
 
+    -- Radar Altimeter Power
+    -- OFF=94%(default) / ON=6%
+    { dev=20, cmd=3002, arg=283, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Radar Altimeter Power" },
+
+    -- Radar Antenna Elevation
+    { dev=5, cmd=3641, arg=154, vals={-1, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1}, label="Radar Antenna Elevation" },
+
     -- Radar Brightness
     { dev=5, cmd=3923, arg=391, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Radar Brightness" },
 
@@ -79,6 +94,10 @@ CR.register("AJS37", {
     -- Radar Gain Mode
     -- LIN=85%(default) / LOG=15%
     { dev=5, cmd=3209, arg=214, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, label="Radar Gain Mode" },
+
+    -- Radar Mode
+    -- A2=8% / A1=84%(default) / A0=8%
+    { dev=23, cmd=3002, arg=215, vals={-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1}, label="Radar Mode" },
 
     -- Radio Volume
     { dev=30, cmd=3112, arg=385, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Radio Volume" },

@@ -179,6 +179,22 @@
       ]
     },
     {
+      "id": "loop_ant_l_dim",
+      "label": "Loop antenna floodlight",
+      "dev": 4,
+      "cmd": 3092,
+      "arg": 17,
+      "enabled": true,
+      "type": "continuous",
+      "sample_weights": [
+        60,
+        20,
+        10,
+        5,
+        5
+      ]
+    },
+    {
       "id": "nav_l_sw",
       "label": "Navigation lights",
       "dev": 4,
@@ -309,6 +325,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "uv_l_sw",
+      "label": "UV lighting",
+      "dev": 4,
+      "cmd": 3082,
+      "arg": 163,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 92
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 8
+        }
       ]
     }
   ]

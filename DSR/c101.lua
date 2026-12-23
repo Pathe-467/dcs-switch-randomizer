@@ -18,11 +18,21 @@ CR.register("C-101CC", {
     -- Console lighting
     { dev=2, cmd=3104, arg=365, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Console lighting" },
 
+    -- Formation lights
+    -- DIM=6% / OFF=88%(default) / BRIGHT=6%
+    { dev=2, cmd=3108, arg=367, vals={0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1}, label="Formation lights" },
+
+    -- [DISABLED] { dev=6, cmd=3005, arg=283, vals=..., label="HM audio" },
+    -- OFF=80%(default) / ON=20%
+
     -- HM volume
     { dev=6, cmd=3006, arg=397, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="HM volume" },
 
     -- Instrument lighting
     { dev=2, cmd=3105, arg=364, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Instrument lighting" },
+
+    -- [DISABLED] { dev=6, cmd=3001, arg=280, vals=..., label="INT audio" },
+    -- OFF=15% / ON=85%(default)
 
     -- INT volume
     { dev=6, cmd=3002, arg=394, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="INT volume" },
@@ -36,14 +46,29 @@ CR.register("C-101CC", {
     -- Left panel flood
     { dev=1, cmd=3228, arg=259, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Left panel flood" },
 
+    -- Left taxi / landing light
+    -- RETRACT=95%(default) / TAXI=4% / LAND=1%
+    { dev=2, cmd=3109, arg=329, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 0.5, 1}, label="Left taxi / landing light" },
+
+    -- [DISABLED] { dev=6, cmd=3009, arg=286, vals=..., label="Marker audio" },
+    -- OFF=80%(default) / ON=20%
+
     -- Marker volume
     { dev=6, cmd=3010, arg=400, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Marker volume" },
+
+    -- Navigation lights
+    -- DIM=6% / OFF=88%(default) / BRIGHT=6%
+    { dev=2, cmd=3107, arg=368, vals={0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1}, label="Navigation lights" },
 
     -- Right console flood
     { dev=1, cmd=3231, arg=262, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Right console flood" },
 
     -- Right panel flood
     { dev=1, cmd=3230, arg=261, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="Right panel flood" },
+
+    -- Right taxi / landing light
+    -- RETRACT=95%(default) / TAXI=4% / LAND=1%
+    { dev=2, cmd=3110, arg=330, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 0.5, 1}, label="Right taxi / landing light" },
 
     -- Storm lights
     -- OFF=90%(default) / ON=10%
@@ -52,8 +77,14 @@ CR.register("C-101CC", {
     -- Ventilation
     { dev=1, cmd=3800, arg=101, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Ventilation" },
 
+    -- [DISABLED] { dev=6, cmd=3003, arg=282, vals=..., label="VHF audio" },
+    -- OFF=15% / ON=85%(default)
+
     -- VHF volume
     { dev=6, cmd=3004, arg=396, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VHF volume" },
+
+    -- [DISABLED] { dev=6, cmd=3007, arg=285, vals=..., label="VOR audio" },
+    -- OFF=80%(default) / ON=20%
 
     -- VOR volume
     { dev=6, cmd=3008, arg=399, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="VOR volume" },

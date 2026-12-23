@@ -35,6 +35,9 @@ CR.register("P-47D-30", {
     -- Sight brightness
     { dev=8, cmd=3001, arg=194, vals={0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0}, label="Sight brightness" },
 
+    -- UV instrument lighting
+    { dev=18, cmd=3001, arg=170, vals={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.75, 1.0}, label="UV instrument lighting" },
+
 }, 3.0)
 CR.AIRCRAFT["P-47D-30bl1"] = CR.AIRCRAFT["P-47D-30"]
 CR.AIRCRAFT["P-47D-40"] = CR.AIRCRAFT["P-47D-30"]

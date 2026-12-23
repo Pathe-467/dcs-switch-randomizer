@@ -24,6 +24,29 @@
       ]
     },
     {
+      "id": "lght_5_5v",
+      "label": "5.5 V lights",
+      "dev": 46,
+      "cmd": 3004,
+      "arg": 479,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ]
+    },
+    {
       "id": "arc9_vol",
       "label": "ARC-9 volume",
       "dev": 40,
@@ -53,6 +76,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "lght_tip",
+      "label": "Blade tip lights",
+      "dev": 9,
+      "cmd": 3014,
+      "arg": 515,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     },
     {
@@ -111,6 +157,35 @@
       ]
     },
     {
+      "id": "lght_frm",
+      "label": "Formation lights",
+      "dev": 9,
+      "cmd": 3013,
+      "arg": 514,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "BRIGHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "DIM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
       "id": "ko50_trg_temp",
       "label": "KO-50 temperature",
       "dev": 53,
@@ -124,6 +199,58 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "lght_l_ceil",
+      "label": "Left ceiling light",
+      "dev": 46,
+      "cmd": 3002,
+      "arg": 333,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "RED",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "WHITE",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "cpit_air_l_fan",
+      "label": "Left fan",
+      "dev": 17,
+      "cmd": 3020,
+      "arg": 334,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     },
     {
@@ -182,6 +309,53 @@
       ]
     },
     {
+      "id": "radio_sel_l",
+      "label": "Left radio source",
+      "dev": 36,
+      "cmd": 3003,
+      "arg": 550,
+      "enabled": false,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "R-863",
+          "delta": 0.0,
+          "is_default": true,
+          "weight": 72
+        },
+        {
+          "label": "JADRO-1A",
+          "delta": 0.1,
+          "is_default": false,
+          "weight": 6
+        },
+        {
+          "label": "R-828",
+          "delta": 0.2,
+          "is_default": false,
+          "weight": 13
+        },
+        {
+          "label": "NF",
+          "delta": 0.3,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "ARC-9",
+          "delta": 0.4,
+          "is_default": false,
+          "weight": 3
+        },
+        {
+          "label": "ARC-UD Left",
+          "delta": 0.5,
+          "is_default": false,
+          "weight": 3
+        }
+      ]
+    },
+    {
       "id": "l_red_lght_1",
       "label": "Left red lights 1",
       "dev": 46,
@@ -214,6 +388,58 @@
       ]
     },
     {
+      "id": "lght_ano",
+      "label": "Navigation lights",
+      "dev": 9,
+      "cmd": 3012,
+      "arg": 513,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "BRIGHT",
+          "delta": -1,
+          "is_default": false,
+          "weight": 5
+        },
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 91
+        },
+        {
+          "label": "DIM",
+          "delta": 1,
+          "is_default": false,
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "r828_sql_switch",
+      "label": "R-828 squelch",
+      "dev": 39,
+      "cmd": 3004,
+      "arg": 739,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 15
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 85
+        }
+      ]
+    },
+    {
       "id": "r828_vol",
       "label": "R-828 volume",
       "dev": 39,
@@ -227,6 +453,29 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "r863_sql_switch",
+      "label": "R-863 squelch",
+      "dev": 38,
+      "cmd": 3004,
+      "arg": 155,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": false,
+          "weight": 15
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": true,
+          "weight": 85
+        }
       ]
     },
     {
@@ -305,6 +554,52 @@
         50,
         20,
         5
+      ]
+    },
+    {
+      "id": "lght_strobe",
+      "label": "Strobe light",
+      "dev": 9,
+      "cmd": 3015,
+      "arg": 516,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "id": "lght_taxi",
+      "label": "Taxi light",
+      "dev": 9,
+      "cmd": 3017,
+      "arg": 836,
+      "enabled": true,
+      "type": "discrete",
+      "positions": [
+        {
+          "label": "OFF",
+          "delta": 0,
+          "is_default": true,
+          "weight": 93
+        },
+        {
+          "label": "ON",
+          "delta": 1,
+          "is_default": false,
+          "weight": 7
+        }
       ]
     },
     {
