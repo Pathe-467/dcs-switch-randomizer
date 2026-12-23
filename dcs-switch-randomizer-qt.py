@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.3
+# dcs-switch-randomizer-qt.py v3.1.0-beta.4
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -31,7 +31,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.3"
+APP_VERSION_FALLBACK = "3.1.0-beta.4"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
@@ -1070,7 +1070,7 @@ class WorkspaceHeader(DragBar):
             ("Export", "Export aircraft settings to a backup folder.", win._do_export_settings),
             ("Update", "Update DSR scripts and preserve compatible settings.", win._show_update_screen),
             ("Defaults", "Reset selected profiles to factory defaults.", win._do_reset_settings),
-            ("Deactivate", "Remove only DSR from Export.lua.", win._do_reset),
+            ("Deactivate", "Pause DSR and keep the aircraft selection.", win._toggle_activation),
             ("Uninstall", "Back up and remove DSR.", win._confirm_uninstall),
         ]
         for i, (text, tip, slot) in enumerate(actions):
@@ -1079,6 +1079,8 @@ class WorkspaceHeader(DragBar):
             if compact or narrow:
                 b.setStyleSheet("font-size:14px; padding:0 2px;")
             self.actions_by_name[name] = b
+            if name == "deactivate":
+                self.power_button = b
             b.setEnabled(ready or name not in ("import", "defaults"))
             buttons.addWidget(b, *divmod(i, 3 if narrow else 6))
             # A fallback font can be much wider than Segoe UI.
@@ -1524,7 +1526,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
             current = panel._key if panel else None
             copy_lua_files(self.scripts_dir)
             self._show_main_screen(selected, current)
-            self.set_status("Updated. Click Save & Apply.", GREEN)
+            self.set_status("Updated. Choose aircraft and click Activate."
+                            if self._activation_state == "inactive" else "Updated. Click Save & Apply.", GREEN)
         except Exception as e:
             self._err("Update failed", str(e))
             self.set_status(f"Error: {e}", HL)
@@ -1757,13 +1760,37 @@ class MainWindow(ActiveWindowFrame, QWidget):
         path = Path(self.scripts_dir) / "Export.lua"
         try:
             check_path(path)
-            block = split_export(path.read_bytes())[1] if path.exists() else b""
+            raw = path.read_bytes() if path.exists() else b""
+            if b"\0" in raw:
+                raise ValueError("Unsupported Export.lua encoding")
+            block = split_export(raw)[1]
             state = "active" if block else "inactive"
         except (ValueError, OSError):
             state = "unknown"
+        self._activation_state = state
         self._activation.setText("●  DSR " + state)
         self._activation.setProperty("active", state == "active")
         self._style_activation()
+        button = self._header.power_button
+        button.setText({"active": "Deactivate", "inactive": "Activate", "unknown": "Unknown"}[state])
+        self._sync_power_button(self._selected_keys())
+
+    def _sync_power_button(self, selected):
+        button = self._header.power_button
+        state = self._activation_state
+        if state == "unknown":
+            tip = "Cannot determine DSR status. Check Export.lua."
+        elif state == "active":
+            tip = "Pause DSR and keep the aircraft selection."
+        elif not self._ready:
+            tip = "Update DSR before activating."
+        elif not selected:
+            tip = "Select at least one aircraft to activate DSR."
+        else:
+            tip = "Activate DSR for the selected aircraft."
+        button.setEnabled(state == "active" or
+                          (state == "inactive" and self._ready and bool(selected)))
+        button.setToolTip(tip)
 
     def _style_activation(self):
         ink = self.theme.accent if self._activation.property("active") else self.theme.secondary
@@ -1774,7 +1801,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
 
     def _mark_pending(self):
         selected = self._selected_keys()
-        self.aircraft_count.setText(f"{len(selected)} of {len(self._rows)} enabled")
+        self.aircraft_count.setText(f"{len(selected)} of {len(self._rows)} selected")
+        self._sync_power_button(selected)
         changes = len(selected ^ self._saved_keys) + self._settings.change_count()
         self.set_status(f"{changes} unsaved change{'s' if changes > 1 else ''}" if changes else "",
                         "#e1bc73")
@@ -1831,20 +1859,29 @@ class MainWindow(ActiveWindowFrame, QWidget):
             self.set_status("Changes were not applied.", "#ff9986")
             return False
 
-    # ── Reset ─────────────────────────────────────────────────────────────────
-
-    def _do_reset(self):
-        if not self._ask("Deactivate",
-                         "Clear aircraft selections and remove only DSR from Export.lua?"):
+    def _toggle_activation(self):
+        previous = self._activation_state
+        self._read_activation()
+        if previous != self._activation_state:
+            self._notify("Export.lua changed. Check DSR status and try again.", "#e1bc73")
             return
+        if previous == "active":
+            self._deactivate()
+        elif previous == "inactive" and self._ready and self._selected_keys():
+            if self._settings._dirty or self._selected_keys() != self._saved_keys:
+                if not self._ask("Activate DSR", "Save pending changes and activate the selected aircraft?"):
+                    return
+            self._do_apply()
+
+    def _deactivate(self):
         try:
-            update_export(self.scripts_dir, set(), persist=True)
-            for row in self._rows:
-                row.set_checked(False)
-            self._clear_pending()
-            self.set_status("Randomizer deactivated.", color=GREEN)
+            # Pause only the export hook. Keep saved choices and pending edits separate.
+            update_export(self.scripts_dir, set())
+            self._read_activation()
+            self._notify("DSR deactivated. Aircraft selection kept.")
         except Exception as e:
-            self._err("Error", str(e))
+            self._read_activation()
+            self._err("Deactivate failed", str(e))
             self.set_status(f"Error: {e}", color=HL)
 
     # ── Uninstall ─────────────────────────────────────────────────────────────

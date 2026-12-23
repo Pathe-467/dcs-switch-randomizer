@@ -1,8 +1,8 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.3 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.4 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.3.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+[What's new in this beta](release-notes/v3.1.0-beta.4.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -10,7 +10,8 @@ in a position you didn't expect. DSR lets you decide which controls can
 change and how often.
 
 There are **44 selectable profiles** covering **62 DCS unit names**.
-Beta 3 adds 222 controls across 29 profiles, bringing the total to 1,987.
+Beta 4 lets you pause and resume DSR without reselecting aircraft.
+Beta 3 added 222 controls across 29 profiles, bringing the total to 1,987.
 Of these additions, 162 are enabled within their profiles and 60 are optional.
 To try the C-130J pull switches or F-100D breakers, choose the **Disabled**
 filter and enable the controls you want. Update keeps your aircraft selection.
@@ -46,7 +47,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.3.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0-beta.4.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows
@@ -193,15 +194,21 @@ by DCS unit, control, device, command, position or probability.
 The usual destination is `%USERPROFILE%\Saved Games\DCS\Scripts`. Use the
 matching installation name if you have more than one Saved Games folder.
 The top bar contains **Import**, **Export**, **Update**, **Defaults**,
-**Deactivate** and **Uninstall**. They occupy two rows on narrower screens.
+**Deactivate / Activate** and **Uninstall**. They occupy two rows on narrower screens.
 
 | Action | Effect |
 | --- | --- |
 | Export | Creates a dated folder with profile JSON and available factory references. It excludes activation choices, manual Lua changes and other export hooks. |
 | Import | Select the dated folder. DSR checks compatible preferences against current mappings and regenerates the profiles. Unknown or renamed positions may use new defaults. |
 | Defaults | Restores only the profiles you select from the application package. |
-| Deactivate | Clears the selection and removes the marked DSR block. Keeps installed profiles. |
+| Deactivate | Removes only the marked DSR block from `Export.lua`. Your saved aircraft selection and profiles stay in place, even after restarting the app. |
+| Activate | The same button restores DSR for the checked aircraft. If you have pending edits, it asks before saving and activating them. |
 | Uninstall | Removes recognized DSR files and the marked block. Leaves unrelated files, nonempty directories and backups in place. |
+
+The aircraft count shows your selection. The footer shows whether DSR is active.
+While paused, leave the boxes checked. **Save & Apply** also activates checked
+aircraft. Applying an empty list intentionally clears your saved selection.
+If an earlier version already cleared the list, select your aircraft once.
 
 Before Update, Import, Defaults or Uninstall replaces existing files, DSR
 keeps a snapshot of the affected files in `Scripts\DSR_Backups`. Use a

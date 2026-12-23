@@ -544,7 +544,7 @@ class Installer(unittest.TestCase):
             card.hide()
 
     def test_other_export_hooks_survive(self):
-        for method in (gui.MainWindow._do_reset, gui.MainWindow._do_uninstall):
+        for method in (gui.MainWindow._deactivate, gui.MainWindow._do_uninstall):
             for with_backup in [True, False]:
                 with self.subTest(action=method.__name__, with_backup=with_backup):
                     with tempfile.TemporaryDirectory() as tmp:
@@ -821,6 +821,100 @@ class Installer(unittest.TestCase):
                          card._ctrl)
         self.assertEqual((scripts / "DSR/f4e.lua").read_text(encoding="utf8"), generate_lua(data))
         self.assertNotIn("f4e.lua", (scripts / "Export.lua").read_text(encoding="utf8"))
+
+    def test_power_button_preserves_selection_across_restart(self):
+        w, scripts = self.workspace()
+        power = w._header.power_button
+        export = scripts / "Export.lua"
+        original = b"\xef\xbb\xbf-- unrelated hook \xff"
+        export.write_bytes(original)
+        chosen = {"f5e", "ah64d", "f14bu"}
+        for row in w._rows:
+            row.set_checked(row.key in chosen)
+        w._btn_apply.click()
+        self.assertEqual(power.text(), "Deactivate")
+        saved = (scripts / gui.CONFIG).read_bytes()
+        active = export.read_bytes()
+        with patch.object(w, "_ask") as ask:
+            power.click()
+            ask.assert_not_called()
+        self.assertEqual(power.text(), "Activate")
+        self.assertEqual(w._selected_keys(), chosen)
+        self.assertEqual(export.read_bytes(), original)
+        self.assertEqual((scripts / gui.CONFIG).read_bytes(), saved)
+        w.close()
+        with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
+            other = gui.MainWindow()
+        self.addCleanup(other.hide)
+        other.show()
+        self.app.processEvents()
+        power = other._header.power_button
+        self.assertEqual(other._selected_keys(), chosen)
+        self.assertEqual(power.text(), "Activate")
+        with patch.object(other, "_ask") as ask:
+            power.click()
+            ask.assert_not_called()
+        self.assertEqual(power.text(), "Deactivate")
+        self.assertEqual(export.read_bytes(), active)
+        power.click()
+        export.write_bytes(original + b"\r\n-- added while paused\r\n")
+        power.click()
+        self.assertEqual(export.read_bytes().count(gui.CR_BLOCK_START.encode()), 1)
+        power.click()
+        self.assertEqual(export.read_bytes(), original + b"\r\n-- added while paused\r\n")
+
+    def test_power_button_protects_pending_changes(self):
+        w, scripts = self.workspace()
+        power = w._header.power_button
+        self.assertEqual(power.text(), "Activate")
+        power.click()
+        saved = w._selected_keys()
+        w._rows[1].check.click()
+        w._choose_aircraft("ah64d")
+        w._settings._cards[0].chk.click()
+        pending = w._selected_keys()
+        power.click()
+        self.assertEqual(w._selected_keys(), pending)
+        self.assertEqual(w._saved_keys, saved)
+        self.assertTrue(w._settings._dirty)
+        with patch.object(w, "_ask", return_value=False) as ask:
+            power.click()
+            ask.assert_called_once()
+            self.assertFalse((scripts / "Export.lua").exists())
+            self.assertEqual(set(gui.load_config(scripts)["selected"]), saved)
+            self.assertTrue(w._settings._dirty)
+            ask.return_value = True
+            power.click()
+        self.assertFalse(w._settings._dirty)
+        self.assertEqual(set(gui.load_config(scripts)["selected"]), pending)
+        self.assertEqual(power.text(), "Deactivate")
+        for row in w._rows:
+            row.set_checked(False)
+        self.assertTrue(power.isEnabled())
+        power.click()
+        self.assertFalse(power.isEnabled())
+        w._rows[0].check.click()
+        self.assertTrue(power.isEnabled())
+
+    def test_power_button_rechecks_hook_and_handles_errors(self):
+        w, scripts = self.workspace()
+        power = w._header.power_button
+        export = scripts / "Export.lua"
+        power.click()
+        active = export.read_bytes()
+        with patch.object(gui, "update_export", side_effect=PermissionError("locked")), patch.object(w, "_err"):
+            power.click()
+            self.assertEqual(power.text(), "Deactivate")
+            self.assertEqual(export.read_bytes(), active)
+        export.write_bytes(b"-- outside change")
+        power.click()
+        self.assertEqual(power.text(), "Activate")
+        self.assertEqual(export.read_bytes(), b"-- outside change")
+        export.write_bytes(gui.CR_BLOCK_START.encode())
+        power.click()
+        self.assertFalse(power.isEnabled())
+        self.assertEqual(power.text(), "Unknown")
+        self.assertEqual(export.read_bytes(), gui.CR_BLOCK_START.encode())
 
     def test_joint_save_rolls_back_and_keeps_edits(self):
         w, scripts = self.workspace()
