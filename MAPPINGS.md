@@ -1,6 +1,7 @@
-# Cockpit mappings for 3.1.0-beta.4
+# Cockpit mappings for 3.1.0-beta.5
 
-Beta 4 retains the beta 3 aircraft profiles and cockpit commands.
+Beta 5 retains the beta 4 profiles and commands. The new control groups
+use label matching in the editor and have no effect on Lua output.
 
 The app lists 44 profiles. Fifteen were checked against installed cockpit
 definitions and 29 against published DCS-BIOS mappings. The release CSV covers

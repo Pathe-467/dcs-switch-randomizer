@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-12-23 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
+> Last updated: 2026-12-24 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
 
 ## What this project is
 
@@ -10,8 +10,8 @@ Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit
 
 ## Development status
 
-The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.3**.
-The workspace contains **3.1.0-beta.4** with 1,987 controls.
+The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.4**.
+The workspace contains **3.1.0-beta.5** with 1,987 controls.
 The 222 additions across 29 profiles include 60 opt-in controls. StartupNotice runs before MainWindow
 and DCS discovery. Only Continue after acknowledgement records NOTICE_REVISION
 in the user's local DSR/notice.ini, outside the DCS tree. Keep the disclaimer
@@ -50,9 +50,14 @@ source, build instructions and third-party notices. PositionDial tracks
 vertical mouse travel in 3-pixel steps. The local single-window build embeds
 SettingsPanel in MainWindow. Save & Apply stages edited JSON/Lua together
 with the selection and Export.lua. Changing aircraft saves only the profile
-when requested. Deactivate removes just the export hook. Activate uses the
-checked aircraft and prompts before saving pending edits. The hook determines
-activation independently of the saved selection in gui_config.json.
+when requested. Discard restores both pending selections and profile edits
+in memory. Deactivate removes the hook and records the active aircraft and
+paused flag in gui_config.json together. Activate restores editing and the
+hook. Fresh installs start with Flight Deck, no checked aircraft and no
+paused flag. Each theme specifies a Windows font. The theme and optional
+control groups use local appearance preferences. Groups are display filters.
+The workspace caps its size at 1210 × 828 logical pixels. Leave native
+monitor scaling enabled so the UI stays sharp across displays.
 
 The list uses an opaque surface under the translucent rows to prevent
 stale text on scroll. Apply, Deactivate and Uninstall edit the marked

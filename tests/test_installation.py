@@ -34,7 +34,7 @@ class InstallationTests(unittest.TestCase):
         env = patch.dict(os.environ, USERPROFILE=str(self.home))
         env.start()
         self.addCleanup(env.stop)
-        self.w = Mock(scripts_dir=str(self.scripts), _rows=[], _settings=None)
+        self.w = Mock(scripts_dir=str(self.scripts), _rows=[], _settings=None, _paused=False)
         self.w._ask.return_value = True
         self.assertEqual(self.home / "Scripts", Path(self.w.scripts_dir))
 

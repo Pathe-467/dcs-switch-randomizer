@@ -1,8 +1,8 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.4 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.5 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.4.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+[What's new in this beta](release-notes/v3.1.0-beta.5.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -47,7 +47,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.4.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0-beta.5.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows
@@ -56,8 +56,8 @@ installing or updating.**
    Never select the game's installation folder.
 3. Choose **Install**. For an older installation, **Export** your settings
    first, then choose **Update**.
-4. Select only the aircraft you want. The first five profiles are preselected
-   on a fresh installation. Click **Save & Apply** to update the active list in
+4. A fresh installation starts with all aircraft unchecked. Check an aircraft
+   to open its controls. Click **Save & Apply** to update the active list in
    `Export.lua`. You can close the app before flying.
 5. Start a single-player cold mission. Wait a few seconds before touching the
    controls. Check the cockpit and run your normal startup checklist.
@@ -69,9 +69,16 @@ power, interlocks, relative inputs and multicrew behavior may affect results.
 
 ## Set up a profile
 
-Use **Find aircraft** to narrow the list. Click an aircraft name or gear
-to edit its profile on the right. The highlighted row shows the open profile.
+Use **Find aircraft** to narrow the list. Click an aircraft row to edit its
+profile on the right. You can also tab to the row and press **Enter** or
+**Space**. The highlighted row shows the open profile.
 The checkbox on the left controls whether DSR runs for that aircraft.
+
+Click **Groups** to show or hide the middle column. DSR remembers the layout.
+Choose a group such as **Lighting** to narrow the list. Counts beside group
+names show totals before search and filtering. Groups are inferred from
+control names and can vary by aircraft. Try **All groups** if you cannot
+find a control. Hiding the column clears the group filter.
 
 Use **Find a switch or knob** to search names and positions. The **All controls**
 menu filters by control type, enabled state or lock status. Filtering preserves
@@ -97,14 +104,37 @@ DSR protects 115 reviewed controls across 11 profiles.
 together. You can save settings for an unchecked aircraft without activating it.
 When switching aircraft, **Save** stores just the current profile. The aircraft
 selection stays pending until you apply it. When closing the window, **Save**
-applies both. **Discard** drops pending edits and **Cancel** keeps editing.
-Drag the window by an empty area of the top or bottom bar.
+applies both. **Cancel** keeps editing.
 
-Choose a theme beside the DSR status in the bottom left. **Porcelain** and
-**Mint** have light backgrounds. The dark themes are **Olive** (default),
-**Classic**, **Midnight**, **Ocean**, **Ember**, **Dim**, **Amethyst** and
-**Graphite**. A fresh **Install** starts with Olive, including after **Uninstall**.
-Reopening DSR or choosing **Update** keeps your saved Windows theme preference.
+Click **Discard** in the bottom bar to undo all unsaved aircraft selections
+and control edits in place. This returns to your last saved settings and keeps
+the current aircraft, search and filters. **Defaults** restores factory values.
+Use **×** or **Esc** to close. Esc clears an active search first.
+Drag the window by an empty area of the top or bottom bar.
+The workspace uses up to 1210 × 828 logical pixels and follows Windows
+display scaling. On smaller screens, hide **Groups** to give the controls
+more room.
+
+Choose a theme beside the DSR status in the bottom left. Each name in the
+menu previews its typeface. **Porcelain** and **Mint** have light backgrounds.
+A fresh **Install** starts with **Flight Deck**, including after **Uninstall**.
+Reopening DSR or choosing **Update** keeps your saved theme and aircraft.
+
+| Theme | Windows font |
+| --- | --- |
+| Flight Deck | Segoe UI |
+| Dim | Calibri |
+| Classic | Consolas |
+| Midnight | Verdana |
+| Ocean | Trebuchet MS |
+| Ember | Georgia |
+| Olive | Bahnschrift |
+| Amethyst | Candara |
+| Graphite | Tahoma |
+| Porcelain | Cambria |
+| Mint | Corbel |
+
+Windows can substitute a missing font. No font files are bundled.
 Changing themes preserves pending edits. Hover over a starred position to see
 how DSR assigns the remaining probability.
 
@@ -201,13 +231,16 @@ The top bar contains **Import**, **Export**, **Update**, **Defaults**,
 | Export | Creates a dated folder with profile JSON and available factory references. It excludes activation choices, manual Lua changes and other export hooks. |
 | Import | Select the dated folder. DSR checks compatible preferences against current mappings and regenerates the profiles. Unknown or renamed positions may use new defaults. |
 | Defaults | Restores only the profiles you select from the application package. |
-| Deactivate | Removes only the marked DSR block from `Export.lua`. Your saved aircraft selection and profiles stay in place, even after restarting the app. |
+| Deactivate | Removes the marked DSR block from `Export.lua` and remembers the active aircraft. If you have unsaved edits, confirm discarding them or cancel to keep editing. |
 | Activate | The same button restores DSR for the checked aircraft. If you have pending edits, it asks before saving and activating them. |
 | Uninstall | Removes recognized DSR files and the marked block. Leaves unrelated files, nonempty directories and backups in place. |
 
 The aircraft count shows your selection. The footer shows whether DSR is active.
-While paused, leave the boxes checked. **Save & Apply** also activates checked
-aircraft. Applying an empty list intentionally clears your saved selection.
+While **DSR paused** is visible, you can browse, filter and export profiles.
+Aircraft checkboxes, control edits, Import, Defaults and Save & Apply stay
+disabled across restarts and updates. Click **Activate** to resume editing.
+Fresh installs and older inactive configurations without a pause flag remain
+editable. Applying an empty list intentionally clears your saved selection.
 If an earlier version already cleared the list, select your aircraft once.
 
 Before Update, Import, Defaults or Uninstall replaces existing files, DSR

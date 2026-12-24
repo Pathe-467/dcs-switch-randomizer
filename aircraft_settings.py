@@ -1,6 +1,6 @@
 # aircraft_settings.py — DCS Switch Randomizer (DSR) profile editor
 
-import os, json, copy
+import os, json, copy, re
 from pathlib import Path
 from typing import NamedTuple
 from cockpit_policy import enforce_locks, is_locked
@@ -46,7 +46,9 @@ class Theme(NamedTuple):
     track: str
     field: str
     texture: float
+    family: str
     light: bool = False
+    deck: bool = False
 
     @property
     def on_accent(self):
@@ -64,31 +66,39 @@ class Theme(NamedTuple):
 
     @property
     def selected(self):
+        if self.deck:
+            return "#000000"
         return self.mix(self.accent, .12 if self.light else .16)
 
+    @property
+    def scroll_thumb(self):
+        return "#606060" if self.deck else self.accent
 
-DEFAULT_THEME = "Olive"
+
+DEFAULT_THEME = "Flight Deck"
 THEMES = {
+    "Flight Deck": Theme("#000000", "#111111", "#111111", "#ffffff", "#a0a0a0",
+                         "#99ee99", "#90ee90", "#242424", "#000000", 0, "Segoe UI", deck=True),
     "Dim": Theme("#141819", "#15191a", "#1d2223", "#adb8b5", "#99a7a3",
-                 "#81ad90", "#6a9179", "#333c39", "#171b1b", 0),
+                 "#81ad90", "#6a9179", "#333c39", "#171b1b", 0, "Calibri"),
     "Classic": Theme("#111111", "#101313", "rgba(25,29,29,234)", "#edf0ef", "#dddddd",
-                     "#9ae69b", "#9ae69b", "#353e3b", "#111111", .18),
+                     "#9ae69b", "#9ae69b", "#353e3b", "#111111", .18, "Consolas"),
     "Midnight": Theme("#101725", "#121c2c", "#1c283d", "#d6e3f7", "#abbdd7",
-                      "#91bcff", "#79a7ea", "#354661", "#121d30", .035),
+                      "#91bcff", "#79a7ea", "#354661", "#121d30", .035, "Verdana"),
     "Ocean": Theme("#0c2127", "#0f262e", "#17343c", "#d0e9eb", "#a4c6cb",
-                   "#66d4c9", "#58bdb5", "#30515a", "#102931", .05),
+                   "#66d4c9", "#58bdb5", "#30515a", "#102931", .05, "Trebuchet MS"),
     "Ember": Theme("#241b19", "#281f1c", "#352925", "#f1ded1", "#d0b7aa",
-                   "#ffae75", "#e99a62", "#56423a", "#261d1b", .035),
+                   "#ffae75", "#e99a62", "#56423a", "#261d1b", .035, "Georgia"),
     "Olive": Theme("#1a2019", "#20251d", "#2a3126", "#dce2cf", "#b9c4aa",
-                   "#bed283", "#a7bb72", "#424c39", "#1d231a", .06),
+                   "#bed283", "#a7bb72", "#424c39", "#1d231a", .06, "Bahnschrift"),
     "Amethyst": Theme("#1e1b29", "#24202f", "#302a40", "#e4dff2", "#c5b9da",
-                      "#c5a5f2", "#b091db", "#4e435f", "#211e2d", 0),
+                      "#c5a5f2", "#b091db", "#4e435f", "#211e2d", 0, "Candara"),
     "Graphite": Theme("#1c1d20", "#202124", "#2b2d31", "#e1e3e7", "#bec2c9",
-                      "#cad1dc", "#acb5c4", "#494d55", "#202227", 0),
+                      "#cad1dc", "#acb5c4", "#494d55", "#202227", 0, "Tahoma"),
     "Porcelain": Theme("#e6ecf2", "#eff4f8", "#fbfdff", "#203347", "#445b72",
-                       "#205c91", "#306ea1", "#d6e2ec", "#f3f7fb", 0, True),
+                       "#205c91", "#306ea1", "#d6e2ec", "#f3f7fb", 0, "Cambria", light=True),
     "Mint": Theme("#dceae6", "#eaf4f0", "#f7fcfa", "#1e3834", "#43635d",
-                  "#116958", "#227c69", "#cde3da", "#eff8f4", 0, True),
+                  "#116958", "#227c69", "#cde3da", "#eff8f4", 0, "Corbel", light=True),
 }
 
 
@@ -102,14 +112,14 @@ class ThemeCombo(QComboBox):
     def set_theme(self, theme):
         self.setStyleSheet(f"""
             QComboBox {{ background:{theme.field}; border:1px solid {theme.line};
-                border-radius:6px; padding:0 24px 0 10px; color:{theme.text}; font:15px 'Segoe UI'; }}
+                border-radius:6px; padding:0 6px 0 9px; color:{theme.text}; font:14px '{theme.family}'; }}
             QComboBox:hover, QComboBox:focus {{ border-color:{theme.accent}; }}
-            QComboBox::drop-down {{ border:none; width:24px; }}
+            QComboBox::drop-down {{ border:none; width:22px; }}
             QComboBox::down-arrow {{ image:none; }}
             QComboBox QAbstractItemView {{ background:{theme.field}; color:{theme.text};
                 border:1px solid {theme.line}; selection-background-color:{theme.selected};
-                selection-color:{theme.accent}; font:15px 'Segoe UI'; outline:0; }}
-            QComboBox QAbstractItemView::item {{ min-height:30px; }}
+                selection-color:{theme.accent}; font:14px '{theme.family}'; outline:0; }}
+            QComboBox QAbstractItemView::item {{ min-height:27px; }}
         """)
 
     def paintEvent(self, event):
@@ -143,7 +153,8 @@ class ActiveWindowFrame:
         scale = painter.device().devicePixelRatioF()
         painter.save()
         painter.scale(1 / scale, 1 / scale)
-        for inset, thickness, color in [(0, 4, "#050606"), (2, 1, "#78ae80")]:
+        edge = "#ffffff" if widget_theme(self).deck else "#78ae80"
+        for inset, thickness, color in [(0, 4, "#050606"), (2, 1, edge)]:
             if inset and not self.isActiveWindow():
                 break
             inset = round(inset * scale)
@@ -287,11 +298,11 @@ class Prompt(QDialog):
         accent = ("#a82d28" if theme.light else "#ff9986") if error else theme.accent
         self.setStyleSheet(f"""
             QDialog {{background:{theme.surface}; border:1px solid {theme.line};}}
-            QLabel, QPlainTextEdit {{color:{theme.text}; font:16px 'Segoe UI';}}
-            QLabel#heading {{color:{accent}; font:bold 19px 'Segoe UI';}}
+            QLabel, QPlainTextEdit {{color:{theme.text}; font:16px '{theme.family}';}}
+            QLabel#heading {{color:{accent}; font:bold 19px '{theme.family}';}}
             QPlainTextEdit {{background:{theme.field}; border:none;}}
             QPushButton {{color:{theme.text}; background:{theme.field}; border:1px solid {theme.line};
-                          border-radius:6px; padding:6px 14px; font:16px 'Segoe UI';}}
+                          border-radius:6px; padding:6px 14px; font:16px '{theme.family}';}}
             QPushButton:hover, QPushButton:focus {{border-color:{theme.accent};}}
             QPushButton:default {{background:{theme.accent}; color:{theme.on_accent};}}
         """)
@@ -611,7 +622,7 @@ class ProbabilityBar(QSlider):
         self.setRange(0, 100)
         self.setAccessibleName(label + " probability")
         self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
-        self.setFixedHeight(30)
+        self.setFixedHeight(27)
         self.setAttribute(Qt.WA_Hover)
         if automatic:
             self.setEnabled(False)
@@ -626,16 +637,23 @@ class ProbabilityBar(QSlider):
         painter.setRenderHint(QPainter.Antialiasing)
         painter.setPen(Qt.NoPen)
         painter.setBrush(QColor(theme.track))
-        track = QRectF(0, (self.height()-7)/2, self.width(), 7)
-        painter.drawRoundedRect(track, 3.5, 3.5)
-        x = self.width() * self.value() / 100
+        height = 9 if theme.deck else 6
+        radius = 0 if theme.deck else 3
+        track = QRectF(0, (self.height()-height)/2, self.width(), height)
+        if theme.deck:
+            painter.setBrush(QColor(theme.line))
+            painter.drawRect(track)
+            track.adjust(1, 1, -1, -1)
+            painter.setBrush(QColor("#001100" if self.parentWidget().isEnabled() else theme.field))
+        painter.drawRoundedRect(track, radius, radius)
+        x = track.width() * self.value() / 100
         painter.setBrush(QColor(theme.bar if self.parentWidget().isEnabled() else theme.line))
         if x:
             track.setWidth(x)
-            painter.drawRoundedRect(track, 3.5, 3.5)
+            painter.drawRoundedRect(track, radius, radius)
         if self.isEnabled() and (self.hasFocus() or self.underMouse() or self.isSliderDown()):
             painter.setBrush(QColor(theme.accent))
-            painter.drawEllipse(QRectF(max(0, min(self.width()-14, x-7)), 8, 14, 14))
+            painter.drawEllipse(QRectF(max(0, min(self.width()-14, x-7)), (self.height()-14)/2, 14, 14))
 
     def _set_from_mouse(self, event):
         self.setValue(round(event.x() * 100 / max(1, self.width() - 1)))
@@ -672,22 +690,22 @@ class PositionRow(QWidget):
         self._change_callback = change_callback
 
         lay = QHBoxLayout(self)
-        lay.setContentsMargins(0, 3, 0, 3)
+        lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(8)
 
         def_lbl = QLabel("★" if is_default else "  ")
         def_lbl.setObjectName("defaultStar")
-        def_lbl.setFixedWidth(20)
+        def_lbl.setFixedWidth(18)
         lay.addWidget(def_lbl)
 
         name_lbl = QLabel(pos_data["label"])
-        name_lbl.setMinimumWidth(108)
+        name_lbl.setMinimumWidth(97)
         name_lbl.setWordWrap(True)
         name_lbl.setObjectName("position")
         lay.addWidget(name_lbl, 3)
         self.bar = ProbabilityBar(pos_data["label"], is_default)
         lay.addWidget(self.bar, 7)
-        lay.addSpacing(18)
+        lay.addSpacing(16)
 
         self.spin = QSpinBox()
         self.spin.setRange(0, 100)
@@ -705,8 +723,8 @@ class PositionRow(QWidget):
             self.spin.setObjectName("remainder")
             for widget in (self, def_lbl, name_lbl, self.spin):
                 widget.setToolTip(self.bar.toolTip())
-        arrow_height, arrow_width = 15, 26
-        self.spin.setFixedSize(78, 32)
+        arrow_height, arrow_width = 14, 23
+        self.spin.setFixedSize(70, 30)
         spin_grp = QHBoxLayout()
         spin_grp.setContentsMargins(0, 0, 0, 0)
         spin_grp.setSpacing(3)
@@ -776,7 +794,7 @@ class PositionDial(QDial):
         super().__init__()
         self.setRange(0, 100)
         self.setValue(value)
-        self.setFixedSize(44, 44)
+        self.setFixedSize(40, 40)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setCursor(Qt.SizeVerCursor)
         self._drag_y = None
@@ -824,6 +842,7 @@ class PositionDial(QDial):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         theme = widget_theme(self)
+        p.scale(self.width() / 44, self.height() / 44)
         ink = QColor(theme.accent if self.isEnabled() else theme.line)
         p.setPen(QPen(QColor(theme.track), 3, Qt.SolidLine, Qt.RoundCap))
         p.drawArc(3, 3, 38, 38, 240 * 16, -300 * 16)
@@ -836,6 +855,18 @@ class PositionDial(QDial):
         p.rotate(3 * self.value() - 150)
         p.setPen(QPen(ink, 3, Qt.SolidLine, Qt.RoundCap))
         p.drawLine(0, -5, 0, -12)
+
+
+class KnobValue(QLabel):
+    """Reserve enough space for the longest percentage in the current font."""
+
+    def sizeHint(self):
+        size = super().sizeHint()
+        size.setWidth(max(44, self.fontMetrics().horizontalAdvance("100%") + 6))
+        return size
+
+    def minimumSizeHint(self):
+        return self.sizeHint()
 
 
 class KnobEditor(QWidget):
@@ -853,23 +884,19 @@ class KnobEditor(QWidget):
             button.setCheckable(True)
             button.setAutoDefault(False)
             button.setCursor(Qt.PointingHandCursor)
-            button.setStyleSheet("font: 15px 'Segoe UI';")
-            button.ensurePolished()
-            metrics = button.fontMetrics()
-            button.setFixedSize(max(78, metrics.horizontalAdvance("Random") + 16),
-                                max(34, metrics.height() + 8))
+            # Let Qt measure the active theme's typeface, including font fallbacks.
+            button.setMinimumSize(70, 31)
+            button.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
             modes.addButton(button)
             layout.addWidget(button)
         fixed = "fixed_percent" in ctrl
         (self.fixed if fixed else self.random).setChecked(True)
         self.dial = PositionDial(ctrl.get("fixed_percent", 50))
         self.dial.setAccessibleName(ctrl["label"] + " position (%)")
-        self.readout = QLabel()
+        self.readout = KnobValue()
         self.readout.setAlignment(Qt.AlignCenter)
         self.readout.setObjectName("knobValue")
-        self.readout.setStyleSheet("font: bold 19px Consolas;")
-        self.readout.ensurePolished()
-        self.readout.setFixedWidth(max(49, self.readout.fontMetrics().horizontalAdvance("100%") + 6))
+        self.readout.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Preferred)
         layout.addWidget(self.dial)
         layout.addWidget(self.readout)
         self._sync()
@@ -912,7 +939,7 @@ class ControlCheckBox(QCheckBox):
     def __init__(self, label, bind_label=True):
         super().__init__()
         self.setAccessibleName(label.text())
-        self.setFixedSize(26, 26)
+        self.setFixedSize(24, 24)
         self.setCursor(Qt.PointingHandCursor)
         self.setToolTip("Enable or disable this control in DSR.")
         self.setAttribute(Qt.WA_Hover)
@@ -942,6 +969,7 @@ class ControlCheckBox(QCheckBox):
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        p.scale(self.width() / 26, self.height() / 26)
         checked = self.isChecked()
         theme = widget_theme(self)
         tone = theme.accent if self.isEnabled() else theme.line
@@ -955,13 +983,17 @@ class ControlCheckBox(QCheckBox):
             tick.lineTo(19, 9)
             p.setPen(QPen(QColor(theme.on_accent), 3, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
             p.strokePath(tick, p.pen())
-        if self.hasFocus() or self.underMouse() or (self._label and self._label.underMouse()):
+        if self.isEnabled() and (self.hasFocus() or self.underMouse() or (self._label and self._label.underMouse())):
             p.setBrush(Qt.NoBrush)
             p.setPen(QPen(QColor(theme.text), 1.2))
             p.drawRoundedRect(QRectF(0.9, 0.9, 24.2, 24.2), 5, 5)
 
 
 class ControlCard(QFrame):
+    PAD_Y = 7
+    GAP = 4
+    KNOB_HEIGHT = 40 + 2 * PAD_Y + 2
+
     def __init__(self, ctrl: dict, change_callback=None, *, locked=False, compact=False, parent=None):
         super().__init__(parent)
         self._ctrl            = ctrl
@@ -977,11 +1009,12 @@ class ControlCard(QFrame):
         else:
             # Reserve the row's space without building hundreds of hidden widgets.
             if locked:
-                height = 62
+                height = 42
             elif ctrl["type"] == "continuous":
-                height = 110 if compact else 94
+                height = self.KNOB_HEIGHT + (30 if compact else 0)
             else:
-                height = 71 + 40 * len(ctrl.get("positions", []))
+                # 24 px title, 1 px rule, two gaps, 30 px editors with 2 px between rows.
+                height = 25 + 2 * (self.PAD_Y + self.GAP) + 32 * len(ctrl.get("positions", []))
             self.setMinimumHeight(height)
 
     def ensure_editor(self):
@@ -990,9 +1023,9 @@ class ControlCard(QFrame):
         self.built = True
         ctrl, compact, locked = self._ctrl, self.compact, self.locked
         outer = QVBoxLayout(self)
-        pad = 10 if compact else 17
-        outer.setContentsMargins(pad, 16, pad+4, 16)
-        outer.setSpacing(6)
+        pad = 9 if compact else 15
+        outer.setContentsMargins(pad, self.PAD_Y, pad+4, self.PAD_Y)
+        outer.setSpacing(self.GAP)
 
         top = QHBoxLayout()
         top.setSpacing(8)
@@ -1042,7 +1075,7 @@ class ControlCard(QFrame):
         if t == "continuous":
             self.knob = KnobEditor(ctrl, self._change_callback)
             if not compact:
-                self.setMinimumHeight(94)
+                self.setMinimumHeight(self.KNOB_HEIGHT)
                 top.addWidget(self.knob)
         outer.addLayout(top)
         if t == "continuous" and compact:
@@ -1118,13 +1151,13 @@ class SearchField(QLineEdit):
         self.setPlaceholderText(text)
         self.setAccessibleName(text)
         self.setClearButtonEnabled(True)
-        self.setFixedHeight(42)
+        self.setFixedHeight(38)
         self.setMinimumWidth(80)
 
     def set_theme(self, theme):
         self.setStyleSheet(f"""
-            QLineEdit {{ background:{theme.field}; color:{theme.text}; padding:0 9px 0 42px;
-                font:16px 'Segoe UI'; border:1px solid {theme.line}; border-radius:6px; }}
+            QLineEdit {{ background:{theme.field}; color:{theme.text}; padding:0 9px 0 38px;
+                font:14px '{theme.family}'; border:1px solid {theme.line}; border-radius:6px; }}
             QLineEdit:focus {{ border-color:{theme.accent}; }}
         """)
         palette = self.palette()
@@ -1136,6 +1169,7 @@ class SearchField(QLineEdit):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.setPen(QPen(QColor(widget_theme(self).secondary), 1.7))
+        p.scale(self.height() / 42, self.height() / 42)
         p.drawEllipse(14, 13, 13, 13)
         p.drawLine(25, 24, 31, 30)
 
@@ -1149,6 +1183,184 @@ def aircraft_label(name):
     return "C-130J" if name == "C-130J-30" else name
 
 
+# Display-only categories. Match systems by label, with specific systems first.
+GROUP_RULES = {
+    "Circuit breakers": r"\bCB\b|circuit breaker|\bfuse\b",
+    "Lighting": r"(?<!f)light|illum|dimmer|\blamps?\b|strobe|flood|anti-coll|flash steady|"
+                r"\b(NVG|lts?|form|primary consoles brt|primary inst pnl)\b",
+    "Defense": r"chaff|flare|decoy|jammer|dispenser|countermeas|expendable|threat tone|"
+               r"\b(ECM|ECCM|RWR|CMDS|CMS[CP]?|SPO|EW|ALE|ALQ|MAWS|MWS)\b",
+    "Armament": r"weapon|armament|\barm(ed|ing)?\b|jettison|release|bomb|rocket|gun|missile|"
+                r"pylon|\bstores?\b|cannon|fu[sz]e|\b(AIM|SMS|IR cooling|A/[GA]|HDPT|JETT|MSL)\b|laser",
+    "Navigation": r"\b(ADF|VOR|NAV|TACAN|ILS|INS|DME|GPS|HSI|RSBN|NDB|TGT WP|TAC|TCN|RMI|CDU|TISL)\b|"
+                  r"navigat|compass|heading|course|waypoint|bearing|localizer|steerpoint|flight plan",
+    "Communications": r"\b(COMM?\d*|HF|UHF|VHF|FM|AM|ICS|IFF|ARC|KY|VOX|BFO|PTT|MIC|XMTR|INT|XMIT|"
+                      r"T/R|COMSEC|MIDS|DL)\b|radio|volume|audio|intercom|squelch|channel|headset|"
+                      r"microphone|transmit|receiver|transponder|frequency|interphone|cipher",
+    "Avionics": r"\b(HUD|HDD|MFD|HMD|CRT|MDI|DDI|AMPCD|IFEI|EO|FLIR|TGP|RDR|HSD|TID|UFC|ADI|MPCD|"
+                r"AOA|FCR|LST|NFLR|MMC|ICP)\b|radar|display|brightness|contrast|symbolog|screen|scope|"
+                r"video|recorder|sight|gain|black level|gyro|altimet|instrument|clock|attitude|avionic|balance|reticle",
+    "Electrical": r"electri|battery|\b(bat|batt|gen|inv|ac|dc|pwr|bus)\b|power|generator|inverter|"
+                  r"alternator|voltmeter|rectifier",
+    "Engine & fuel": r"engine|\b(eng|apu|rpm|egt|jfs)\b|fuel|tank|\boil|start|ignition|throttle|boost|"
+                     r"mixture|propeller|magneto|primer|fire|pump|governor|crossfeed",
+    "Flight controls": r"trim|flap|gear|hook|brake|skid|rudder|aileron|autopilot|\b(AP|AFCS|FCS|SAS|LG|AFS|HYD|CAS)\b|"
+                       r"yaw|roll|pitch|steer|canopy|hydraul|wing|launch bar|slat|spoiler|stabili|spin recovery|"
+                       r"flight control|flight director|alt hold",
+    "Environment": r"\bair |pressure|cabin|oxygen|vent|temp|heat|\bice|defog|pitot|windshield|wiper|"
+                   r"cool|de.?frost|harness|\b(O2|ECS|OBOGS|OXY)\b",
+}
+_GROUPS = [(name, re.compile(rule, re.I)) for name, rule in GROUP_RULES.items()]
+
+
+def control_group(label):
+    return next((name for name, pattern in _GROUPS if pattern.search(label)), "Other controls")
+
+
+class SectionHeading(QWidget):
+    """The same labels flow horizontally or stack beside a Flight Deck glyph."""
+
+    def __init__(self, kind, title, count, subtitle=None):
+        super().__init__()
+        self.kind, self.title, self.count = kind, title, count
+        self.setFixedHeight(40)
+        self.setMinimumWidth(0)
+        self.row = QHBoxLayout(self)
+        self.row.setContentsMargins(0, 0, 0, 0)
+        self.row.addWidget(title)
+        if subtitle:
+            self.row.addWidget(subtitle)
+        self.row.addWidget(count, 1, Qt.AlignRight)
+        self.icon_size = 0
+
+    def set_theme(self, theme, size):
+        deck = theme.deck
+        group = self.kind == "groups"
+        self.icon_size = (20 if size < 18 else 25) if deck else 0
+        indent = self.icon_size + 10 if deck else 8 if group else 0
+        self.row.setContentsMargins(indent, 0, 0, 0)
+        self.row.setDirection(QHBoxLayout.TopToBottom if deck else QHBoxLayout.LeftToRight)
+        self.row.setSpacing(0 if deck else -1)
+        self.row.setAlignment(self.count, Qt.AlignLeft if deck else Qt.AlignRight)
+        self.title.setFixedHeight(24 if deck else 40)
+        self.title.setStyleSheet(f"color:{theme.text}; font:{'700' if deck else 'bold'} {size}px '{theme.family}';")
+        self.count.setFixedHeight(16 if deck else 40)
+        self.count.setVisible(deck or not group)
+        if deck:
+            style = f"color:{theme.secondary}; font:bold 10px '{theme.family}'; text-transform:uppercase;"
+        elif self.kind == "aircraft":
+            style = f"color:{theme.accent}; font:14px '{theme.family}';"
+        else:
+            style = f"color:{theme.secondary}; font:14px '{theme.family}';"
+        self.count.setStyleSheet(style)
+        self.update()
+
+    def paintEvent(self, event):
+        size = self.icon_size
+        if not size:
+            return
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.translate(0, (self.height() - size) / 2)
+        p.scale(size / 28, size / 28)
+        p.setPen(QPen(Qt.white, 1.9, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        if self.kind == "aircraft":
+            wing = QPainterPath()
+            wing.moveTo(14, 1)
+            wing.quadTo(16, 1, 16, 9)
+            for x, y in [(26, 16), (26, 19), (16, 15), (16, 21), (20, 25),
+                         (20, 26), (14, 24), (8, 26), (8, 25), (12, 21),
+                         (12, 15), (2, 19), (2, 16), (12, 9)]:
+                wing.lineTo(x, y)
+            wing.quadTo(12, 1, 14, 1)
+            p.fillPath(wing, Qt.white)
+        elif self.kind == "groups":
+            for x in (2, 16):
+                for y in (2, 16):
+                    p.drawRoundedRect(x, y, 10, 10, 2, 2)
+        else:
+            for x, y in [(8, 5), (19, 14), (11, 23)]:
+                p.drawLine(2, y, x-3, y)
+                p.drawLine(x+3, y, 26, y)
+                p.drawEllipse(x-3, y-3, 6, 6)
+
+
+class GroupList(QScrollArea):
+    """One entry per populated system, independent of the current text filter."""
+    selected = pyqtSignal(str)
+
+    def __init__(self, compact):
+        super().__init__()
+        self.setFrameShape(QFrame.NoFrame)
+        self.setFixedWidth(160 if compact else 196)
+        self.setWidgetResizable(True)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setObjectName("groups")
+        self.buttons = {}
+
+    def populate(self, cards):
+        counts = {}
+        for card in cards:
+            counts[card.group] = counts.get(card.group, 0) + 1
+        body = QWidget()
+        body.setObjectName("groupBody")
+        layout = QVBoxLayout(body)
+        compact = self.width() < 180
+        layout.setContentsMargins(9, 10, 9, 10)
+        layout.setSpacing(2)
+        self.heading = SectionHeading("groups", QLabel(), QLabel("Filter by system"))
+        layout.addWidget(self.heading)
+        layout.addSpacing(7)
+        self.buttons = {}
+        for name in ["", *sorted(counts)]:
+            label = name or "All groups"
+            count = counts.get(name, len(cards))
+            button = QPushButton(label.replace("&", "&&"))
+            button.setCheckable(True)
+            button.setAutoExclusive(True)
+            button.setFixedHeight(31 if compact else 34)
+            button.setToolTip(f"{label} · {count} controls")
+            button.setCursor(Qt.PointingHandCursor)
+            box = QHBoxLayout(button)
+            box.setContentsMargins(0, 0, 9, 0)
+            box.addStretch()
+            badge = QLabel(str(count))
+            badge.setAttribute(Qt.WA_TransparentForMouseEvents)
+            box.addWidget(badge)
+            button.clicked.connect(lambda _, value=name: self.selected.emit(value))
+            layout.addWidget(button)
+            self.buttons[name] = button
+        layout.addStretch()
+        self.buttons[""].setChecked(True)
+        self.setWidget(body)
+        self._style_heading()
+        self.verticalScrollBar().setValue(0)
+
+    def _style_heading(self):
+        self.heading.title.setText("Control Groups" if self.theme.deck else "Control groups")
+        size = (14 if self.theme.deck else 15) if self.width() < 180 else 17
+        self.heading.set_theme(self.theme, size)
+
+    def set_theme(self, t):
+        self.theme = t
+        if self.widget():
+            self._style_heading()
+        size = 13 if self.width() < 180 else 14
+        self.setStyleSheet(scroll_area_style(t.surface, t.scroll_thumb) + f"""
+            QWidget#groupBody {{background:{t.surface}; border-right:1px solid {t.line};}}
+            QPushButton {{font:{size}px '{t.family}'; text-align:left; padding:0 0 0 8px;
+                color:{t.text}; background:transparent; border:0; border-left:3px solid transparent;}}
+            QPushButton:hover, QPushButton:focus {{background:{t.track};}}
+            QPushButton:checked {{color:{t.accent}; background:{t.selected}; border-left-color:{t.accent};}}
+            QPushButton QLabel {{font:bold 12px '{t.family}'; color:{t.secondary}; background:transparent;}}
+        """ + ("""
+            QPushButton {font:bold 11px 'Segoe UI'; text-transform:uppercase; color:#bbbbbb;}
+            QPushButton:checked {border-left:3px solid #99ee99;}
+            QPushButton QLabel {font:700 14px 'Segoe UI'; color:white;}
+            QPushButton:checked QLabel {color:#99ee99;}
+        """ if t.deck else ""))
+
+
 class SettingsPanel(QWidget):
     """One profile editor inside the workspace. Filtering never rebuilds a card."""
 
@@ -1159,40 +1371,55 @@ class SettingsPanel(QWidget):
         super().__init__()
         self._scripts_dir = scripts_dir
         self._key = None
+        self._meta = None
         self._cards = []
         self._dirty = False
         self.compact = compact
-        root = QVBoxLayout(self)
+        self._read_only = False
+        self._group = ""
+        outer = QHBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        self.groups = GroupList(compact)
+        self.groups.hide()
+        self.groups.selected.connect(self._select_group)
+        outer.addWidget(self.groups)
+        root = QVBoxLayout()
+        outer.addLayout(root, 1)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
-        margin = 12 if compact else 26
-        header = QVBoxLayout()
-        header.setContentsMargins(margin, 14, margin, 18)
-        header.setSpacing(9)
-        titles = QHBoxLayout()
+        margin = 11 if compact else 23
+        self.editor_header = QWidget()
+        self.editor_header.setObjectName("editorHeader")
+        header = QVBoxLayout(self.editor_header)
+        header.setContentsMargins(margin, 9, margin, 11)
+        header.setSpacing(8)
         self.title = QLabel()
-        self.title.setFixedHeight(44)
         self.title.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         self.title.setMinimumWidth(40)
-        titles.addWidget(self.title)
         self.subtitle = QLabel("Switch settings")
-        titles.addSpacing(12)
-        titles.addWidget(self.subtitle)
-        titles.addStretch()
         self.count = QLabel()
-        titles.addWidget(self.count)
-        header.addLayout(titles)
+        self.titles = SectionHeading("controls", self.title, self.count, self.subtitle)
+        header.addWidget(self.titles)
         tools = QHBoxLayout()
-        tools.setSpacing(12)
+        tools.setSpacing(8)
+        self.groups_toggle = QPushButton("Groups")
+        self.groups_toggle.setObjectName("groupsToggle")
+        self.groups_toggle.setToolTip("Show or hide the control groups column")
+        self.groups_toggle.setCursor(Qt.PointingHandCursor)
+        self.groups_toggle.setCheckable(True)
+        self.groups_toggle.setFixedSize(72 if compact else 90, 38)
+        self.groups_toggle.toggled.connect(self._toggle_groups)
+        tools.addWidget(self.groups_toggle)
         self.search = SearchField("Find a switch or knob")
         tools.addWidget(self.search, 1)
         self.filter = ThemeCombo()
         self.filter.setAccessibleName("Filter controls")
         self.filter.addItems(["All controls", "Switches", "Knobs", "Enabled", "Disabled", "Locked"])
-        self.filter.setFixedSize(135 if compact else 200, 42)
+        self.filter.setFixedSize(125 if compact else 150, 38)
         tools.addWidget(self.filter)
         header.addLayout(tools)
-        root.addLayout(header)
+        root.addWidget(self.editor_header)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.NoFrame)
@@ -1210,39 +1437,69 @@ class SettingsPanel(QWidget):
         self.load_aircraft(aircraft_key)
 
     def set_theme(self, theme):
+        self.groups.set_theme(theme)
+        self.deck = theme.deck
+        face = f"'{theme.family}'"
+        radius = 3 if theme.deck else 9
         self.setStyleSheet(f"""
-            QFrame#panel {{ background:{theme.card}; border:1px solid {theme.line}; border-radius:9px; }}
+            QFrame#panel {{ background:{theme.card}; border:1px solid {theme.line}; border-radius:{radius}px; }}
+            QPushButton#groupsToggle {{font:14px '{theme.family}'; color:{theme.text}; background:{theme.field};
+                border:1px solid {theme.line}; border-radius:5px;}}
+            QPushButton#groupsToggle:checked {{color:{theme.accent}; background:{theme.selected};}}
+            QPushButton#groupsToggle:hover, QPushButton#groupsToggle:focus {{border-color:{theme.accent};}}
             #cardRule {{ background:{theme.mix(theme.text, .14)}; }}
-            QCheckBox#lockedCheck::indicator {{width:20px; height:20px; background:{theme.track};
+            QCheckBox#lockedCheck::indicator {{width:18px; height:18px; background:{theme.track};
                 border:1px solid {theme.line}; border-radius:4px;}}
-            QLabel#lockedNote {{color:{theme.secondary}; font:15px 'Segoe UI'; padding:4px;}}
-            QLabel#empty {{color:{theme.secondary}; font:16px 'Segoe UI'; padding:20px;}}
-            QLabel#controlName {{ color:{theme.text}; font:bold {17 if self.compact else 20}px Consolas; }}
-            QLabel#position {{ color:{theme.secondary}; font:17px Consolas; }}
-            QLabel#defaultStar {{ color:{theme.accent}; font:17px Consolas; }}
-            QSpinBox {{background:{theme.field}; color:{theme.text}; font:17px Consolas;
+            QLabel#lockedNote {{color:{theme.secondary}; font:14px '{theme.family}'; padding:4px;}}
+            QLabel#empty {{color:{theme.secondary}; font:14px '{theme.family}'; padding:18px;}}
+            QLabel#controlName {{ color:{theme.text}; font:bold {15 if self.compact else 18}px {face}; }}
+            QLabel#controlName:disabled {{color:{theme.secondary};}}
+            QLabel#position {{ color:{theme.secondary}; font:15px {face}; }}
+            QLabel#defaultStar {{ color:{theme.accent}; font:15px Consolas; }}
+            QSpinBox {{background:{theme.field}; color:{theme.text}; font:15px {face};
                        border:1px solid {theme.mix(theme.text, .36)}; border-radius:4px; padding:2px 6px;}}
             QSpinBox#remainder {{border-color:{theme.line};}}
             QSpinBox::up-button, QSpinBox::down-button {{width:0; height:0;}}
             RepeatButton {{background:{theme.selected}; color:{theme.accent}; border:none;
-                          border-radius:3px; font:11px 'Segoe UI Symbol'; padding:0;}}
+                          border-radius:3px; font:10px 'Segoe UI Symbol'; padding:0;}}
             RepeatButton:hover {{background:{theme.accent}; color:{theme.on_accent};}}
             RepeatButton:pressed {{background:{theme.bar}; color:{theme.on_accent};}}
             RepeatButton:disabled {{background:{theme.field}; color:{theme.line};}}
             KnobEditor QPushButton {{color:{theme.secondary}; background:{theme.field};
-                border:1px solid {theme.line}; border-radius:5px; font:15px 'Segoe UI';}}
+                border:1px solid {theme.line}; border-radius:5px; font:14px '{theme.family}';}}
             KnobEditor QPushButton:checked {{color:{theme.on_accent}; background:{theme.accent};}}
             KnobEditor QPushButton:hover {{border-color:{theme.accent};}}
             KnobEditor QPushButton:disabled {{color:{theme.secondary}; background:{theme.track};}}
-            QLabel#knobValue {{color:{theme.accent}; font:bold 19px Consolas;}}
-        """)
+            QLabel#knobValue {{color:{theme.accent}; font:bold 17px {face};}}
+        """ + ("""
+            QWidget#editorHeader {background:#111111;}
+            QFrame#panel {border:1px solid #191919;}
+            QLabel#controlName {font:700 16px 'Segoe UI';}
+            QLabel#position {font:bold 13px 'Segoe UI'; text-transform:uppercase; color:#b5b5b5;}
+            QLabel#lockedNote {font:bold 11px 'Segoe UI'; text-transform:uppercase;}
+            QSpinBox {font:700 15px 'Segoe UI'; color:white; border-color:#333333;}
+            QSpinBox#remainder {color:#99ee99;}
+            QSpinBox:disabled, QSpinBox#remainder:disabled {color:#888888;}
+            RepeatButton {background:#000000; color:white;}
+            RepeatButton:hover {background:#99ee99; color:black;}
+            RepeatButton:disabled {color:#555555;}
+            QPushButton#groupsToggle, KnobEditor QPushButton {
+                font:bold 12px 'Segoe UI'; text-transform:uppercase; border-radius:3px;
+            }
+            QPushButton#groupsToggle:checked, KnobEditor QPushButton:checked {
+                background:black; border:1px solid #99ee99; color:#99ee99;
+            }
+            KnobEditor QPushButton:disabled {background:#111111; border-color:#333333; color:#777777;}
+            KnobEditor QPushButton:checked:disabled {color:#aaaaaa; border-color:#666666;}
+            QLabel#knobValue {font:700 15px 'Segoe UI';}
+        """ if theme.deck else ""))
         self.search.set_theme(theme)
         self.filter.set_theme(theme)
-        self.scroll.setStyleSheet(scroll_area_style(theme.background, theme.accent))
-        self.title.setStyleSheet(f"color:{theme.text}; font:bold {18 if self.compact else 26}px Consolas;")
-        self.subtitle.setStyleSheet(f"color:{theme.secondary}; font:20px 'Segoe UI'; "
-                                    f"border-left:1px solid {theme.line}; padding-left:18px;")
-        self.count.setStyleSheet(f"color:{theme.secondary}; font:16px 'Segoe UI';")
+        self.scroll.setStyleSheet(scroll_area_style(theme.background, theme.scroll_thumb))
+        self.titles.set_theme(theme, 16 if self.compact else 20 if theme.deck else 22)
+        self.subtitle.setStyleSheet(f"color:{theme.secondary}; font:18px '{theme.family}'; "
+                                    f"margin-left:11px; border-left:1px solid {theme.line}; padding-left:16px;")
+        self._update_title()
         self.update()
 
     def eventFilter(self, obj, event):
@@ -1269,6 +1526,34 @@ class SettingsPanel(QWidget):
             if card.y() + card.height() >= top - 100:
                 card.ensure_editor()
 
+    def set_read_only(self, paused):
+        self._read_only = paused
+        if self.scroll.widget():
+            self.scroll.widget().setEnabled(not paused)
+
+    def _toggle_groups(self, visible):
+        self.groups.setVisible(bool(self._key) and visible)
+        if not visible and self._group:
+            self.groups.buttons[""].setChecked(True)
+            self._select_group("")
+        self._update_title()
+        self._schedule_visible()
+
+    def _select_group(self, name):
+        self._group = name
+        self.apply_filter()
+
+    def _update_title(self):
+        name = aircraft_label(self._meta["display_name"]) if self._key else "Switch settings"
+        beta = bool(self._meta and self._meta.get("bios_module"))
+        short = self.compact or self.groups_toggle.isChecked() or self.deck
+        self.subtitle.setText("DCS-BIOS / BETA" if beta else "Switch settings")
+        self.subtitle.setVisible(bool(self._key) and not short)
+        if beta and short:
+            name += " · BETA"
+        self.title.setToolTip(name)
+        self.title.setText(name)
+
     def load_aircraft(self, key):
         data = load_metadata(key, self._scripts_dir) if key else None
         if key and data is None:
@@ -1277,38 +1562,42 @@ class SettingsPanel(QWidget):
         inner.setObjectName("controls")
         inner.setStyleSheet("QWidget#controls {background:transparent;}")
         layout = QVBoxLayout(inner)
-        margin = 12 if self.compact else 26
+        margin = 11 if self.compact else 23
         layout.setContentsMargins(margin, 0, margin - 8, 18)
-        layout.setSpacing(12)
+        layout.setSpacing(5)
         cards = []
         if data:
             for ctrl in data["controls"]:
                 card = ControlCard(ctrl, self._mark_pending, locked=is_locked(data["aircraft"], ctrl),
                                    compact=self.compact, parent=inner)
+                card.group = control_group(ctrl["label"])
                 card.search_text = search_key(ctrl["label"] + " " + ctrl["id"] + " " +
                                              " ".join(p["label"] for p in ctrl.get("positions", [])))
                 layout.addWidget(card)
                 cards.append(card)
-        self.empty = QLabel("No matching controls" if key else "Update DSR to edit profiles.")
+        self.empty = QLabel("No matching controls" if key else
+                            "Check an aircraft to enable it.\nClick its name to preview the controls.")
         self.empty.setObjectName("empty")
         self.empty.setAlignment(Qt.AlignCenter)
+        self.empty.setWordWrap(True)
+        if not key:
+            layout.addStretch()
         layout.addWidget(self.empty)
         layout.addStretch()
         self._cards, self._key, self._meta = cards, key, data
         self._baseline = copy.deepcopy(data)
         self._dirty = False
-        name = aircraft_label(data["display_name"]) if key else "Switch settings"
-        beta = bool(data and data.get("bios_module"))
-        self.subtitle.setText("DCS-BIOS / BETA" if beta else "Switch settings")
-        self.subtitle.setVisible(bool(key) and not self.compact)
-        if beta and self.compact:
-            name += " · BETA"
-        self.title.setToolTip(name)
-        self.title.setText(name)
+        self._group = ""
+        self.groups.populate(cards)
+        self.groups.setVisible(bool(key) and self.groups_toggle.isChecked())
+        for widget in (self.groups_toggle, self.search, self.filter):
+            widget.setVisible(bool(key))
+        self._update_title()
         old = self.scroll.takeWidget()
         if old is not None:
             old.deleteLater()
         self.scroll.setWidget(inner)
+        inner.setEnabled(not self._read_only)
         self.search.clear()
         self.filter.setCurrentIndex(0)
         self.search.setEnabled(bool(key))
@@ -1328,12 +1617,13 @@ class SettingsPanel(QWidget):
                      mode == "Locked" and card.locked or
                      mode == "Enabled" and enabled or
                      mode == "Disabled" and not card.locked and not enabled)
-            show = match and text in card.search_text
+            show = match and text in card.search_text and (not self._group or self._group == card.group)
             card.setVisible(show)
             visible += int(show)
         self.empty.setVisible(not visible)
         total = len(self._cards)
-        self.count.setText(f"{visible} / {total}" if visible != total else f"{total} controls")
+        count = f"{visible} / {total}" if visible != total else f"{total} controls"
+        self.count.setText(count if self._key else "Choose an aircraft")
         if reset:
             self.scroll.verticalScrollBar().setValue(0)
         self._build_visible()
@@ -1349,6 +1639,31 @@ class SettingsPanel(QWidget):
         if not self._dirty:
             return 0
         return sum(a != b for a, b in zip(self._baseline["controls"], self._meta["controls"]))
+
+    def discard_changes(self):
+        if not self._dirty:
+            return
+        # Replace only edited cards, keeping the current view and its scroll range.
+        inner = self.scroll.widget()
+        bar = self.scroll.verticalScrollBar()
+        offset = bar.value()
+        for i, saved in enumerate(self._baseline["controls"]):
+            old = self._cards[i]
+            if old._ctrl == saved:
+                continue
+            ctrl = self._meta["controls"][i] = copy.deepcopy(saved)
+            card = ControlCard(ctrl, self._mark_pending, locked=old.locked, compact=self.compact, parent=inner)
+            card.search_text, card.group = old.search_text, old.group
+            if old.built:
+                card.ensure_editor()
+            inner.layout().replaceWidget(old, card)
+            old.hide()
+            old.deleteLater()
+            self._cards[i] = card
+        self._dirty = False
+        self.apply_filter(reset=False)
+        bar.setValue(offset)
+        self.changed.emit()
 
     def mark_saved(self):
         self._baseline = copy.deepcopy(self._meta)

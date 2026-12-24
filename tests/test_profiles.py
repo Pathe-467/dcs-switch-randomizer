@@ -19,7 +19,7 @@ from cockpit_policy import LOCKED, is_locked
 from tools.build_guards import guards
 from tools import audit_bios
 from tools.audit_profiles import rows as command_rows
-from aircraft_settings import SettingsPanel, ControlCard, generate_lua, merge_preferences
+from aircraft_settings import SettingsPanel, ControlCard, generate_lua, merge_preferences, control_group
 
 gui = importlib.import_module("dcs-switch-randomizer-qt")
 SOURCE = Path(gui.LUA_SRC_DIR)
@@ -467,7 +467,7 @@ class Installer(unittest.TestCase):
         environment.start()
         self.addCleanup(environment.stop)
 
-    def test_aircraft_scroll_backing_store_and_gear(self):
+    def test_aircraft_scroll_backing_store_and_row_navigation(self):
         scripts = Path(os.environ["USERPROFILE"]) / "Scripts"
         gui.copy_lua_files(scripts)
         with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
@@ -504,20 +504,20 @@ class Installer(unittest.TestCase):
         for target in (row, row.lbl):
             QTest.mouseClick(target, Qt.RightButton)
             self.assertEqual(w._selected_keys(), selection)
-        button = row._gear_btn
-
-        def gear_color():
-            image = button.grab().toImage()
-            scale = image.devicePixelRatio()
-            return image.pixelColor(round(18 * scale), round(11 * scale)).name()
-
-        self.assertEqual(gear_color(), "#adadad")
-        QTest.mouseMove(button, QPoint(18, 18))
-        QTest.qWait(20)
-        self.assertEqual(gear_color(), gui.ACC)
-        QTest.mouseMove(w, QPoint(60, 20))
-        QTest.qWait(20)
-        self.assertEqual(gear_color(), "#adadad")
+        self.assertIsNone(w._settings._key)
+        self.assertEqual(row.layout().count(), 2)
+        self.assertLessEqual(row.width() - row.lbl.geometry().right(), 10)
+        QTest.mouseClick(row, Qt.LeftButton, pos=QPoint(row.width()-14, row.height()//2))
+        self.assertEqual(w._settings._key, row.key)
+        for index, key in [(2, Qt.Key_Return), (3, Qt.Key_Space)]:
+            target = w._rows[index]
+            target.setFocus(Qt.TabFocusReason)
+            QTest.keyClick(target, key)
+            self.assertEqual(w._settings._key, target.key)
+        self.assertEqual(w._selected_keys(), selection)
+        row.check.click()
+        self.assertEqual(w._settings._key, target.key)
+        self.assertEqual(w._selected_keys(), selection | {row.key})
 
     def test_weight_column_and_empty_pool(self):
         for key, cid in [("f5e", "auto_flap_thumb_switch"), ("a10cii", "cdu_page_select"),
@@ -616,31 +616,33 @@ class Installer(unittest.TestCase):
         knob.fixed.click()
         knob.dial.setValue(67)
         with patch.object(gui.Prompt, "exec_", return_value=gui.QMessageBox.Cancel) as dialog:
-            rows["ah64d"]._gear_btn.click()
+            rows["ah64d"].click()
             dialog.assert_not_called()
-            rows["f5e"]._gear_btn.click()
+            rows["f5e"].click()
             self.assertEqual(d._key, "ah64d")
             self.assertTrue(d._dirty)
             dialog.return_value = gui.QMessageBox.Save
             with patch("aircraft_settings.write_profile", side_effect=OSError("test")):
                 with patch("builtins.print"):
-                    rows["f5e"]._gear_btn.click()
+                    rows["f5e"].click()
             self.assertEqual(d._key, "ah64d")
             self.assertTrue(d._dirty)
-            rows["f5e"]._gear_btn.click()
+            rows["f5e"].click()
             self.assertEqual(d._key, "f5e")
             self.assertFalse(d._dirty)
-            rows["ah64d"]._gear_btn.click()
+            rows["ah64d"].click()
             self.assertEqual(adf_volume_card(d).knob.dial.value(), 67)
             adf_volume_card(d).knob.dial.setValue(23)
             dialog.return_value = gui.QMessageBox.Discard
-            rows["f5e"]._gear_btn.click()
-            rows["ah64d"]._gear_btn.click()
+            rows["f5e"].click()
+            rows["ah64d"].click()
             self.assertEqual(adf_volume_card(d).knob.dial.value(), 67)
 
-    def workspace(self):
+    def workspace(self, selected=()):
         scripts = Path(os.environ["USERPROFILE"]) / "Scripts"
         gui.copy_lua_files(scripts, install=True)
+        if selected:
+            gui.save_config(scripts, selected)
         with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
             w = gui.MainWindow()
         self.addCleanup(w.hide)
@@ -648,8 +650,35 @@ class Installer(unittest.TestCase):
         self.app.processEvents()
         return w, scripts
 
+    def test_fresh_selection_and_legacy_hook_without_config(self):
+        w, scripts = self.workspace()
+        self.assertEqual(gui.load_config(scripts), {"selected": []})
+        self.assertFalse(w._selected_keys())
+        self.assertFalse(any(row.current for row in w._rows))
+        self.assertIsNone(w._settings._key)
+        self.assertTrue(w._settings.empty.isVisible())
+        self.assertFalse(w._header.power_button.isEnabled())
+        self.assertFalse(w._btn_discard.isEnabled())
+        self.assertFalse((scripts / "Export.lua").exists())
+        w._rows[2].check.click()
+        self.assertEqual(w._settings._key, "f5e")
+        self.assertEqual(w._selected_keys(), {"f5e"})
+        w._btn_discard.click()
+        self.assertFalse(w._selected_keys())
+        w._rows[3].click()
+        self.assertEqual(w._settings._key, "f4e")
+        self.assertFalse(w._selected_keys())
+        w._rows[2].check.click()
+        w._btn_apply.click()
+        self.assertEqual(w.status_lbl.text(), "Saved · 1 profile active")
+        self.assertEqual(gui.load_config(scripts), {"selected": ["f5e"]})
+        (scripts / gui.CONFIG).unlink()
+        self.assertEqual(gui.load_config(scripts), {"selected": ["f5e"]})
+        gui.copy_lua_files(scripts)
+        self.assertEqual(gui.load_config(scripts), {"selected": ["f5e"]})
+
     def test_header_actions_and_tooltips_while_editing(self):
-        w, _ = self.workspace()
+        w, _ = self.workspace(["fa18c"])
         w._settings.search.setFocus()
         self.addCleanup(QToolTip.hideText)
         QTest.mouseMove(w, QPoint(20, 20))
@@ -697,6 +726,26 @@ class Installer(unittest.TestCase):
             QTest.keyClick(actions["import"], Qt.Key_Tab)
             self.assertTrue(actions["export"].hasFocus(), stage)
 
+    def test_scaled_workspace_fits_two_and_three_columns(self):
+        with patch.object(gui.QApplication.desktop(), "availableGeometry",
+                          return_value=QRect(0, 0, 2560, 1440)):
+            w, _ = self.workspace(["fa18c"])
+        self.assertEqual((w.width(), w.height()), (1210, 828))
+        d = w._settings
+        for groups in (False, True):
+            d.groups_toggle.setChecked(groups)
+            QTest.qWait(50)
+            self.assertEqual(d.groups.isVisible(), groups)
+            self.assertEqual(d.scroll.horizontalScrollBar().maximum(), 0)
+            card = d._cards[0]
+            title = card.findChild(QLabel, "controlName")
+            self.assertGreater(card.knob.x(), title.x() + title.width() - 1)
+            self.assertLessEqual(card.knob.geometry().right(), card.width() - 1)
+        with patch.object(gui.QApplication.desktop(), "availableGeometry",
+                          return_value=QRect(0, 0, 1210, 720)):
+            w._show_main_screen()
+        self.assertEqual(w.height(), 720)
+
     def test_toolbar_draws_six_symbols_at_display_scale(self):
         w, _ = self.workspace()
         actions = {"import", "export", "update", "defaults", "deactivate", "uninstall"}
@@ -707,7 +756,7 @@ class Installer(unittest.TestCase):
             painted.append(key)
             draw(painter, key, color)
 
-        for width in (1024, 1200, 1344):
+        for width in (960, 1024, 1080, 1134, 1210, 1344):
             with patch.object(gui.QApplication.desktop(), "availableGeometry",
                               return_value=QRect(0, 0, width, 768)):
                 w._show_main_screen()
@@ -771,7 +820,7 @@ class Installer(unittest.TestCase):
             self.assertEqual(d.search.text(), "")
             prompt.assert_not_called()
             for leave in (w.close, lambda: QTest.keyClick(w, Qt.Key_Escape),
-                          w._bottom.findChild(gui.QPushButton, "closeWorkspace").click):
+                          w._header.findChild(gui.QPushButton, "quit").click):
                 leave()
                 self.assertTrue(w.isVisible())
             self.assertEqual(prompt.call_count, 3)
@@ -782,7 +831,7 @@ class Installer(unittest.TestCase):
             self.assertEqual(prompt.call_count, 4)
 
     def test_single_window_filters_and_joint_save(self):
-        w, scripts = self.workspace()
+        w, scripts = self.workspace(["fa18c", "f4e"])
         d = w._settings
         self.assertIs(d.window(), w)
         self.assertFalse(d.isWindow())
@@ -824,6 +873,8 @@ class Installer(unittest.TestCase):
 
     def test_power_button_preserves_selection_across_restart(self):
         w, scripts = self.workspace()
+        w._settings.groups_toggle.setChecked(True)
+        w.theme_picker.setCurrentText("Flight Deck")
         power = w._header.power_button
         export = scripts / "Export.lua"
         original = b"\xef\xbb\xbf-- unrelated hook \xff"
@@ -841,7 +892,8 @@ class Installer(unittest.TestCase):
         self.assertEqual(power.text(), "Activate")
         self.assertEqual(w._selected_keys(), chosen)
         self.assertEqual(export.read_bytes(), original)
-        self.assertEqual((scripts / gui.CONFIG).read_bytes(), saved)
+        self.assertEqual(gui.load_config(scripts), {**json.loads(saved), "paused": True})
+        self.assertFalse(w._rows[0].check.isEnabled())
         w.close()
         with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
             other = gui.MainWindow()
@@ -849,11 +901,16 @@ class Installer(unittest.TestCase):
         other.show()
         self.app.processEvents()
         power = other._header.power_button
+        self.assertEqual(other.theme_picker.currentText(), "Flight Deck")
+        self.assertTrue(other._settings.groups.isVisible())
         self.assertEqual(other._selected_keys(), chosen)
         self.assertEqual(power.text(), "Activate")
+        self.assertFalse(other._rows[0].check.isEnabled())
         with patch.object(other, "_ask") as ask:
             power.click()
             ask.assert_not_called()
+        self.assertTrue(other._rows[0].check.isEnabled())
+        self.assertEqual((scripts / gui.CONFIG).read_bytes(), saved)
         self.assertEqual(power.text(), "Deactivate")
         self.assertEqual(export.read_bytes(), active)
         power.click()
@@ -863,41 +920,147 @@ class Installer(unittest.TestCase):
         power.click()
         self.assertEqual(export.read_bytes(), original + b"\r\n-- added while paused\r\n")
 
-    def test_power_button_protects_pending_changes(self):
+    def test_pause_recovers_actual_selection_and_preserves_metadata(self):
         w, scripts = self.workspace()
+        export = scripts / "Export.lua"
+        block = gui.build_cr_block(["f14b", "ah64d"]).replace("f14b.lua", "f14a.lua")
+        export.write_bytes(block.encode())
+        config = scripts / gui.CONFIG
+        config.write_text(json.dumps({"selected": ["f4e"], "extra": 42}))
+        w._read_activation()
+        w._header.power_button.click()
+        self.assertEqual(gui.load_config(scripts), {
+            "selected": ["ah64d", "f14b"], "paused": True, "extra": 42})
+        self.assertEqual(w._selected_keys(), {"ah64d", "f14b"})
+        w._header.power_button.click()
+        self.assertIn(b'"f14b.lua"', export.read_bytes())
+        self.assertNotIn(b'"f4e.lua"', export.read_bytes())
+
+    def test_power_button_protects_pending_changes(self):
+        w, scripts = self.workspace(["fa18c"])
         power = w._header.power_button
         self.assertEqual(power.text(), "Activate")
+        self.assertTrue(w._rows[0].check.isEnabled())
         power.click()
         saved = w._selected_keys()
+        active = (scripts / "Export.lua").read_bytes()
         w._rows[1].check.click()
         w._choose_aircraft("ah64d")
         w._settings._cards[0].chk.click()
         pending = w._selected_keys()
-        power.click()
-        self.assertEqual(w._selected_keys(), pending)
-        self.assertEqual(w._saved_keys, saved)
-        self.assertTrue(w._settings._dirty)
         with patch.object(w, "_ask", return_value=False) as ask:
             power.click()
             ask.assert_called_once()
-            self.assertFalse((scripts / "Export.lua").exists())
-            self.assertEqual(set(gui.load_config(scripts)["selected"]), saved)
-            self.assertTrue(w._settings._dirty)
+            self.assertEqual(power.text(), "Deactivate")
             ask.return_value = True
+            with patch.object(gui, "save_config", side_effect=PermissionError("locked")), patch.object(w, "_err"):
+                power.click()
+            self.assertEqual((scripts / "Export.lua").read_bytes(), active)
+            self.assertEqual(w._selected_keys(), pending)
+            self.assertTrue(w._settings._dirty)
             power.click()
         self.assertFalse(w._settings._dirty)
-        self.assertEqual(set(gui.load_config(scripts)["selected"]), pending)
-        self.assertEqual(power.text(), "Deactivate")
-        for row in w._rows:
-            row.set_checked(False)
-        self.assertTrue(power.isEnabled())
-        power.click()
-        self.assertFalse(power.isEnabled())
+        self.assertEqual(w._selected_keys(), saved)
+        self.assertEqual(power.text(), "Activate")
+        self.assertFalse(w._do_apply())
+        self.assertFalse(w._btn_apply.isEnabled())
+        actions = w._header.actions_by_name
+        for name in ("import", "defaults"):
+            self.assertFalse(actions[name].isEnabled())
+        for name in ("export", "update", "uninstall"):
+            self.assertTrue(actions[name].isEnabled())
+        w._rows[1].check.click()
+        self.assertEqual(w._selected_keys(), saved)
+        w._choose_aircraft("f4e")
+        d = w._settings
+        d.search.setText("navigation mode")
+        QTest.qWait(50)
+        card = next(c for c in d._cards if not c.isHidden())
+        self.assertFalse(card.chk.isEnabled())
+        card.chk.click()
+        card._pos_rows[0]._btn_up.click()
+        self.assertFalse(d._dirty)
+        w._do_update()
+        self.assertTrue(w._paused)
+        self.assertFalse(w._rows[0].check.isEnabled())
+        w._header.power_button.click()
+        self.assertTrue(w._btn_apply.isEnabled())
+        self.assertEqual(w._selected_keys(), saved)
+        self.assertEqual((scripts / "Export.lua").read_bytes(), active)
+
+    def test_discard_reverts_edits_in_place(self):
+        w, scripts = self.workspace(["fa18c"])
+        w._choose_aircraft("f4e")
+        d = w._settings
+        w.theme_picker.setCurrentText("Flight Deck")
+        d.groups_toggle.setChecked(True)
+        d.groups.buttons["Navigation"].click()
+        d.search.setText("navigation mode")
+        QTest.qWait(60)
+        def current():
+            return next(c for c in d._cards if not c.isHidden())
+        current()._pos_rows[0]._btn_up.click()
+        w._btn_apply.click()
+        saved = copy.deepcopy(d._meta)
+        keys = w._selected_keys()
+        files = [scripts / p for p in ("DSR/f4e.json", "DSR/f4e.lua", gui.CONFIG, "Export.lua")]
+        before = [p.read_bytes() for p in files]
+        self.assertFalse(w._btn_discard.isEnabled())
+        current()._pos_rows[0]._btn_up.click()
+        current().chk.click()
         w._rows[0].check.click()
-        self.assertTrue(power.isEnabled())
+        self.assertTrue(w._btn_discard.isEnabled())
+        w._btn_discard.click()
+        QTest.qWait(50)
+        self.assertTrue(w.isVisible())
+        self.assertEqual(d._key, "f4e")
+        self.assertEqual(d.search.text(), "navigation mode")
+        self.assertEqual(d._group, "Navigation")
+        self.assertEqual(current()._pos_rows[0].bar.value(), 8)
+        self.assertEqual(d._meta, saved)
+        self.assertEqual(w._selected_keys(), keys)
+        self.assertFalse(w._btn_discard.isEnabled())
+        self.assertEqual(before, [p.read_bytes() for p in files])
+        d.groups_toggle.click()
+        self.assertFalse(d._group)
+        d.search.clear()
+        d.filter.setCurrentText("Knobs")
+        QTest.qWait(60)
+        knob = current().knob
+        knob.fixed.click()
+        knob.dial.setValue(42)
+        self.assertTrue(d._dirty)
+        w._btn_discard.click()
+        self.assertEqual(d._meta, saved)
+        self.assertEqual(d.filter.currentText(), "Knobs")
+
+    def test_groups_cover_all_profiles_and_preserve_selection(self):
+        w, scripts = self.workspace()
+        d = w._settings
+        selected = w._selected_keys()
+        d.groups_toggle.setChecked(True)
+        for key in KEYS:
+            w._choose_aircraft(key)
+            expected = [c["id"] for c in profile(key)["controls"]]
+            self.assertEqual([c._ctrl["id"] for c in d._cards if not c.isHidden()], expected)
+            seen = []
+            for name, button in d.groups.buttons.items():
+                if name:
+                    button.click()
+                    visible = [c for c in d._cards if not c.isHidden()]
+                    self.assertTrue(visible, (key, name))
+                    self.assertTrue(all(c.group == name for c in visible))
+                    seen.extend(c._ctrl["id"] for c in visible)
+            self.assertCountEqual(seen, expected)
+            self.assertFalse(d._dirty)
+            self.app.processEvents()
+        self.assertEqual(control_group("Flight Recorder"), "Avionics")
+        self.assertEqual(control_group("Flight Instruments Lights"), "Lighting")
+        self.assertEqual(w._selected_keys(), selected)
+        self.assertFalse((scripts / "Export.lua").exists())
 
     def test_power_button_rechecks_hook_and_handles_errors(self):
-        w, scripts = self.workspace()
+        w, scripts = self.workspace(["fa18c"])
         power = w._header.power_button
         export = scripts / "Export.lua"
         power.click()
@@ -967,7 +1130,7 @@ class Installer(unittest.TestCase):
                          card._ctrl)
 
     def test_lazy_profiles_and_theme_keep_pending_edits(self):
-        w, scripts = self.workspace()
+        w, scripts = self.workspace(["fa18c"])
         d = w._settings
         self.assertLess(sum(c.built for c in d._cards), len(d._cards))
         first = next(c for c in d._cards if c.built and not c.locked)
@@ -977,7 +1140,8 @@ class Installer(unittest.TestCase):
         bar.setValue(bar.maximum())
         QTest.qWait(60)
         self.assertTrue(d._cards[-1].built)
-        self.assertEqual(w.theme_picker.count(), 10)
+        self.assertEqual(w.theme_picker.count(), len(gui.THEMES))
+        self.assertIn("Flight Deck", gui.THEMES)
         self.assertNotIn("Soft", gui.THEMES)
         self.assertGreaterEqual(sum(t.light for t in gui.THEMES.values()), 2)
         for name in gui.THEMES:
@@ -992,18 +1156,62 @@ class Installer(unittest.TestCase):
         self.assertEqual(gui.read_profile(scripts / "DSR" / (d._key + ".json"))["controls"],
                          d._meta["controls"])
 
+    def test_each_theme_applies_a_distinct_family_to_open_and_new_controls(self):
+        w, _ = self.workspace(["fa18c"])
+        self.assertEqual(gui.DEFAULT_THEME, "Flight Deck")
+        self.assertEqual(w.theme_picker.currentText(), gui.DEFAULT_THEME)
+        self.assertEqual(len({t.family for t in gui.THEMES.values()}), len(gui.THEMES))
+        d = w._settings
+        for i, (name, theme) in enumerate(gui.THEMES.items()):
+            w.theme_picker.setCurrentText(name)
+            self.app.processEvents()
+            self.assertEqual(w.theme_picker.itemData(i, Qt.FontRole).family(), theme.family)
+            for widget in (w._rows[0].lbl, w.aircraft_caption, w._header.power_button,
+                           w._btn_apply, d.search, d.title, d.groups.heading.title,
+                           d._cards[0].findChild(QLabel, "controlName")):
+                self.assertEqual(widget.font().family(), theme.family, (name, widget))
+            w._choose_aircraft("f4e" if d._key == "fa18c" else "fa18c")
+            self.app.processEvents()
+            label = d._cards[0].findChild(QLabel, "controlName")
+            self.assertEqual(label.font().family(), theme.family)
+            self.assertFalse(d._dirty)
+
+    def test_flight_deck_typography_and_colors_are_local_to_theme(self):
+        w, _ = self.workspace(["fa18c"])
+        d = w._settings
+        d.groups_toggle.setChecked(True)
+        w.theme_picker.setCurrentText("Flight Deck")
+        QTest.qWait(60)
+        self.assertEqual((w.theme.background, w.theme.card, w.theme.text),
+                         ("#000000", "#111111", "#ffffff"))
+        for section in (w.aircraft_heading, d.titles, d.groups.heading):
+            self.assertGreaterEqual(section.title.font().weight(), gui.QFont.Bold)
+            self.assertEqual(section.count.font().capitalization(), gui.QFont.AllUppercase)
+            self.assertGreater(section.count.y(), section.title.y())
+            self.assertGreater(section.icon_size, 0)
+        self.assertEqual(w._btn_apply.font().capitalization(), gui.QFont.AllUppercase)
+        self.assertEqual(w.aircraft_search.palette().color(QPalette.PlaceholderText).name(),
+                         w.theme.secondary)
+        w.theme_picker.setCurrentText("Olive")
+        self.app.processEvents()
+        self.assertFalse(d.groups.heading.count.isVisible())
+        self.assertEqual(d.titles.icon_size, 0)
+        self.assertEqual(d.count.font().capitalization(), gui.QFont.MixedCase)
+        self.assertEqual(w._btn_apply.font().capitalization(), gui.QFont.MixedCase)
+        self.assertFalse(d._dirty)
+
     def test_c130_short_label_keeps_dcs_identifier(self):
         w, _ = self.workspace()
         w.aircraft_search.setText("C-130J-30")
         row, = [r for r in w._rows if not r.isHidden()]
         self.assertEqual(row.lbl.text(), "C-130J")
-        row._gear_btn.click()
+        row.click()
         self.assertEqual(w._settings.title.text().split(" · ")[0], "C-130J")
         self.assertEqual(w._settings._meta["aircraft"], "C-130J-30")
         self.assertIn('CR.register("C-130J-30"', generate_lua(w._settings._meta))
 
     def test_first_paint_on_reopen_update_and_reinstall(self):
-        w, scripts = self.workspace()
+        w, scripts = self.workspace(["fa18c"])
         w.theme_picker.setCurrentText("Mint")
         w.hide()
 
@@ -1020,6 +1228,9 @@ class Installer(unittest.TestCase):
             panel = window._settings
             theme = gui.THEMES[name]
             self.assertEqual(window.theme_picker.currentText(), name)
+            if not panel._key:
+                window._choose_aircraft("fa18c")
+                self.app.processEvents()
             # Check rendered pixels, not just the requested stylesheet.
             pic = panel._cards[0].grab().toImage()
             color = pic.pixelColor(pic.width() // 2, round(8 * pic.devicePixelRatio()))
@@ -1028,7 +1239,10 @@ class Installer(unittest.TestCase):
             self.assertEqual(hint.name(), theme.secondary)
             self.assertEqual(panel.scroll.verticalScrollBar().width(), 8)
             label = panel._cards[0].findChild(QLabel, "controlName")
-            self.assertGreaterEqual(label.width(), label.sizeHint().width())
+            # The title wraps on narrow screens. Every line must still fit.
+            bounds = label.fontMetrics().boundingRect(label.rect(), Qt.TextWordWrap, label.text())
+            self.assertGreaterEqual(label.width(), bounds.width())
+            self.assertGreaterEqual(label.height(), bounds.height())
 
         reopened = open_window()
         check_palette(reopened, "Mint")
@@ -1040,14 +1254,15 @@ class Installer(unittest.TestCase):
         installer = open_window()
         self.assertIsNone(installer._settings)
         installer._do_install()
-        check_palette(installer, "Olive")
+        self.assertFalse(installer._selected_keys())
+        check_palette(installer, "Flight Deck")
         installer.hide()
-        check_palette(open_window(), "Olive")
+        check_palette(open_window(), "Flight Deck")
 
     def test_inline_theme_menu_and_notifications(self):
         w, _ = self.workspace()
         picker = w.theme_picker
-        self.assertEqual(picker.currentText(), "Olive")
+        self.assertEqual(picker.currentText(), "Flight Deck")
         self.assertNotIn("Sand", gui.THEMES)
         self.assertFalse(picker.menu.isWindow())
         w._rows[0].check.click()
@@ -1060,7 +1275,7 @@ class Installer(unittest.TestCase):
             QTest.keyClick(picker.menu, Qt.Key_Down)
             QTest.keyClick(picker.menu, Qt.Key_Escape)
             self.assertFalse(picker.menu.isVisible())
-            self.assertEqual(picker.currentText(), "Olive")
+            self.assertEqual(picker.currentText(), "Flight Deck")
         picker.showPopup()
         QTest.keyClick(picker.menu, Qt.Key_End)
         QTest.keyClick(picker.menu, Qt.Key_Return)
@@ -1095,7 +1310,7 @@ class Installer(unittest.TestCase):
         settings.setValue("theme", "Soft")
         settings.sync()
         w, _ = self.workspace()
-        self.assertEqual(w.theme_picker.currentText(), "Olive")
+        self.assertEqual(w.theme_picker.currentText(), "Flight Deck")
         self.assertEqual(w._footer_divider.mapTo(w, QPoint()).x(), w._divider.mapTo(w, QPoint()).x())
         self.assertFalse(any("probability" in label.text() for label in w._bottom.findChildren(QLabel)))
         w._rows[0].check.click()
@@ -1141,7 +1356,7 @@ class Installer(unittest.TestCase):
             self.assertEqual(image.pixelColor(x, y).name(), "#050606")
         inset = round(2 * image.devicePixelRatio())
         for x, y in ((inset, 25), (25, inset), (image.width()-1-inset, 25), (25, image.height()-1-inset)):
-            self.assertEqual(image.pixelColor(x, y).name(), "#78ae80")
+            self.assertEqual(image.pixelColor(x, y).name(), "#ffffff")
         self.assertLessEqual(w.minimumSizeHint().width(), w.width())
         self.assertLessEqual(w.minimumSizeHint().height(), w.height())
 
@@ -1312,9 +1527,8 @@ class Installer(unittest.TestCase):
             self.assertEqual(Path(w.scripts_dir), scripts)
             self.assertEqual(w._selected_keys(), {"f14b"})
             row = next(r for r in w._rows if r.label == "F-14A/B")
-            self.assertIsNone(row._gear_btn.menu())
-            with patch.object(row, "_open_settings") as configure:
-                row._gear_btn.click()
+            with patch.object(w, "_choose_aircraft") as configure:
+                row.click()
                 configure.assert_called_once_with("f14b")
             w._do_apply()
             export = scripts / "Export.lua"
@@ -1345,7 +1559,9 @@ class Installer(unittest.TestCase):
             w.show()
             w._do_install()
             self.app.processEvents()
-            self.assertEqual(w._selected_keys(), {"fa18c", "f16c", "f5e", "f4e", "f14b"})
+            self.assertFalse(w._selected_keys())
+            self.assertFalse(any(row.current for row in w._rows))
+            self.assertEqual(export.read_bytes(), b"-- existing hook\n".replace(b"\n", os.linesep.encode()))
             scroll = w.aircraft_scroll
             bar = scroll.verticalScrollBar()
             self.assertGreater(bar.maximum(), 0)
@@ -1410,8 +1626,8 @@ class Installer(unittest.TestCase):
             dlg.show()
             self.app.processEvents()
             theme = gui.widget_theme(dlg)
-            self.assertEqual(dlg.findChild(gui.QScrollArea).styleSheet(),
-                             gui.scroll_area_style(theme.background, theme.accent))
+            self.assertEqual(dlg.scroll.styleSheet(),
+                             gui.scroll_area_style(theme.background, theme.scroll_thumb))
             self.assertTrue(all(c.is_valid()[0] for c in dlg._cards))
             dlg._save_impl()
             self.assertEqual(gui.read_profile(root / "a10cii.json"), profile("a10cii"))

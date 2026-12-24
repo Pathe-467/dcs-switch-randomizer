@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.4
+# dcs-switch-randomizer-qt.py v3.1.0-beta.5
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -10,17 +10,17 @@ from tempfile import TemporaryDirectory
 from installation_files import check_path, edit_files
 from aircraft_settings import (ActiveWindowFrame, ControlCheckBox, DragBar, scroll_area_style,
                                SearchField, SettingsPanel, DEFAULT_THEME, THEMES, ThemeCombo,
-                               aircraft_label, widget_theme, search_key,
+                               aircraft_label, widget_theme, search_key, SectionHeading,
                                generate_lua, merge_preferences, stage_profile, Prompt)
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QFrame, QSizePolicy,
-    QFileDialog, QMessageBox, QToolButton,
+    QFileDialog, QMessageBox, QAbstractButton,
     QDialog, QGridLayout, QCheckBox, QScrollArea, QProxyStyle, QStyle, QStyleOptionButton,
     QPlainTextEdit, QListView
 )
 from PyQt5.QtCore import Qt, QEvent, QPoint, QPointF, QRectF, QSize, QSettings, QStandardPaths, QTimer
-from PyQt5.QtGui import QColor, QFont, QPainter, QPixmap, QIcon, QPainterPath, QPen
+from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPixmap, QIcon, QPainterPath, QPen
 
 # ── DPI awareness ─────────────────────────────────────────────────────────────
 try:
@@ -31,7 +31,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.4"
+APP_VERSION_FALLBACK = "3.1.0-beta.5"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
@@ -82,7 +82,7 @@ AIRCRAFT = [
 ]
 
 PROFILE_KEYS = [key for _, key in AIRCRAFT]
-DEFAULT_KEYS = [key for _, key in AIRCRAFT[:5]]
+DEFAULT_KEYS = []
 
 DCS_FOLDER_NAMES = ["DCS", "DCS.openbeta"]
 PRESERVE_CUSTOM_PROFILES = {"fa18c", "f16c", "f4e"}
@@ -194,20 +194,34 @@ def split_export(raw):
     return raw[:start], raw[start:end], raw[end:]
 
 
-def update_export(scripts, selected, *, persist=False, profiles=None):
+def active_profile_keys(block):
+    """Read only the DSR block already validated by split_export."""
+    active = {key for key in PROFILE_KEYS if f'"{key}.lua"'.encode() in block}
+    if b'"f14a.lua"' in block:
+        active.add("f14b")
+    return active
+
+
+def update_export(scripts, selected, *, persist=False, profiles=None, pause=False):
     if set(selected) - set(PROFILE_KEYS):
         raise ValueError("Unknown aircraft selection")
     profiles = profiles or {}
     if set(profiles) - set(PROFILE_KEYS):
         raise ValueError("Unknown aircraft profile")
     names = [*EXPORT_FILES, *profile_files(profiles)]
-    if persist:
+    if persist or pause:
         names.append(CONFIG)
     with edit_files(scripts, names) as work:
+        if pause:
+            # Capture the active set, even when gui_config.json is missing or stale.
+            block = split_export((work / "Export.lua").read_bytes())[1]
+            if not block or selected or profiles:
+                raise ValueError("Cannot pause without an active DSR block.")
+            save_config(work, active_profile_keys(block), paused=True)
         for key, data in profiles.items():
             stage_profile(work / "DSR", key, data)
         _stage_export(work, selected)
-        if persist:
+        if persist and not pause:
             save_config(work, selected)
 
 
@@ -432,11 +446,10 @@ def copy_lua_files(dst_scripts, *, install=False):
                     raise ValueError(f"Existing file {name} found without a DSR installation. "
                                      "Move the existing files to a safe location before installing.")
         export = work / "Export.lua"
-        if export.exists():
-            split_export(export.read_bytes())
+        block = split_export(export.read_bytes())[1] if export.exists() else b""
         _stage_install(work)
         if install and not (work / CONFIG).exists():
-            save_config(work, DEFAULT_KEYS)
+            save_config(work, active_profile_keys(block))
 
 
 def _stage_install(dst_scripts):
@@ -506,9 +519,17 @@ def load_config(scripts_dir):
                     return cfg
         except Exception:
             pass
+    # Older installations can have an active hook but no saved selection.
+    path = Path(export_lua_path(scripts_dir))
+    try:
+        check_path(path)
+        if path.is_file():
+            return {"selected": sorted(active_profile_keys(split_export(path.read_bytes())[1]))}
+    except (OSError, ValueError):
+        pass
     return {"selected": DEFAULT_KEYS.copy()}
 
-def save_config(scripts_dir, selected_keys):
+def save_config(scripts_dir, selected_keys, *, paused=False):
     path = Path(config_path(scripts_dir))
     path.parent.mkdir(exist_ok=True)
     cfg = read_profile(path) if path.exists() else {}
@@ -516,6 +537,10 @@ def save_config(scripts_dir, selected_keys):
             (not isinstance(cfg.get("selected"), list) or not all(isinstance(k, str) for k in cfg["selected"]))):
         raise ValueError("Invalid gui_config.json. Export.lua was not changed.")
     cfg["selected"] = sorted(selected_keys)
+    if paused and selected_keys:
+        cfg["paused"] = True
+    else:
+        cfg.pop("paused", None)
     path.write_text(json.dumps(cfg, indent=2), encoding="utf8")
 
 
@@ -662,6 +687,7 @@ class StartupNotice(QDialog):
         self.setObjectName("notice")
         theme = self.theme = preferred_theme(appearance_preferences())
         self.setStyleSheet(f"""
+            QLabel, QCheckBox, QPushButton {{font-family:'{theme.family}';}}
             QDialog#notice {{background:{theme.surface}; border:1px solid {theme.line};}}
             QWidget#tb {{background:{theme.field};}}
             QLabel#appname {{color:{theme.secondary};}}
@@ -801,7 +827,7 @@ class AircraftScrollStyle(QProxyStyle):
             return super().drawComplexControl(control, option, painter, widget)
         thumb = self.subControlRect(control, option, QStyle.SC_ScrollBarSlider, widget)
         theme = widget_theme(widget) if widget else THEMES[DEFAULT_THEME]
-        color = QColor(theme.accent)
+        color = QColor(theme.scroll_thumb)
         painter.fillRect(option.rect, QColor(theme.background))
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing)
@@ -812,48 +838,22 @@ class AircraftScrollStyle(QProxyStyle):
 
 
 # ── Aircraft row ──────────────────────────────────────────────────────────────
-class SettingsButton(QToolButton):
-    """Use a vector gear so the system emoji font cannot tint the icon."""
-
-    def __init__(self):
-        super().__init__()
-        self._gear = QPainterPath()
-        self._gear.setFillRule(Qt.OddEvenFill)
-        self._gear.moveTo(8 * cos(radians(-22.5)), 8 * sin(radians(-22.5)))
-        for tooth in range(8):
-            for offset, radius in [(-13, 8), (-8, 11), (8, 11), (13, 8), (22.5, 8)]:
-                angle = radians(45 * tooth + offset)
-                self._gear.lineTo(radius * cos(angle), radius * sin(angle))
-        self._gear.closeSubpath()
-        self._gear.addEllipse(-4, -4, 8, 8)
-
-    def paintEvent(self, event):
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.Antialiasing)
-        theme = widget_theme(self)
-        color = "#62676b" if theme.light else "#adadad"
-        if getattr(self, "current", False):
-            color = theme.accent
-        if self.underMouse() or self.hasFocus():
-            color = "#21683e" if theme.light else ACC
-        if not self.isEnabled():
-            color = theme.line
-        painter.translate(self.width() / 2, self.height() / 2 + int(self.isDown()))
-        painter.fillPath(self._gear, QColor(color))
-
-
-class AircraftRow(QWidget):
+class AircraftRow(QAbstractButton):
     def __init__(self, label, key, saved, window, compact):
         super().__init__()
         self.key, self.label = key, label
         self._parent_win = window
-        self.setFixedHeight(46 if compact else 52)
+        self.setFixedHeight(36 if compact else 38)
         self.setCursor(Qt.PointingHandCursor)
+        self.setFocusPolicy(Qt.TabFocus)
+        self.setAccessibleName(f"Open settings for {label}")
+        self.setToolTip(f"Open settings for {label}")
+        self.clicked.connect(lambda: window._choose_aircraft(key))
         lay = QHBoxLayout(self)
-        lay.setContentsMargins(6 if compact else 16, 0, 8, 0)
+        lay.setContentsMargins(5 if compact else 14, 0, 7, 0)
         lay.setSpacing(8)
         self.lbl = QLabel(label)
-        self.lbl.setToolTip("Edit " + label)
+        self.lbl.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.check = ControlCheckBox(self.lbl, bind_label=False)
         self.check.setToolTip("Enable " + label + " for cold starts")
@@ -861,14 +861,7 @@ class AircraftRow(QWidget):
         self.check.toggled.connect(self._toggled)
         lay.addWidget(self.check)
         lay.addWidget(self.lbl, 1)
-        self._gear_btn = SettingsButton()
-        self._gear_btn.setFixedSize(36, 36)
-        self._gear_btn.setAccessibleName(f"Configure {label}")
-        self._gear_btn.setToolTip(f"Configure {label}")
-        self._gear_btn.setFocusPolicy(Qt.TabFocus)
-        self._gear_btn.clicked.connect(lambda: self._open_settings(key))
-        lay.addWidget(self._gear_btn)
-        self._size = 15 if compact else 18
+        self._compact = compact
         self.highlight(False)
 
     @property
@@ -879,29 +872,51 @@ class AircraftRow(QWidget):
         self.check.setChecked(val)
 
     def _toggle(self):
-        self.check.toggle()
+        if self.check.isEnabled():
+            self.check.toggle()
 
     def _toggled(self):
         self.highlight(self.current)
+        if self._checked and self._parent_win._settings._key is None:
+            self._parent_win._choose_aircraft(self.key)
         self._parent_win._mark_pending()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self._compact and event.size().width() != event.oldSize().width():
+            self.highlight(self.current)
 
     def highlight(self, current):
         self.current = current
-        self._gear_btn.current = current
-        self._gear_btn.update()
         theme = self._parent_win.theme
         color = theme.accent if current else (theme.text if self._checked else theme.secondary)
         weight = "bold" if current or self._checked else "normal"
-        self.lbl.setStyleSheet(f"color:{color}; font:{weight} {self._size}px Consolas;")
+        if not self.check.isEnabled() and not current:
+            color = theme.secondary
+        face = f"'{theme.family}'"
+        if theme.deck:
+            weight = "700" if current else "bold" if self._checked else "normal"
+        size = 14 if self._compact else 16
+        if self._compact:
+            # Check the widest state so ticking an aircraft never resizes its label.
+            font = QFont(theme.family, -1, QFont.Black if theme.deck else QFont.Bold)
+            font.setPixelSize(size)
+            layout = self.layout()
+            available = layout.contentsRect().width() - self.check.width() - layout.spacing()
+            while size > 12 and QFontMetrics(font).horizontalAdvance(self.label) > available:
+                size -= 1
+                font.setPixelSize(size)
+        self.lbl.setStyleSheet(f"color:{color}; font:{weight} {size}px {face};")
         self.update()
 
     def paintEvent(self, event):
         p = QPainter(self)
         theme = self._parent_win.theme
-        if self.current or self.underMouse():
+        if self.current or self.underMouse() or self.hasFocus():
             p.setRenderHint(QPainter.Antialiasing)
             p.setBrush(QColor(theme.selected if self.current else theme.mix(theme.text, .07)))
-            p.setPen(QColor(theme.mix(theme.accent, .35) if self.current else theme.line))
+            border = theme.mix(theme.accent, .35) if self.current else theme.line
+            p.setPen(QColor(theme.accent if self.hasFocus() else border))
             p.drawRoundedRect(self.rect().adjusted(0, 0, -1, -1), 7, 7)
             if self.current:
                 p.fillRect(0, 4, 4, self.height()-8, QColor(theme.accent))
@@ -915,12 +930,11 @@ class AircraftRow(QWidget):
     def leaveEvent(self, event):
         self.update()
 
-    def mousePressEvent(self, event):
-        if event.button() == Qt.LeftButton and self._gear_btn.isEnabled():
-            self._open_settings(self.key)
-
-    def _open_settings(self, key):
-        self._parent_win._choose_aircraft(key)
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self.click()
+            return
+        super().keyPressEvent(event)
 
 
 class Banner(QWidget):
@@ -1008,8 +1022,9 @@ class ToolbarAction(QPushButton):
         width = self.fontMetrics().horizontalAdvance(self.text())
         x = (self.width() - width - size - 5) // 2
         danger = self.objectName() == "uninstall"
-        ink = "#d59489" if danger else self.tint
-        text = "#d4d8db"
+        deck = widget_theme(self).deck
+        ink = ("#e66b69" if deck else "#d59489") if danger else self.tint
+        text = "#ffffff" if deck else "#d4d8db"
         if not self.isEnabled():
             ink = text = "#707672"
         elif danger and self.underMouse():
@@ -1035,18 +1050,20 @@ def column_divider():
 
 
 class WorkspaceHeader(DragBar):
+    SINGLE_ROW_WIDTH = 1080
+
     def __init__(self, win, ready, compact):
         super().__init__()
         self.setObjectName("workspaceHeader")
         self.setAttribute(Qt.WA_StyledBackground)
-        narrow = win.width() < 1200
-        self.setFixedHeight(88 if narrow else 78)
+        narrow = win.width() < self.SINGLE_ROW_WIDTH
+        self.setFixedHeight(80 if narrow else 70)
         self.actions_by_name = {}
         self.set_theme(win.theme)
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 10, 0)
         lay.setSpacing(0)
-        self.banner = Banner(win._sidebar_width)
+        self.banner = Banner(win._sidebar_width, padding=18)
         lay.addWidget(self.banner)
         self.divider = column_divider()
         lay.addWidget(self.divider)
@@ -1057,9 +1074,9 @@ class WorkspaceHeader(DragBar):
         lay.addLayout(buttons, 1)
 
         def button(name, text, tip, callback, *, symbol=False):
-            b = ToolbarAction(text, 19 if narrow else 22, self.tint) if symbol else QPushButton(text)
+            b = ToolbarAction(text, 17 if narrow else 20, self.tint) if symbol else QPushButton(text)
             b.setObjectName(name)
-            b.setFixedHeight(38 if narrow else 42)
+            b.setFixedHeight(34 if narrow else 38)
             b.setCursor(Qt.PointingHandCursor)
             b.setToolTip(tip)
             b.clicked.connect(callback)
@@ -1077,7 +1094,7 @@ class WorkspaceHeader(DragBar):
             name = text.lower()
             b = button(name, text, tip, slot, symbol=True)
             if compact or narrow:
-                b.setStyleSheet("font-size:14px; padding:0 2px;")
+                b.setStyleSheet("font-size:13px; padding:0 2px;")
             self.actions_by_name[name] = b
             if name == "deactivate":
                 self.power_button = b
@@ -1086,26 +1103,26 @@ class WorkspaceHeader(DragBar):
             # A fallback font can be much wider than Segoe UI.
             b.ensurePolished()
             available = (win.width() - win._sidebar_width - 110) // 3 if narrow else (
-                win.width() - win._sidebar_width - 164) // 6
+                win.width() - win._sidebar_width - 154) // 6
             size = b.fontMetrics().horizontalAdvance(text)
-            if size > available - 36:
-                px = max(10, int(b.font().pixelSize() * (available - 36) / size))
+            if size > available - 32:
+                px = max(10, int(b.font().pixelSize() * (available - 32) / size))
                 b.setStyleSheet(f"font-size:{px}px; padding:0 2px;")
             b.setMinimumWidth(b.fontMetrics().horizontalAdvance(text) + b.symbol_size + 7)
         for name, text, tip, callback in [("minimize", "—", "Minimize", win.showMinimized),
                                           ("quit", "✕", "Close", win.close)]:
             b = button(name, text, tip, callback)
-            b.setFixedWidth(34 if narrow else 43)
+            b.setFixedWidth(31 if narrow else 39)
             lay.addWidget(b)
 
 
     def set_theme(self, theme):
         # Keep the branding strip dark even when the editing surface is light.
-        base = "#171e25" if theme.light else theme.mix("#000000", .2)
-        self.tint = theme.mix("#ffffff", .55, theme.accent) if theme.light else theme.accent
+        base = "#000000" if theme.deck else "#171e25" if theme.light else theme.mix("#000000", .2)
+        self.tint = "#ffffff" if theme.deck else theme.mix("#ffffff", .55, theme.accent) if theme.light else theme.accent
         self.setStyleSheet(f"""
             #workspaceHeader {{background:{base}; border-bottom:1px solid #343a39;}}
-            QPushButton {{font:16px 'Segoe UI'; color:#d4d8db; background:transparent;
+            QPushButton {{font:{'bold 14px' if theme.deck else '14px'} '{theme.family}'; color:{theme.text if theme.deck else '#d4d8db'}; background:transparent;
                          border:1px solid transparent; border-radius:6px; padding:0 5px;}}
             QPushButton:hover, QPushButton:focus {{color:{self.tint}; background:{theme.mix(self.tint, .12, base)};}}
             QPushButton:disabled {{color:#707672;}}
@@ -1136,8 +1153,8 @@ class ThemePicker(ThemeCombo):
         super().set_theme(theme)
         self.menu.setStyleSheet(f"""
             QListView {{background:{theme.field}; color:{theme.text}; border:1px solid {theme.line};
-                        outline:none; padding:4px; font:15px 'Segoe UI';}}
-            QListView::item {{height:32px; padding:0 6px; border-radius:4px;}}
+                        outline:none; padding:4px; font:14px '{theme.family}';}}
+            QListView::item {{height:29px; padding:0 6px; border-radius:4px;}}
             QListView::item:hover {{background:{theme.track};}}
             QListView::item:selected {{background:{theme.selected}; color:{theme.accent};}}
         """)
@@ -1192,7 +1209,7 @@ class ThemePicker(ThemeCombo):
 class ApplyButton(QPushButton):
     def paintEvent(self, event):
         super().paintEvent(event)
-        if self.isEnabled():
+        if self.isEnabled() and not widget_theme(self).deck:
             p = QPainter(self)
             p.setRenderHint(QPainter.Antialiasing)
             p.setPen(QPen(QColor(7, 13, 16, 200), 1.4))
@@ -1223,6 +1240,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._preferences = appearance_preferences()
         self.theme = preferred_theme(self._preferences)
         self._settings = None
+        self._paused = False
         self._sidebar_width = 0
         scr = QApplication.desktop().availableGeometry()
         self.setFixedSize(min(560, scr.width()), min(840, scr.height()))
@@ -1327,7 +1345,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
             color = {GREEN: theme.accent, MUTED: theme.secondary,
                      "#e1bc73": "#84500a" if theme.light else "#e1bc73",
                      "#ff9986": "#a82d28" if theme.light else "#ff9986"}.get(color, color)
-        self.status_lbl.setStyleSheet(f"color:{color}; font:16px 'Segoe UI';")
+        self.status_lbl.setStyleSheet(f"color:{color}; font:14px '{self.theme.family}';")
         self.status_lbl.setText(msg)
         self.status_lbl.setToolTip(detail or msg)
 
@@ -1499,7 +1517,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         scripts = self.scripts_dir
         try:
             copy_lua_files(scripts, install=True)
-            # A fresh install starts with Olive. Updates retain the saved theme.
+            # Fresh installs use the default. Updates retain the saved theme.
             self.theme = THEMES[DEFAULT_THEME]
             if self._preferences is not None:
                 self._preferences.remove("theme")
@@ -1526,7 +1544,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
             current = panel._key if panel else None
             copy_lua_files(self.scripts_dir)
             self._show_main_screen(selected, current)
-            self.set_status("Updated. Choose aircraft and click Activate."
+            self.set_status("Updated. Click Activate to resume." if self._paused else
+                            "Updated. Choose aircraft and click Activate."
                             if self._activation_state == "inactive" else "Updated. Click Save & Apply.", GREEN)
         except Exception as e:
             self._err("Update failed", str(e))
@@ -1539,17 +1558,20 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._rows = []
         self.content.setContentsMargins(0, 0, 0, 0)
         screen = QApplication.desktop().availableGeometry(self)
-        width, height = min(1344, screen.width()), min(920, screen.height())
-        if self.width() != width:
+        # 90% of the original workspace in logical pixels. Qt handles monitor DPI.
+        width, height = min(1210, screen.width()), min(828, screen.height())
+        if self.size() != QSize(width, height):
             self.setFixedSize(width, height)
             self.move(screen.center() - self.rect().center())
-        compact = width < 1100
-        self._sidebar_width = 282 if compact else 399
+        compact = width < 990
+        self._sidebar_width = 254 if compact else 359
         self._ready = installed_version(self.scripts_dir) == exe_version()
-        saved = set(load_config(self.scripts_dir).get("selected", DEFAULT_KEYS))
+        config = load_config(self.scripts_dir)
+        saved = set(config.get("selected", DEFAULT_KEYS))
         if "f14a" in saved:
             saved.add("f14b")
         self._saved_keys = saved.intersection(PROFILE_KEYS)
+        self._paused = config.get("paused") is True and bool(self._saved_keys)
         if selected is None:
             selected = self._saved_keys
 
@@ -1563,23 +1585,21 @@ class MainWindow(ActiveWindowFrame, QWidget):
         columns = QHBoxLayout()
         columns.setSpacing(0)
         main.addLayout(columns, 1)
-        sidebar = QWidget()
+        sidebar = self.aircraft_sidebar = QWidget()
+        sidebar.setObjectName("aircraftSidebar")
         sidebar.setFixedWidth(self._sidebar_width)
         columns.addWidget(sidebar)
         left = QVBoxLayout(sidebar)
         left.setContentsMargins(0, 0, 0, 0)
         left.setSpacing(0)
-        inset = 12 if compact else 25
+        inset = 12 if compact else 23
         header = QVBoxLayout()
-        header.setContentsMargins(inset, 14, inset, 18)
-        header.setSpacing(9)
-        heading = QHBoxLayout()
-        caption = self.aircraft_caption = QLabel("Aircraft")
-        caption.setFixedHeight(44)
-        heading.addWidget(caption)
+        header.setContentsMargins(inset, 9, inset, 11)
+        header.setSpacing(8)
+        self.aircraft_caption = QLabel("Aircraft")
         self.aircraft_count = QLabel()
-        heading.addWidget(self.aircraft_count, 1, Qt.AlignRight)
-        header.addLayout(heading)
+        self.aircraft_heading = SectionHeading("aircraft", self.aircraft_caption, self.aircraft_count)
+        header.addWidget(self.aircraft_heading)
         self.aircraft_search = SearchField("Find aircraft")
         header.addWidget(self.aircraft_search)
         left.addLayout(header)
@@ -1598,7 +1618,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         inner.setObjectName("aircraftList")
         items = QVBoxLayout(inner)
         items.setContentsMargins(inset-10, 0, inset-10-2 if compact else 7, 16)
-        items.setSpacing(4)
+        items.setSpacing(2)
         for label, key in AIRCRAFT:
             row = AircraftRow(label, key, selected, self, compact)
             row.setEnabled(self._ready)
@@ -1613,7 +1633,13 @@ class MainWindow(ActiveWindowFrame, QWidget):
         left.addWidget(scroll, 1)
         self._divider = column_divider()
         columns.addWidget(self._divider)
-        self._settings = SettingsPanel(None, self.scripts_dir, compact, theme=self.theme)
+        self._settings = SettingsPanel(None, self.scripts_dir, width < 1134, theme=self.theme)
+        groups = width >= WorkspaceHeader.SINGLE_ROW_WIDTH
+        if self._preferences:
+            groups = self._preferences.value("groups", groups, type=bool)
+        self._settings.groups_toggle.setChecked(groups)
+        if self._preferences is not None:
+            self._settings.groups_toggle.toggled.connect(self._save_layout)
         columns.addWidget(self._settings, 1)
         self._settings.changed.connect(self._mark_pending)
         self._settings.error.connect(lambda msg: self.set_status(msg, "#ff9986"))
@@ -1622,22 +1648,27 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._read_activation()
         self._mark_pending()
         if self._ready:
-            first = next((row.key for row in self._rows if row._checked), PROFILE_KEYS[0])
+            first = next((row.key for row in self._rows if row._checked), None)
             self._choose_aircraft(current or first)
         else:
+            self._settings.empty.setText("Update DSR to edit profiles.")
             self.set_status("Click Update to edit profiles.", "#e1bc73")
         # Start on the workspace so the first Tab, not window activation, selects Import.
         workspace.setFocus(Qt.OtherFocusReason)
+
+    def _save_layout(self, visible):
+        self._preferences.setValue("groups", visible)
+        self._preferences.sync()
 
     def _build_footer(self, layout, compact):
         self._bottom = DragBar()
         self._bottom.setAttribute(Qt.WA_StyledBackground)
         self._bottom.setObjectName("footer")
-        self._bottom.setFixedHeight(68 if compact else 78)
+        self._bottom.setFixedHeight(62 if compact else 70)
         footer = QHBoxLayout(self._bottom)
         footer.setContentsMargins(0, 0, 0, 0)
         footer.setSpacing(0)
-        inset = 12 if compact else 26
+        inset = 11 if compact else 23
         sidebar = QWidget()
         sidebar.setFixedWidth(self._sidebar_width)
         left = QHBoxLayout(sidebar)
@@ -1652,9 +1683,14 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.theme_picker.setIconSize(QSize(16, 16))
         for name, theme in THEMES.items():
             self.theme_picker.addItem(theme_swatch(theme), name)
+            index = self.theme_picker.count() - 1
+            sample = QFont(theme.family)
+            sample.setPixelSize(14)
+            self.theme_picker.setItemData(index, sample, Qt.FontRole)
+            self.theme_picker.setItemData(index, theme.family, Qt.ToolTipRole)
             if self.theme == theme:
                 self.theme_picker.setCurrentText(name)
-        self.theme_picker.setFixedSize(144 if compact else 158, 38)
+        self.theme_picker.setFixedSize(134 if compact else 142, 34)
         self.theme_picker.currentTextChanged.connect(self._apply_theme)
         left.addWidget(self.theme_picker)
         footer.addWidget(sidebar)
@@ -1672,17 +1708,18 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.status_lbl.setWordWrap(True)
         self.status_lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         right.addWidget(self.status_lbl, 1)
-        close = QPushButton("Close")
-        close.setObjectName("closeWorkspace")
-        close.setFixedSize(95 if compact else 122, 48)
-        close.clicked.connect(self.close)
+        discard = self._btn_discard = QPushButton("Discard")
+        discard.setObjectName("discard")
+        discard.setFixedSize(100 if compact else 119, 43)
+        discard.setToolTip("Undo unsaved aircraft selections and control changes.")
+        discard.clicked.connect(self._discard)
         self._btn_apply = ApplyButton("Save && Apply")
         self._btn_apply.setObjectName("saveAll")
-        self._btn_apply.setFixedSize(165 if compact else 206, 48)
+        self._btn_apply.setFixedSize(150 if compact else 185, 43)
         self._btn_apply.setToolTip("Save this profile and apply the checked aircraft to Export.lua.")
         self._btn_apply.setEnabled(self._ready)
         self._btn_apply.clicked.connect(self._do_apply)
-        for button in (close, self._btn_apply):
+        for button in (discard, self._btn_apply):
             button.setCursor(Qt.PointingHandCursor)
             right.addWidget(button)
         layout.addWidget(self._bottom)
@@ -1696,27 +1733,35 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._settings.set_theme(theme)
         self._header.set_theme(theme)
         self.theme_picker.set_theme(theme)
+        self.aircraft_sidebar.setStyleSheet("QWidget#aircraftSidebar {background:#111111;}" if theme.deck else "")
         self.aircraft_search.set_theme(theme)
         self.aircraft_scroll.widget().setStyleSheet(
             f"QWidget#aircraftList {{background:{theme.surface};}}")
         self.no_aircraft.setStyleSheet(f"color:{theme.secondary};")
-        self.aircraft_caption.setStyleSheet(
-            f"color:{theme.text}; font:bold {19 if self._settings.compact else 24}px 'Segoe UI';")
-        self.aircraft_count.setStyleSheet(f"color:{theme.accent}; font:15px 'Segoe UI';")
+        size = 17 if self._settings.compact else 20 if theme.deck else 22
+        self.aircraft_heading.set_theme(theme, size)
         for divider in (self._divider, self._footer_divider):
-            divider.setStyleSheet(f"background:{theme.line};")
+            divider.setStyleSheet(f"background:{theme.background if theme.deck else theme.line};")
+        apply_fill = theme.field if theme.deck else theme.accent
+        apply_text = theme.accent if theme.deck else theme.on_accent
         self._bottom.setStyleSheet(f"""
             #footer {{background:{theme.surface}; border-top:1px solid {theme.line};}}
-            QLabel {{font:15px 'Segoe UI'; color:{theme.secondary};}}
-            QPushButton {{font:18px 'Segoe UI'; color:{theme.text}; border:1px solid {theme.line};
+            QLabel {{font:14px '{theme.family}'; color:{theme.secondary};}}
+            QPushButton {{font:16px '{theme.family}'; color:{theme.text}; border:1px solid {theme.line};
                          background:{theme.field}; border-radius:8px;}}
             QPushButton:hover, QPushButton:focus {{border-color:{theme.accent};}}
-            QPushButton#saveAll {{font:bold 18px 'Segoe UI'; color:{theme.on_accent};
-                                 border:none; background:{theme.accent};}}
-            QPushButton#saveAll:hover, QPushButton#saveAll:focus {{background:{theme.mix(theme.on_accent, .10, theme.accent)};}}
+            QPushButton#discard:hover:enabled {{background:#522f2c; border-color:#d59489; color:#ffcbc1;}}
+            QPushButton#discard:disabled {{color:{theme.mix(theme.text,.4)}; border-color:{theme.line};}}
+            QPushButton#saveAll {{font:bold 16px '{theme.family}'; color:{apply_text};
+                                 border:2px solid {theme.accent}; background:{apply_fill};}}
+            QPushButton#saveAll:hover, QPushButton#saveAll:focus {{background:{theme.mix(theme.on_accent, .10, theme.accent)}; color:{theme.on_accent};}}
             QPushButton#saveAll:pressed {{background:{theme.bar};}}
-            QPushButton#saveAll:disabled {{background:{theme.track}; color:{theme.secondary};}}
-        """)
+            QPushButton#saveAll:disabled {{background:{theme.track}; color:{theme.secondary}; border-color:{theme.line};}}
+        """ + ("""
+            #footer {background:black; border-top:1px solid #333333;}
+            QPushButton {font:bold 14px 'Segoe UI'; text-transform:uppercase; border-radius:4px;}
+            QPushButton#saveAll {font:700 14px 'Segoe UI'; border-radius:4px;}
+        """ if theme.deck else ""))
         remaining = self._notice_timer.remainingTime()
         self.set_status(self.status_lbl.text(), getattr(self, "_status_color", MUTED),
                         self.status_lbl.toolTip())
@@ -1768,12 +1813,22 @@ class MainWindow(ActiveWindowFrame, QWidget):
         except (ValueError, OSError):
             state = "unknown"
         self._activation_state = state
-        self._activation.setText("●  DSR " + state)
+        if state == "active":
+            self._paused = False
+        self._activation.setText("●  DSR " + ("paused" if self._paused and state == "inactive" else state))
         self._activation.setProperty("active", state == "active")
         self._style_activation()
         button = self._header.power_button
         button.setText({"active": "Deactivate", "inactive": "Activate", "unknown": "Unknown"}[state])
         self._sync_power_button(self._selected_keys())
+        editable = self._ready and not self._paused
+        self._settings.set_read_only(self._paused)
+        for row in self._rows:
+            row.check.setEnabled(editable)
+            row.highlight(row.current)
+        for action in ("import", "defaults"):
+            self._header.actions_by_name[action].setEnabled(editable)
+        self._btn_apply.setEnabled(editable)
 
     def _sync_power_button(self, selected):
         button = self._header.power_button
@@ -1804,8 +1859,23 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.aircraft_count.setText(f"{len(selected)} of {len(self._rows)} selected")
         self._sync_power_button(selected)
         changes = len(selected ^ self._saved_keys) + self._settings.change_count()
-        self.set_status(f"{changes} unsaved change{'s' if changes > 1 else ''}" if changes else "",
-                        "#e1bc73")
+        self._btn_discard.setEnabled(bool(changes) and not self._paused)
+        if self._paused:
+            self.set_status("Read only · Click Activate to edit.", self.theme.secondary)
+        else:
+            self.set_status(f"{changes} unsaved change{'s' if changes > 1 else ''}" if changes else "",
+                            "#e1bc73")
+
+    def _discard(self):
+        # Restore the saved snapshot in memory without writing files or changing activation.
+        for row in self._rows:
+            if row._checked != (row.key in self._saved_keys):
+                row.check.blockSignals(True)
+                row.set_checked(row.key in self._saved_keys)
+                row.check.blockSignals(False)
+                row.highlight(row.current)
+        self._settings.discard_changes()
+        self._mark_pending()
 
     def _clear_pending(self):
         self._saved_keys = self._selected_keys()
@@ -1831,7 +1901,9 @@ class MainWindow(ActiveWindowFrame, QWidget):
             return
         super().keyPressEvent(event)
 
-    def _do_apply(self):
+    def _do_apply(self, *, resume=False):
+        if self._settings and self._paused and not resume:
+            return False
         try:
             if self._settings and not self._ready:
                 raise ValueError("Update DSR first.")
@@ -1852,7 +1924,9 @@ class MainWindow(ActiveWindowFrame, QWidget):
             if edits:
                 panel.mark_saved()
             self._clear_pending()
-            self.set_status(f"Saved · {len(selected)} profiles active" if selected else "Saved · No aircraft active", GREEN)
+            count = len(selected)
+            active = f"{count} profile{'s' if count != 1 else ''}" if count else "No aircraft"
+            self.set_status(f"Saved · {active} active", GREEN)
             return True
         except Exception as e:
             self._err("Save & Apply failed", str(e))
@@ -1866,19 +1940,25 @@ class MainWindow(ActiveWindowFrame, QWidget):
             self._notify("Export.lua changed. Check DSR status and try again.", "#e1bc73")
             return
         if previous == "active":
+            if self._settings._dirty or self._selected_keys() != self._saved_keys:
+                if not self._ask("Deactivate DSR", "Discard unsaved changes and pause DSR? "
+                                 "Your last active aircraft selection will be kept."):
+                    return
             self._deactivate()
         elif previous == "inactive" and self._ready and self._selected_keys():
             if self._settings._dirty or self._selected_keys() != self._saved_keys:
                 if not self._ask("Activate DSR", "Save pending changes and activate the selected aircraft?"):
                     return
-            self._do_apply()
+            self._do_apply(resume=True)
 
     def _deactivate(self):
         try:
-            # Pause only the export hook. Keep saved choices and pending edits separate.
-            update_export(self.scripts_dir, set())
+            update_export(self.scripts_dir, set(), pause=True)
+            config = load_config(self.scripts_dir)
+            self._saved_keys = set(config["selected"]).intersection(PROFILE_KEYS)
+            self._paused = config.get("paused") is True
             self._read_activation()
-            self._notify("DSR deactivated. Aircraft selection kept.")
+            self._discard()
         except Exception as e:
             self._read_activation()
             self._err("Deactivate failed", str(e))
@@ -1909,6 +1989,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
     # ── Export / Import / Defaults ────────────────────────────────────────────
 
     def _do_reset_settings(self):
+        if self._settings and self._paused:
+            return
         available = set(PROFILE_KEYS)
 
         dlg = QDialog(self)
@@ -1918,14 +2000,14 @@ class MainWindow(ActiveWindowFrame, QWidget):
         theme = self.theme
         dlg.setStyleSheet(f"""
             QDialog {{background:{theme.surface}; border:1px solid {theme.accent};}}
-            QLabel, QCheckBox {{color:{theme.text}; font:16px 'Segoe UI'; background:transparent;}}
-            QLabel#heading {{color:{theme.accent}; font:bold 18px 'Segoe UI';}}
+            QLabel, QCheckBox {{color:{theme.text}; font:16px '{theme.family}'; background:transparent;}}
+            QLabel#heading {{color:{theme.accent}; font:bold 18px '{theme.family}';}}
             QCheckBox {{spacing:8px; padding:3px;}}
             QCheckBox::indicator {{width:16px; height:16px; border:2px solid {theme.secondary};
                 border-radius:3px; background:{theme.field};}}
             QCheckBox::indicator:checked {{background:{theme.accent}; border-color:{theme.accent};}}
             QPushButton {{background:{theme.field}; color:{theme.text}; border:1px solid {theme.line};
-                border-radius:6px; padding:8px 14px; font:16px 'Segoe UI';}}
+                border-radius:6px; padding:8px 14px; font:16px '{theme.family}';}}
             QPushButton:hover, QPushButton:focus {{border-color:{theme.accent};}}
             QPushButton#reset {{background:{theme.accent}; color:{theme.on_accent}; font-weight:bold;}}
         """)
@@ -2047,6 +2129,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
             self.set_status(f"Export error: {e}", color=HL)
 
     def _do_import_settings(self):
+        if self._settings and self._paused:
+            return
         chosen = QFileDialog.getExistingDirectory(
             self, "Select backup folder to import settings from")
         if not chosen:
