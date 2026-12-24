@@ -109,10 +109,12 @@ def widget_theme(widget):
 class ThemeCombo(QComboBox):
     """Keep the arrow legible on both light and dark surfaces."""
 
+    text_inset = 9
+
     def set_theme(self, theme):
         self.setStyleSheet(f"""
             QComboBox {{ background:{theme.field}; border:1px solid {theme.line};
-                border-radius:6px; padding:0 6px 0 9px; color:{theme.text}; font:14px '{theme.family}'; }}
+                border-radius:6px; padding:0 6px 0 {self.text_inset}px; color:{theme.text}; font:14px '{theme.family}'; }}
             QComboBox:hover, QComboBox:focus {{ border-color:{theme.accent}; }}
             QComboBox::drop-down {{ border:none; width:22px; }}
             QComboBox::down-arrow {{ image:none; }}
@@ -1415,8 +1417,8 @@ class SettingsPanel(QWidget):
         tools.addWidget(self.search, 1)
         self.filter = ThemeCombo()
         self.filter.setAccessibleName("Filter controls")
-        self.filter.addItems(["All controls", "Switches", "Knobs", "Enabled", "Disabled", "Locked"])
-        self.filter.setFixedSize(125 if compact else 150, 38)
+        self.filter.addItems(["All Controls (A-Z)", "Switches", "Knobs", "Enabled", "Disabled", "Locked"])
+        self.filter.setFixedHeight(38)
         tools.addWidget(self.filter)
         header.addLayout(tools)
         root.addWidget(self.editor_header)
@@ -1495,6 +1497,8 @@ class SettingsPanel(QWidget):
         """ if theme.deck else ""))
         self.search.set_theme(theme)
         self.filter.set_theme(theme)
+        self.filter.ensurePolished()
+        self.filter.setFixedWidth(max(150, self.filter.fontMetrics().horizontalAdvance(self.filter.itemText(0)) + 42))
         self.scroll.setStyleSheet(scroll_area_style(theme.background, theme.scroll_thumb))
         self.titles.set_theme(theme, 16 if self.compact else 20 if theme.deck else 22)
         self.subtitle.setStyleSheet(f"color:{theme.secondary}; font:18px '{theme.family}'; "
@@ -1566,8 +1570,13 @@ class SettingsPanel(QWidget):
         layout.setContentsMargins(margin, 0, margin - 8, 18)
         layout.setSpacing(5)
         cards = []
+        display_order = []
         if data:
-            for ctrl in data["controls"]:
+            # Sort the view only. Profile order determines Lua command order.
+            controls = data["controls"]
+            display_order = sorted(range(len(controls)), key=lambda i: controls[i]["label"].casefold())
+            for i in display_order:
+                ctrl = controls[i]
                 card = ControlCard(ctrl, self._mark_pending, locked=is_locked(data["aircraft"], ctrl),
                                    compact=self.compact, parent=inner)
                 card.group = control_group(ctrl["label"])
@@ -1585,6 +1594,7 @@ class SettingsPanel(QWidget):
         layout.addWidget(self.empty)
         layout.addStretch()
         self._cards, self._key, self._meta = cards, key, data
+        self._display_order = display_order
         self._baseline = copy.deepcopy(data)
         self._dirty = False
         self._group = ""
@@ -1608,11 +1618,12 @@ class SettingsPanel(QWidget):
     def apply_filter(self, *args, reset=True):
         text = search_key(self.search.text())
         mode = self.filter.currentText()
+        show_all = self.filter.currentIndex() == 0
         visible = 0
         for card in self._cards:
             knob = card._ctrl["type"] == "continuous"
             enabled = card._ctrl.get("enabled", True) and not card.locked
-            match = (mode == "All controls" or
+            match = (show_all or
                      mode == "Knobs" and knob or mode == "Switches" and not knob or
                      mode == "Locked" and card.locked or
                      mode == "Enabled" and enabled or
@@ -1647,8 +1658,9 @@ class SettingsPanel(QWidget):
         inner = self.scroll.widget()
         bar = self.scroll.verticalScrollBar()
         offset = bar.value()
-        for i, saved in enumerate(self._baseline["controls"]):
-            old = self._cards[i]
+        for row, i in enumerate(self._display_order):
+            saved = self._baseline["controls"][i]
+            old = self._cards[row]
             if old._ctrl == saved:
                 continue
             ctrl = self._meta["controls"][i] = copy.deepcopy(saved)
@@ -1659,7 +1671,7 @@ class SettingsPanel(QWidget):
             inner.layout().replaceWidget(old, card)
             old.hide()
             old.deleteLater()
-            self._cards[i] = card
+            self._cards[row] = card
         self._dirty = False
         self.apply_filter(reset=False)
         bar.setValue(offset)

@@ -58,10 +58,12 @@ class StartupTests(unittest.TestCase):
         self.assertTrue(self.run_notice(proceed))
         self.assertEqual(states, [False, True, False, True])
         self.assertTrue((self.folder / "DSR" / "notice.ini").is_file())
-        with patch.object(gui, "StartupNotice", side_effect=AssertionError):
-            self.assertTrue(gui.acknowledge_notice())
+        self.assertTrue(gui.notice_is_current())
         with patch.object(gui, "NOTICE_REVISION", "next"):
-            self.assertFalse(self.run_notice(lambda d: d.reject()))
+            self.assertFalse(gui.notice_is_current())
+            with patch.object(gui, "acknowledge_notice", return_value=False), \
+                    patch.object(gui, "find_dcs_scripts_dirs", side_effect=AssertionError):
+                self.assertIsNone(gui.open_main_window())
 
     def test_license_is_local_read_only_and_does_not_check_box(self):
         dialog = gui.StartupNotice()

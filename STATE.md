@@ -10,10 +10,15 @@ Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit
 
 ## Development status
 
-The latest stable version is **3.0.1**. The published preview is **3.1.0-beta.4**.
-The workspace contains **3.1.0-beta.5** with 1,987 controls.
-The 222 additions across 29 profiles include 60 opt-in controls. StartupNotice runs before MainWindow
-and DCS discovery. Only Continue after acknowledgement records NOTICE_REVISION
+The latest stable version is **3.0.1**. The published GitHub preview is
+**3.1.0-beta.6** with 1,987 controls. The maintainer has deferred distribution
+through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
+when preparing the next release.
+The 222 additions across 29 profiles include 60 opt-in controls. A new or
+revised notice appears before DCS discovery. Install requires fresh acceptance
+unless the user already accepted at startup in the same session. Normal
+launches and updates reuse the stored acknowledgement. Only Continue after
+acknowledgement records NOTICE_REVISION
 in the user's local DSR/notice.ini, outside the DCS tree. Keep the disclaimer
 in README, release notes and the ED User Files draft in sync.
 The release workflow checks the tag against version.txt before building.
@@ -53,9 +58,11 @@ with the selection and Export.lua. Changing aircraft saves only the profile
 when requested. Discard restores both pending selections and profile edits
 in memory. Deactivate removes the hook and records the active aircraft and
 paused flag in gui_config.json together. Activate restores editing and the
-hook. Fresh installs start with Flight Deck, no checked aircraft and no
-paused flag. Each theme specifies a Windows font. The theme and optional
-control groups use local appearance preferences. Groups are display filters.
+hook. Fresh installs start with Flight Deck, Groups
+closed, no checked aircraft and no paused flag. Reopening or updating
+preserves the user's Groups choice. Each theme specifies a Windows font.
+Groups and alphabetical sorting affect only the display. Preserve the original
+profile order when saving, discarding edits or generating Lua.
 The workspace caps its size at 1210 × 828 logical pixels. Leave native
 monitor scaling enabled so the UI stays sharp across displays.
 

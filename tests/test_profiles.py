@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from lupa.lua51 import LuaRuntime
-from PyQt5.QtWidgets import QStyle, QStyleOptionSlider, QLabel, QToolTip
+from PyQt5.QtWidgets import QStyle, QStyleOptionComboBox, QStyleOptionSlider, QLabel, QToolTip
 from PyQt5.QtCore import QEvent, QPoint, QRect, Qt
 from PyQt5.QtGui import QMouseEvent, QPalette
 from PyQt5.QtTest import QTest
@@ -1034,6 +1034,21 @@ class Installer(unittest.TestCase):
         self.assertEqual(d._meta, saved)
         self.assertEqual(d.filter.currentText(), "Knobs")
 
+    def test_discard_respects_alphabetical_display_order(self):
+        w, _ = self.workspace(["fa18c"])
+        d = w._settings
+        original = copy.deepcopy(d._meta)
+        row = next(i for i, card in enumerate(d._cards)
+                   if card._ctrl["id"] != original["controls"][i]["id"] and not card.locked)
+        d._cards[row].ensure_editor()
+        d._cards[row].chk.click()
+        self.assertEqual(d.change_count(), 1)
+        d.discard_changes()
+        self.assertEqual(d._meta, original)
+        controls = sorted(d._meta["controls"], key=lambda c: c["label"].casefold())
+        for card, ctrl in zip(d._cards, controls):
+            self.assertIs(card._ctrl, ctrl)
+
     def test_groups_cover_all_profiles_and_preserve_selection(self):
         w, scripts = self.workspace()
         d = w._settings
@@ -1041,7 +1056,10 @@ class Installer(unittest.TestCase):
         d.groups_toggle.setChecked(True)
         for key in KEYS:
             w._choose_aircraft(key)
-            expected = [c["id"] for c in profile(key)["controls"]]
+            controls = profile(key)["controls"]
+            self.assertEqual(d.filter.currentText(), "All Controls (A-Z)")
+            expected = [c["id"] for c in sorted(controls, key=lambda c: c["label"].casefold())]
+            self.assertEqual([c["id"] for c in d._meta["controls"]], [c["id"] for c in controls])
             self.assertEqual([c._ctrl["id"] for c in d._cards if not c.isHidden()], expected)
             seen = []
             for name, button in d.groups.buttons.items():
@@ -1166,6 +1184,10 @@ class Installer(unittest.TestCase):
             w.theme_picker.setCurrentText(name)
             self.app.processEvents()
             self.assertEqual(w.theme_picker.itemData(i, Qt.FontRole).family(), theme.family)
+            opt = QStyleOptionComboBox()
+            d.filter.initStyleOption(opt)
+            field = d.filter.style().subControlRect(QStyle.CC_ComboBox, opt, QStyle.SC_ComboBoxEditField, d.filter)
+            self.assertGreaterEqual(field.width(), d.filter.fontMetrics().horizontalAdvance(d.filter.itemText(0)), name)
             for widget in (w._rows[0].lbl, w.aircraft_caption, w._header.power_button,
                            w._btn_apply, d.search, d.title, d.groups.heading.title,
                            d._cards[0].findChild(QLabel, "controlName")):
@@ -1210,8 +1232,52 @@ class Installer(unittest.TestCase):
         self.assertEqual(w._settings._meta["aircraft"], "C-130J-30")
         self.assertIn('CR.register("C-130J-30"', generate_lua(w._settings._meta))
 
+    def test_notice_once_on_first_run_and_again_on_reinstall(self):
+        scripts = Path(os.environ["USERPROFILE"]) / "Scripts"
+        scripts.mkdir()
+        with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]), \
+                patch.object(gui.MainWindow, "_info"), \
+                patch.object(gui.MainWindow, "_err", side_effect=AssertionError):
+            dialog = gui.StartupNotice()
+            gui.QTimer.singleShot(0, lambda: (dialog.confirm.click(), dialog.proceed.click()))
+            with patch.object(gui, "StartupNotice", return_value=dialog) as notice:
+                first = gui.open_main_window()
+                self.addCleanup(first.hide)
+                first._do_install()
+                notice.assert_called_once()
+            first.close()
+            with patch.object(gui, "StartupNotice", side_effect=AssertionError):
+                normal = gui.open_main_window()
+                self.addCleanup(normal.hide)
+                normal._do_update()
+                normal._do_uninstall()
+                fresh = gui.open_main_window()
+                self.addCleanup(fresh.hide)
+            self.assertIsNone(fresh._settings)
+            cancel = gui.StartupNotice(fresh)
+            leave = next(b for b in cancel.findChildren(gui.QPushButton) if b.text() == "Cancel")
+            gui.QTimer.singleShot(0, leave.click)
+            with patch.object(gui, "StartupNotice", return_value=cancel), patch.object(gui, "copy_lua_files") as write:
+                fresh._do_install()
+                write.assert_not_called()
+            self.assertFalse(gui.is_installed(scripts))
+            accept = gui.StartupNotice(fresh)
+            self.assertFalse(accept.confirm.isChecked())
+            gui.QTimer.singleShot(0, lambda: (accept.confirm.click(), accept.proceed.click()))
+            with patch.object(gui, "StartupNotice", return_value=accept):
+                fresh._do_install()
+            self.assertTrue(gui.is_installed(scripts))
+
     def test_first_paint_on_reopen_update_and_reinstall(self):
+        desktop = patch.object(gui.QApplication.desktop(), "availableGeometry",
+                               return_value=QRect(0, 0, 2560, 1440))
+        desktop.start()
+        self.addCleanup(desktop.stop)
         w, scripts = self.workspace(["fa18c"])
+        self.assertFalse(w._settings.groups_toggle.isChecked())
+        self.assertFalse(w._settings.groups.isVisible())
+        w._settings.groups_toggle.click()
+        self.assertTrue(w._settings.groups.isVisible())
         w.theme_picker.setCurrentText("Mint")
         w.hide()
 
@@ -1246,18 +1312,44 @@ class Installer(unittest.TestCase):
 
         reopened = open_window()
         check_palette(reopened, "Mint")
+        self.assertTrue(reopened._settings.groups.isVisible())
         reopened._do_update()
         check_palette(reopened, "Mint")
+        self.assertTrue(reopened._settings.groups.isVisible())
         with patch.object(reopened, "_info"), patch.object(reopened, "_err") as error:
             reopened._do_uninstall()
             error.assert_not_called()
         installer = open_window()
         self.assertIsNone(installer._settings)
-        installer._do_install()
+        with patch.object(gui, "acknowledge_notice", return_value=True):
+            installer._do_install()
         self.assertFalse(installer._selected_keys())
         check_palette(installer, "Flight Deck")
+        self.assertFalse(installer._settings.groups.isVisible())
         installer.hide()
-        check_palette(open_window(), "Flight Deck")
+        fresh = open_window()
+        check_palette(fresh, "Flight Deck")
+        self.assertFalse(fresh._settings.groups_toggle.isChecked())
+        self.assertFalse(fresh._settings.groups.isVisible())
+
+    def test_theme_swatches_keep_accent_in_menu_and_field(self):
+        w, _ = self.workspace()
+        picker = w.theme_picker
+        menu = picker.menu
+        for i, (name, theme) in enumerate(gui.THEMES.items()):
+            picker.setCurrentIndex(i)
+            picker.showPopup()
+            self.app.processEvents()
+            index = picker.model().index(i, 0)
+            rect = menu.visualRect(index)
+            self.assertEqual(menu.currentIndex(), index)
+            for widget, x, y in ((menu.viewport(), rect.left() + 14, rect.center().y()),
+                                 (picker, 18, picker.height() // 2)):
+                image = widget.grab().toImage()
+                scale = image.devicePixelRatioF()
+                color = image.pixelColor(round(x * scale), round(y * scale))
+                self.assertEqual(color.name(), theme.accent, name)
+            picker.hidePopup()
 
     def test_inline_theme_menu_and_notifications(self):
         w, _ = self.workspace()
@@ -1551,7 +1643,7 @@ class Installer(unittest.TestCase):
             export = scripts / "Export.lua"
             export.write_text("-- existing hook\n", encoding="utf8")
             with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
-                w = gui.MainWindow()
+                w = gui.MainWindow(notice_accepted_now=True)
             self.assertEqual(Path(w.scripts_dir), scripts)
             w._err = lambda *args: self.fail(str(args))
             w._ask = lambda *args: True

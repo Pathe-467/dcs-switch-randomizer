@@ -1,8 +1,8 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.5 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.6 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.5.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+[What's new in this beta](release-notes/v3.1.0-beta.6.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -10,7 +10,9 @@ in a position you didn't expect. DSR lets you decide which controls can
 change and how often.
 
 There are **44 selectable profiles** covering **62 DCS unit names**.
-Beta 4 lets you pause and resume DSR without reselecting aircraft.
+Use **All Controls (A-Z)** to browse an aircraft alphabetically or open
+**Groups** to focus on one system. You can pause and resume DSR without
+reselecting aircraft.
 Beta 3 added 222 controls across 29 profiles, bringing the total to 1,987.
 Of these additions, 162 are enabled within their profiles and 60 are optional.
 To try the C-130J pull switches or F-100D breakers, choose the **Disabled**
@@ -47,14 +49,17 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.5.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0-beta.6.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows
-   account in `%LOCALAPPDATA%\DSR\notice.ini`. Select your DCS **Saved Games**
+   account in `%LOCALAPPDATA%\DSR\notice.ini`. Normal launches and updates
+   reuse the acknowledgement unless the notice changes. Select your DCS **Saved Games**
    installation. If prompted to browse, choose its `Scripts` folder.
    Never select the game's installation folder.
-3. Choose **Install**. For an older installation, **Export** your settings
+3. Choose **Install**. A reinstall asks for confirmation before writing files
+   unless you just accepted the notice at startup. **Cancel** returns to the
+   installer. For an older installation, **Export** your settings
    first, then choose **Update**.
 4. A fresh installation starts with all aircraft unchecked. Check an aircraft
    to open its controls. Click **Save & Apply** to update the active list in
@@ -74,14 +79,17 @@ profile on the right. You can also tab to the row and press **Enter** or
 **Space**. The highlighted row shows the open profile.
 The checkbox on the left controls whether DSR runs for that aircraft.
 
-Click **Groups** to show or hide the middle column. DSR remembers the layout.
+Fresh installs start with **Groups** closed, including after a reinstall.
+Click **Groups** to show or hide the middle column. DSR remembers your
+choice when you reopen or update the app.
 Choose a group such as **Lighting** to narrow the list. Counts beside group
 names show totals before search and filtering. Groups are inferred from
 control names and can vary by aircraft. Try **All groups** if you cannot
 find a control. Hiding the column clears the group filter.
 
-Use **Find a switch or knob** to search names and positions. The **All controls**
-menu filters by control type, enabled state or lock status. Filtering preserves
+Use **Find a switch or knob** to search names and positions. **All Controls (A-Z)**
+lists controls alphabetically without changing the order of cockpit commands.
+The menu filters by control type, enabled state or lock status. Filtering preserves
 hidden edits and aircraft selections. Click a control name or its checkbox to
 include it or leave it alone. Hover over the name to see the device, command,
 argument where known and the available inputs.

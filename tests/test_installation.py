@@ -39,6 +39,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(self.home / "Scripts", Path(self.w.scripts_dir))
 
     def install(self):
+        self.w._notice_accepted_now = True
         gui.MainWindow._do_install(self.w)
         self.w._err.assert_not_called()
         self.assertTrue((self.root / "core.lua").exists())

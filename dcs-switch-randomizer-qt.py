@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.5
+# dcs-switch-randomizer-qt.py v3.1.0-beta.6
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -17,7 +17,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QFrame, QSizePolicy,
     QFileDialog, QMessageBox, QAbstractButton,
     QDialog, QGridLayout, QCheckBox, QScrollArea, QProxyStyle, QStyle, QStyleOptionButton,
-    QPlainTextEdit, QListView
+    QPlainTextEdit, QListView, QStyledItemDelegate
 )
 from PyQt5.QtCore import Qt, QEvent, QPoint, QPointF, QRectF, QSize, QSettings, QStandardPaths, QTimer
 from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPixmap, QIcon, QPainterPath, QPen
@@ -31,7 +31,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.5"
+APP_VERSION_FALLBACK = "3.1.0-beta.6"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
@@ -680,8 +680,8 @@ def preferred_theme(settings):
 
 
 class StartupNotice(QDialog):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent=None):
+        super().__init__(parent)
         self.setWindowTitle("Before you continue")
         self.setWindowFlags(Qt.Dialog | Qt.FramelessWindowHint)
         self.setObjectName("notice")
@@ -735,7 +735,7 @@ class StartupNotice(QDialog):
         view.clicked.connect(self.view_license)
         row.addWidget(view)
         row.addStretch()
-        leave = QPushButton("Exit")
+        leave = QPushButton("Cancel" if parent is not None else "Exit")
         leave.clicked.connect(self.reject)
         row.addWidget(leave)
         self.proceed = QPushButton("Continue")
@@ -777,15 +777,21 @@ class StartupNotice(QDialog):
         reader.deleteLater()
 
 
-def acknowledge_notice():
-    # Keep this per user, independent of DCS installs and profile exports.
+def notice_settings():
     base = QStandardPaths.writableLocation(QStandardPaths.GenericDataLocation)
-    settings = QSettings(str(Path(base) / "DSR" / "notice.ini"), QSettings.IniFormat) if base else None
-    if settings is not None and settings.value("acknowledged") == NOTICE_REVISION:
-        return True
-    notice = StartupNotice()
+    return QSettings(str(Path(base) / "DSR" / "notice.ini"), QSettings.IniFormat) if base else None
+
+
+def notice_is_current():
+    settings = notice_settings()
+    return settings is not None and settings.value("acknowledged") == NOTICE_REVISION
+
+
+def acknowledge_notice(parent=None):
+    notice = StartupNotice(parent)
     if notice.exec_() != QDialog.Accepted or not notice.confirm.isChecked():
         return False
+    settings = notice_settings()
     if settings is not None:
         settings.setValue("acknowledged", NOTICE_REVISION)
         settings.sync()
@@ -1133,8 +1139,28 @@ class WorkspaceHeader(DragBar):
             button.update()
 
 
+def draw_theme_swatch(painter, center, theme):
+    """Paint directly at the target display scale, preserving the actual theme colors."""
+    painter.save()
+    painter.setRenderHint(QPainter.Antialiasing)
+    painter.setPen(Qt.NoPen)
+    for radius, color in ((7.25, theme.secondary), (6.25, theme.background), (4.5, theme.accent)):
+        painter.setBrush(QColor(color))
+        painter.drawEllipse(center, radius, radius)
+    painter.restore()
+
+
+class ThemeDelegate(QStyledItemDelegate):
+    def paint(self, painter, option, index):
+        super().paint(painter, option, index)
+        center = QPointF(option.rect.left() + 14, QRectF(option.rect).center().y())
+        draw_theme_swatch(painter, center, THEMES[index.data()])
+
+
 class ThemePicker(ThemeCombo):
     """Show a child view over the sidebar without creating a native popup."""
+
+    text_inset = 29
 
     def __init__(self, workspace):
         super().__init__()
@@ -1142,19 +1168,25 @@ class ThemePicker(ThemeCombo):
         self.menu.hide()
         self.menu.setAccessibleName("Color themes")
         self.menu.setModel(self.model())
-        self.menu.setIconSize(QSize(16, 16))
+        self.menu.setItemDelegate(ThemeDelegate(self.menu))
         self.menu.setCursor(Qt.PointingHandCursor)
         self.menu.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.menu.setVerticalScrollMode(QListView.ScrollPerPixel)
         self.menu.clicked.connect(self._choose)
         self.menu.activated.connect(self._choose)
 
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        theme = THEMES.get(self.currentText())
+        if theme is not None:
+            draw_theme_swatch(QPainter(self), QPointF(18, self.height() / 2), theme)
+
     def set_theme(self, theme):
         super().set_theme(theme)
         self.menu.setStyleSheet(f"""
             QListView {{background:{theme.field}; color:{theme.text}; border:1px solid {theme.line};
                         outline:none; padding:4px; font:14px '{theme.family}';}}
-            QListView::item {{height:29px; padding:0 6px; border-radius:4px;}}
+            QListView::item {{height:29px; padding:0 6px 0 25px; border-radius:4px;}}
             QListView::item:hover {{background:{theme.track};}}
             QListView::item:selected {{background:{theme.selected}; color:{theme.accent};}}
         """)
@@ -1216,26 +1248,11 @@ class ApplyButton(QPushButton):
             p.drawRoundedRect(QRectF(self.rect()).adjusted(3, 3, -3, -3), 5, 5)
 
 
-def theme_swatch(theme):
-    pixmap = QPixmap(48, 48)
-    pixmap.fill(Qt.transparent)
-    p = QPainter(pixmap)
-    p.setRenderHint(QPainter.Antialiasing)
-    p.setPen(QPen(QColor(theme.secondary), 2))
-    p.setBrush(QColor(theme.background))
-    p.drawEllipse(3, 3, 42, 42)
-    p.setPen(Qt.NoPen)
-    p.setBrush(QColor(theme.accent))
-    p.drawEllipse(11, 11, 26, 26)
-    p.end()
-    pixmap.setDevicePixelRatio(3)
-    return QIcon(pixmap)
-
-
 # ── Main window ───────────────────────────────────────────────────────────────
 class MainWindow(ActiveWindowFrame, QWidget):
-    def __init__(self):
+    def __init__(self, *, notice_accepted_now=False):
         super().__init__()
+        self._notice_accepted_now = notice_accepted_now
         self.setWindowTitle(APP_TITLE)
         self._preferences = appearance_preferences()
         self.theme = preferred_theme(self._preferences)
@@ -1516,11 +1533,16 @@ class MainWindow(ActiveWindowFrame, QWidget):
     def _do_install(self):
         scripts = self.scripts_dir
         try:
+            # Only an acceptance in this session covers a fresh installation.
+            if not self._notice_accepted_now and not acknowledge_notice(self):
+                return
+            self._notice_accepted_now = False
             copy_lua_files(scripts, install=True)
-            # Fresh installs use the default. Updates retain the saved theme.
+            # A fresh install resets the layout. Updates leave preferences intact.
             self.theme = THEMES[DEFAULT_THEME]
             if self._preferences is not None:
                 self._preferences.remove("theme")
+                self._preferences.remove("groups")
                 self._preferences.sync()
             self._show_main_screen()
             self.set_status("Choose aircraft, then click Save & Apply.", GREEN)
@@ -1634,11 +1656,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._divider = column_divider()
         columns.addWidget(self._divider)
         self._settings = SettingsPanel(None, self.scripts_dir, width < 1134, theme=self.theme)
-        groups = width >= WorkspaceHeader.SINGLE_ROW_WIDTH
-        if self._preferences:
-            groups = self._preferences.value("groups", groups, type=bool)
-        self._settings.groups_toggle.setChecked(groups)
         if self._preferences is not None:
+            self._settings.groups_toggle.setChecked(self._preferences.value("groups", False, type=bool))
             self._settings.groups_toggle.toggled.connect(self._save_layout)
         columns.addWidget(self._settings, 1)
         self._settings.changed.connect(self._mark_pending)
@@ -1680,9 +1699,8 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.theme_picker.setAccessibleName("Color theme")
         self.theme_picker.setToolTip("Color theme")
         self.theme_picker.setCursor(Qt.PointingHandCursor)
-        self.theme_picker.setIconSize(QSize(16, 16))
         for name, theme in THEMES.items():
-            self.theme_picker.addItem(theme_swatch(theme), name)
+            self.theme_picker.addItem(name)
             index = self.theme_picker.count() - 1
             sample = QFont(theme.family)
             sample.setPixelSize(14)
@@ -2165,6 +2183,14 @@ class MainWindow(ActiveWindowFrame, QWidget):
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
+def open_main_window():
+    # A new or revised notice must be accepted before discovering DCS folders.
+    show_notice = not notice_is_current()
+    if show_notice and not acknowledge_notice():
+        return None
+    return MainWindow(notice_accepted_now=show_notice)
+
+
 if __name__ == "__main__":
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
@@ -2173,8 +2199,8 @@ if __name__ == "__main__":
     icon_path = os.path.join(THIS_DIR, "DSR", "dsricon.png")
     if os.path.isfile(icon_path):
         app.setWindowIcon(QIcon(icon_path))
-    if not acknowledge_notice():
+    win = open_main_window()
+    if win is None:
         sys.exit(0)
-    win = MainWindow()
     win.show()
     sys.exit(app.exec_())
