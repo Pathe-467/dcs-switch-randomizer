@@ -4,7 +4,7 @@
 
 **THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.**
 
-Created by Onur Karabiber · [Contact the maintainer on GitHub Issues](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
+Created by Onur Karabiber · <dcsswitchrandomizer@gmail.com> · [Report a bug](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
 
 [What's new in this beta](release-notes/v3.1.0-beta.6.md) · [Download Windows releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
 

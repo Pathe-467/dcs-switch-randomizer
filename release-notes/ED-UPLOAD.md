@@ -38,7 +38,7 @@ DCS Switch Randomizer (DSR)
 
 THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.
 Created by Onur Karabiber
-Contact and support via https://github.com/Pathe-467/dcs-switch-randomizer/issues
+Contact the developer at dcsswitchrandomizer@gmail.com
 
 Start with a cockpit you need to check. For example, give the Hornet Anti Skid switch a chance of being OFF while keeping the AMPCD brightness input at 65% on every cold start.
 
@@ -86,7 +86,7 @@ DCS Switch Randomizer, DSR, cold start, cockpit, checklist, switches, knobs, ran
 
 ## ED kuralları için yükleme öncesi kontrol
 
-- [ED'nin yükleme kuralları](https://forum.dcs.world/forum/184-utilityprogram-mods-for-dcs-world/) ve [EULA 4.1](https://www.digitalcombatsimulator.com/en/support/license/) kapsamında bağımsız uygulama, Lua ve profil verileri için ED'nin görüşünü kontrol et. İletişim adresini yalnızca doğrulandıktan sonra ekle.
+- [ED'nin yükleme kuralları](https://forum.dcs.world/forum/184-utilityprogram-mods-for-dcs-world/) ve [EULA 4.1](https://www.digitalcombatsimulator.com/en/support/license/) kapsamında bağımsız uygulama, Lua ve profil verileri için ED'nin görüşünü kontrol et.
 - Yeni sürümün açılış ekranını ve arayüzünü gösteren görselleri kullan. Güncel eğitim videosu hazır olduğunda açıklamaya ekle.
 - 3.2 kapsamında kısıtlı belge, modül kılavuzu veya kokpit kaynak dosyası ekleme.
 - 3.3 ve 3.4 kapsamında özel izinle kullanılan materyaller için izin kanıtını ekle veya önce bir ED Community Manager ile iletişime geç. Özel yazışmaları izinsiz paylaşma.

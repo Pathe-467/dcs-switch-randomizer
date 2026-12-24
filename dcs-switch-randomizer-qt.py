@@ -669,8 +669,9 @@ class TitleBar(DragBar):
 
 NOTICE_REVISION = "1"  # Attribution does not change what users acknowledge.
 ED_NOTICE = "THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA."
-PROJECT_CONTACT = "github.com/Pathe-467/dcs-switch-randomizer/issues"
+PROJECT_CONTACT = "dcsswitchrandomizer@gmail.com"
 CREATOR = "Onur Karabiber"
+CREATOR_LINE = f"{CREATOR}  ·  {PROJECT_CONTACT}"
 
 
 def appearance_preferences():
@@ -726,7 +727,7 @@ class StartupNotice(QDialog):
         independent.setObjectName("independent")
         independent.setWordWrap(True)
         body.addWidget(independent)
-        creator = QLabel(f"{CREATOR}  ·  {PROJECT_CONTACT}")
+        creator = QLabel(CREATOR_LINE)
         creator.setObjectName("creator")
         creator.setWordWrap(True)
         creator.setTextInteractionFlags(Qt.TextSelectableByMouse)
@@ -1388,6 +1389,22 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.set_status(message, color, detail)
         self._notice_timer.start(6500)
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._fit_attribution()
+
+    def _fit_attribution(self):
+        # The footer width is only known after layout. Keep the full contact
+        # in the tooltip when the selected font needs more space.
+        label = self.status_lbl
+        if label.toolTip() != CREATOR_LINE or not label.text().startswith(ED_NOTICE):
+            return
+        for byline in (CREATOR_LINE, CREATOR):
+            label.setText(f"{ED_NOTICE}\n{byline}")
+            if label.heightForWidth(label.width()) <= label.height():
+                return
+        label.setText(ED_NOTICE)
+
     def _action_height(self):
         # Installer captions use 13pt text with a padded border.
         return max(52, round(13 * self.logicalDpiX() / 72) + 32)
@@ -1803,6 +1820,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
                         self.status_lbl.toolTip())
         if remaining >= 0:
             self._notice_timer.start(remaining)
+            self._fit_attribution()
         self._style_activation()
         for row in self._rows:
             row.highlight(row.current)
@@ -2210,7 +2228,7 @@ def open_main_window():
     # Reuse the empty status area on return visits. Never replace a warning,
     # update prompt or pause instructions, or ask for consent again.
     if not show_notice and window._settings and not window.status_lbl.text():
-        window._notify(f"{ED_NOTICE}\n{CREATOR}", MUTED, f"{CREATOR}  ·  {PROJECT_CONTACT}")
+        window._notify(f"{ED_NOTICE}\n{CREATOR_LINE}", MUTED, CREATOR_LINE)
     return window
 
 

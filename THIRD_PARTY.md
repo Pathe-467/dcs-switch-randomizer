@@ -24,7 +24,7 @@ or used with permission. The following files also appear in the source ZIP.
 
 The software license does not grant additional rights to these images or
 project branding. Existing permissions remain in place. For questions about
-reuse, contact the maintainer through the [project](https://github.com/Pathe-467/dcs-switch-randomizer).
+reuse, contact Onur Karabiber at <dcsswitchrandomizer@gmail.com>.
 The software can run without the images. Omit the icon argument when building
 without artwork.
 

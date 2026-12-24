@@ -14,7 +14,8 @@ The latest stable version is **3.0.1**. The published GitHub preview is
 **3.1.0-beta.6** with 1,987 controls. The maintainer has deferred distribution
 through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
 when preparing the next release.
-The working tree adds an ED independence notice and a public project contact.
+The working tree adds an ED independence notice and the project mailbox
+<dcsswitchrandomizer@gmail.com>. Keep GitHub Issues for bug reports.
 The acknowledgement terms are unchanged. The published beta.6 ZIP is unchanged.
 Before submitting to User Files, check the contact requirement and artwork
 evidence with ED. See `release-notes/ED-UPLOAD.md`.
