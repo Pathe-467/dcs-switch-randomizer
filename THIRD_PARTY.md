@@ -13,11 +13,20 @@ editable profile data, build scripts, tools and tests. Extract it into a
 separate directory and follow the README. The outer DSR directory also
 contains the shipped human-readable Lua and JSON files.
 
-The DSR logo, application icon, banners and cockpit backgrounds are separate
-artwork distributed by the author. The software license does not grant
-additional rights to those images or project branding. Existing permissions
-remain in place. The software can run without the images. The icon argument
-can be omitted when rebuilding with replacement artwork.
+The maintainer confirms that the artwork distributed with DSR is original
+or used with permission. The following files also appear in the source ZIP.
+
+| Artwork | Files in `DSR/` | Use |
+| --- | --- | --- |
+| DSR wordmark | `dsrlogo1.png`, `dsrbanner4.png` | Application header and project branding |
+| DSR icon | `dsricon.png`, `dsricon.ico` | Window and Windows executable |
+| Cockpit panels | `left-side-bg.png`, `right-side-bg.png` | Interface backgrounds |
+
+The software license does not grant additional rights to these images or
+project branding. Existing permissions remain in place. For questions about
+reuse, contact the maintainer through the [project](https://github.com/Pathe-467/dcs-switch-randomizer).
+The software can run without the images. Omit the icon argument when building
+without artwork.
 
 ## Third-party components
 

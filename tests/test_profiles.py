@@ -1249,6 +1249,13 @@ class Installer(unittest.TestCase):
             with patch.object(gui, "StartupNotice", side_effect=AssertionError):
                 normal = gui.open_main_window()
                 self.addCleanup(normal.hide)
+                self.assertIn(gui.ED_NOTICE, normal.status_lbl.text())
+                self.assertIn(gui.PROJECT_CONTACT, normal.status_lbl.toolTip())
+                self.assertTrue(normal._notice_timer.isActive())
+                normal._rows[0].check.click()
+                self.assertEqual(normal.status_lbl.text(), "1 unsaved change")
+                self.assertFalse(normal._notice_timer.isActive())
+                normal._rows[0].check.click()
                 normal._do_update()
                 normal._do_uninstall()
                 fresh = gui.open_main_window()

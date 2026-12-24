@@ -667,7 +667,10 @@ class TitleBar(DragBar):
         lay.addWidget(cls_btn)
 
 
-NOTICE_REVISION = "1"  # Change only when the substance of the notice changes.
+NOTICE_REVISION = "1"  # Attribution does not change what users acknowledge.
+ED_NOTICE = "THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA."
+PROJECT_CONTACT = "github.com/Pathe-467/dcs-switch-randomizer/issues"
+CREATOR = "Onur Karabiber"
 
 
 def appearance_preferences():
@@ -693,6 +696,8 @@ class StartupNotice(QDialog):
             QLabel#appname {{color:{theme.secondary};}}
             QLabel#noticeHeading {{font-size:24px; color:{theme.accent}; font-weight:bold;}}
             QLabel#noticeText, QCheckBox {{font-size:16px; color:{theme.text};}}
+            QLabel#independent {{font-size:15px; font-weight:bold; color:{theme.text};}}
+            QLabel#creator {{font-size:14px; color:{theme.secondary};}}
             QCheckBox {{spacing:10px;}}
             QCheckBox::indicator {{width:18px; height:18px;}}
             QPushButton {{padding:9px 17px; font-size:16px; border-radius:6px;
@@ -704,7 +709,7 @@ class StartupNotice(QDialog):
             QPushButton#proceed:disabled {{background:{theme.track}; color:{theme.secondary};}}
         """)
         screen = QApplication.desktop().availableGeometry()
-        self.setFixedWidth(min(610, screen.width()))
+        self.setFixedWidth(min(660, screen.width()))
         root = QVBoxLayout(self)
         root.setContentsMargins(1, 1, 1, 1)
         root.setSpacing(0)
@@ -712,11 +717,20 @@ class StartupNotice(QDialog):
         root.addWidget(self._title_bar)
         body = QVBoxLayout()
         body.setContentsMargins(24, 20, 24, 22)
-        body.setSpacing(16)
+        body.setSpacing(12)
         root.addLayout(body)
         heading = QLabel("Before you continue")
         heading.setObjectName("noticeHeading")
         body.addWidget(heading)
+        independent = QLabel(ED_NOTICE)
+        independent.setObjectName("independent")
+        independent.setWordWrap(True)
+        body.addWidget(independent)
+        creator = QLabel(f"{CREATOR}  ·  {PROJECT_CONTACT}")
+        creator.setObjectName("creator")
+        creator.setWordWrap(True)
+        creator.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        body.addWidget(creator)
         for text in (
             "DCS Switch Randomizer is a free community utility provided without warranty.",
             "DSR changes files in your DCS Saved Games Scripts folder, including Export.lua. "
@@ -747,6 +761,10 @@ class StartupNotice(QDialog):
         for button in (view, leave, self.proceed):
             button.setAutoDefault(False)
             button.setCursor(Qt.PointingHandCursor)
+        # Qt otherwise caps the initial height at two thirds of a small
+        # display, clipping wrapped text in the longer Windows fonts.
+        self.ensurePolished()
+        self.setMinimumHeight(root.totalHeightForWidth(self.width()))
         self.confirm.setFocus()
 
     def view_license(self):
@@ -2188,7 +2206,12 @@ def open_main_window():
     show_notice = not notice_is_current()
     if show_notice and not acknowledge_notice():
         return None
-    return MainWindow(notice_accepted_now=show_notice)
+    window = MainWindow(notice_accepted_now=show_notice)
+    # Reuse the empty status area on return visits. Never replace a warning,
+    # update prompt or pause instructions, or ask for consent again.
+    if not show_notice and window._settings and not window.status_lbl.text():
+        window._notify(f"{ED_NOTICE}\n{CREATOR}", MUTED, f"{CREATOR}  ·  {PROJECT_CONTACT}")
+    return window
 
 
 if __name__ == "__main__":

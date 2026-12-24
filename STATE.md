@@ -6,7 +6,7 @@
 
 DCS Switch Randomizer (DSR) is a PyQt5 desktop application that randomizes DCS World cockpit switch and knob positions at mission start, forcing a real interior check on cold start instead of spawning in factory-default positions. Distributed as a single-file Windows executable, built via PyInstaller and GitHub Actions.
 
-Repo: `github.com/onur-karabiber/dcs-switch-randomizer` (previously `dcs-cockpit-randomizer` — GitHub redirects the old name, but treat the current name as canonical going forward).
+Repo: `github.com/Pathe-467/dcs-switch-randomizer`.
 
 ## Development status
 
@@ -14,6 +14,10 @@ The latest stable version is **3.0.1**. The published GitHub preview is
 **3.1.0-beta.6** with 1,987 controls. The maintainer has deferred distribution
 through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
 when preparing the next release.
+The working tree adds an ED independence notice and a public project contact.
+The acknowledgement terms are unchanged. The published beta.6 ZIP is unchanged.
+Before submitting to User Files, check the contact requirement and artwork
+evidence with ED. See `release-notes/ED-UPLOAD.md`.
 The 222 additions across 29 profiles include 60 opt-in controls. A new or
 revised notice appears before DCS discovery. Install requires fresh acceptance
 unless the user already accepted at startup in the same session. Normal

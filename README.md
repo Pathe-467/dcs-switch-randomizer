@@ -2,7 +2,11 @@
 
 **DSR 3.1.0-beta.6 · Windows · Community beta for DCS World 2.9**
 
-[What's new in this beta](release-notes/v3.1.0-beta.6.md) · [Report an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues)
+**THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.**
+
+Created by Onur Karabiber · [Contact the maintainer on GitHub Issues](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
+
+[What's new in this beta](release-notes/v3.1.0-beta.6.md) · [Download Windows releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -271,7 +275,7 @@ Look for the detected aircraft, RPM check, issued commands and any
 `FAIL` lines. An `OBSERVE` line compares animation readings before and
 after an input. It cannot confirm the underlying system state.
 
-When [reporting an issue](https://github.com/onur-karabiber/dcs-switch-randomizer/issues),
+When [reporting an issue](https://github.com/Pathe-467/dcs-switch-randomizer/issues),
 include the DSR and DCS versions, aircraft variant, starting conditions,
 control name, expected input and observed result. Remove personal paths
 from log excerpts. Please exclude restricted material and module files.
@@ -304,4 +308,4 @@ under [GNU GPL v3 only](LICENSE), without warranty. The artwork is separate.
 See [third-party notices and dependency sources](THIRD_PARTY.md) for PyQt5,
 Qt, DCS-BIOS contributors and other components.
 
-[Project repository](https://github.com/onur-karabiber/dcs-switch-randomizer) · [Support development](https://www.patreon.com/16265834/join)
+[Project repository](https://github.com/Pathe-467/dcs-switch-randomizer)

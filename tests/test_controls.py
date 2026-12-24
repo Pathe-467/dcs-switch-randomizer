@@ -36,6 +36,23 @@ class StartupTests(unittest.TestCase):
         with patch.object(gui, "StartupNotice", return_value=dialog):
             return gui.acknowledge_notice()
 
+    def test_notice_fits_each_theme_and_identifies_project(self):
+        for name, theme in gui.THEMES.items():
+            with self.subTest(theme=name), patch.object(gui, "preferred_theme", return_value=theme):
+                dialog = gui.StartupNotice()
+                dialog.show()
+                self.app.processEvents()
+                try:
+                    self.assertEqual(dialog.findChild(gui.QLabel, "independent").text(), gui.ED_NOTICE)
+                    creator = dialog.findChild(gui.QLabel, "creator").text()
+                    self.assertIn(gui.CREATOR, creator)
+                    self.assertIn(gui.PROJECT_CONTACT, creator)
+                    for label in dialog.findChildren(gui.QLabel):
+                        if label.wordWrap():
+                            self.assertGreaterEqual(label.height(), label.heightForWidth(label.width()))
+                finally:
+                    dialog.close()
+
     def test_exit_close_and_escape_never_record_acknowledgement(self):
         for close in (lambda d: next(b for b in d.findChildren(gui.QPushButton)
                                     if b.text() == "Exit").click(),
