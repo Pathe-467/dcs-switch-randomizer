@@ -13,6 +13,21 @@ A light may still be on, a radio dial may need adjusting, or a switch may be
 in a position you didn't expect. DSR lets you decide which controls can
 change and how often.
 
+## Screenshots
+
+[![F/A-18C Hornet in Classic with six aircraft selected, control groups open and switch probabilities visible](docs/screenshots/hornet-classic.png)](docs/screenshots/hornet-classic.png)
+
+**F/A-18C Hornet · Classic** — The anti-skid switch has a 32% chance of starting
+OFF. The starred ON position gets the remaining 68%. Select any screenshot
+to view it at full size.
+
+| F-14A/B · Mint | F-16C · Olive | UH-1H · Flight Deck |
+| :--- | :--- | :--- |
+| [![Tomcat lighting controls with console intensity fixed at 65%](docs/screenshots/tomcat-lighting.png)](docs/screenshots/tomcat-lighting.png) | [![Viper with the Settings panel open at 60% background opacity](docs/screenshots/olive-settings.png)](docs/screenshots/olive-settings.png) | [![Paused Huey profile with a search for light and the Activate button visible](docs/screenshots/huey-paused.png)](docs/screenshots/huey-paused.png) |
+| Fix console lighting at 65% and randomize formation lights. | Choose a theme and adjust the cockpit background in **Settings**. | Search controls while paused. **Activate** restores the selection. |
+
+## Aircraft coverage
+
 There are **44 selectable profiles** covering **62 DCS unit names**.
 Use **All Controls (A-Z)** to browse an aircraft alphabetically or open
 **Groups** to focus on one system. You can pause and resume DSR without
