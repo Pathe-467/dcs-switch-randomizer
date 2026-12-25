@@ -63,7 +63,8 @@ with the selection and Export.lua. Changing aircraft saves only the profile
 when requested. Discard restores both pending selections and profile edits
 in memory. Deactivate removes the hook and records the active aircraft and
 paused flag in gui_config.json together. Activate restores editing and the
-hook. Fresh installs start with Flight Deck, Groups
+hook. Olive defaults to 60% background opacity and all other themes to 50%.
+Fresh installs start with Classic, Groups
 closed, no checked aircraft and no paused flag. Reopening or updating
 preserves the user's Groups choice. Each theme specifies a Windows font.
 Groups and alphabetical sorting affect only the display. Preserve the original

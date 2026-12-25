@@ -13,7 +13,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from lupa.lua51 import LuaRuntime
 from PyQt5.QtWidgets import QStyle, QStyleOptionComboBox, QStyleOptionSlider, QLabel, QToolTip
 from PyQt5.QtCore import QEvent, QPoint, QRect, Qt
-from PyQt5.QtGui import QMouseEvent, QPalette
+from PyQt5.QtGui import QImage, QMouseEvent, QPalette
 from PyQt5.QtTest import QTest
 from cockpit_policy import LOCKED, is_locked
 from tools.build_guards import guards
@@ -467,6 +467,13 @@ class Installer(unittest.TestCase):
         environment.start()
         self.addCleanup(environment.stop)
 
+    def test_windows_icon_has_native_taskbar_sizes(self):
+        icon = gui.application_icon()
+        sizes = {size.width() for size in icon.availableSizes() if size.width() == size.height()}
+        for side in (16, 20, 24, 32, 36, 40, 48, 64, 256):
+            self.assertIn(side, sizes)
+            self.assertFalse(icon.pixmap(side, side).isNull())
+
     def test_aircraft_scroll_backing_store_and_row_navigation(self):
         scripts = Path(os.environ["USERPROFILE"]) / "Scripts"
         gui.copy_lua_files(scripts)
@@ -489,14 +496,17 @@ class Installer(unittest.TestCase):
             return screen.grabWindow(int(w.winId()), area.x(), area.y(),
                                      area.width(), area.height()).toImage()
 
-        bar.setValue(930)
-        QTest.qWait(30)
-        initial = frame()
-        self.assertFalse(initial.isNull())
-        for offset in (50, 121, 370, 11, 1000, 0, bar.maximum(), 900, 930):
-            bar.setValue(offset)
-            QTest.qWait(12)
-        self.assertEqual(frame(), initial)
+        for theme in ("Flight Deck", gui.DEFAULT_THEME):
+            w.theme_picker.setCurrentText(theme)
+            bar.setValue(930)
+            QTest.qWait(30)
+            initial = frame()
+            self.assertFalse(initial.isNull())
+            for offset in (50, 121, 370, 11, 1000, 0, bar.maximum(), 900, 930):
+                bar.setValue(offset)
+                QTest.qWait(12)
+            self.assertEqual(frame(), initial, theme)
+        w.theme_picker.setCurrentText(gui.DEFAULT_THEME)
         bar.setValue(0)
         QTest.qWait(30)
         row = w._rows[1]
@@ -682,7 +692,7 @@ class Installer(unittest.TestCase):
         w._settings.search.setFocus()
         self.addCleanup(QToolTip.hideText)
         QTest.mouseMove(w, QPoint(20, 20))
-        for name in ("import", "export", "update", "defaults", "deactivate", "uninstall"):
+        for name in ("import", "export", "update", "defaults", "deactivate", "uninstall", "settings"):
             button = w._header.findChild(gui.QPushButton, name)
             self.assertTrue(button.toolTip(), name)
             QTest.mouseMove(button, button.rect().center())
@@ -762,7 +772,32 @@ class Installer(unittest.TestCase):
                 w._show_main_screen()
             self.app.processEvents()
             self.assertEqual(set(w._header.actions_by_name), actions)
+            narrow = width < gui.WorkspaceHeader.SINGLE_ROW_WIDTH
+            self.assertEqual(w._header.height(), 76 if narrow else 56)
+            self.assertEqual(w._bottom.height(), 56)
+            self.assertEqual(w._btn_apply.size(), gui.QSize(140 if width < 990 else 166, 38))
+            self.assertEqual(w._btn_discard.size(), gui.QSize(90 if width < 990 else 108, 38))
+            banner = w._header.banner
+            wordmark = QImage(banner.size() * banner.devicePixelRatioF(), QImage.Format_ARGB32)
+            wordmark.setDevicePixelRatio(banner.devicePixelRatioF())
+            wordmark.fill(Qt.transparent)
+            banner.render(wordmark, flags=gui.QWidget.DrawChildren)
+            self.assertEqual(banner.width(), w._sidebar_width)
+            self.assertEqual(banner.scaled.width(), round(w._sidebar_width * banner.devicePixelRatioF()))
+            self.assertLessEqual(banner.scaled.height(), w._header.height() * banner.devicePixelRatioF())
+            if not narrow:
+                self.assertTrue(banner.testAttribute(Qt.WA_TransparentForMouseEvents))
+                self.assertLess(banner.geometry().bottom(), w.aircraft_heading.mapTo(
+                    banner.parentWidget(), QPoint()).y())
+                y = round((w._header.height() + 2) * banner.devicePixelRatioF())
+                self.assertTrue(any(wordmark.pixelColor(x, y).alpha() > 128
+                                    for x in range(wordmark.width() // 4)))
+                self.assertFalse(any(wordmark.pixelColor(x, y).alpha()
+                                     for x in range(wordmark.width() // 4, wordmark.width())))
             for name, button in w._header.actions_by_name.items():
+                self.assertEqual(button.height(), 34 if narrow else 38)
+                self.assertEqual(button.symbol_size, 17 if narrow else 20)
+                self.assertTrue(w._header.rect().contains(button.geometry()), name)
                 self.assertGreaterEqual(button.width(), button.symbol_size + 5 +
                                         button.fontMetrics().horizontalAdvance(button.text()), name)
                 painted.clear()
@@ -879,17 +914,20 @@ class Installer(unittest.TestCase):
         export = scripts / "Export.lua"
         original = b"\xef\xbb\xbf-- unrelated hook \xff"
         export.write_bytes(original)
+        self.assertEqual(w._activation.text(), "DSR inactive")
         chosen = {"f5e", "ah64d", "f14bu"}
         for row in w._rows:
             row.set_checked(row.key in chosen)
         w._btn_apply.click()
         self.assertEqual(power.text(), "Deactivate")
+        self.assertEqual(w._activation.text(), "DSR active")
         saved = (scripts / gui.CONFIG).read_bytes()
         active = export.read_bytes()
         with patch.object(w, "_ask") as ask:
             power.click()
             ask.assert_not_called()
         self.assertEqual(power.text(), "Activate")
+        self.assertEqual(w._activation.text(), "DSR paused")
         self.assertEqual(w._selected_keys(), chosen)
         self.assertEqual(export.read_bytes(), original)
         self.assertEqual(gui.load_config(scripts), {**json.loads(saved), "paused": True})
@@ -903,6 +941,7 @@ class Installer(unittest.TestCase):
         power = other._header.power_button
         self.assertEqual(other.theme_picker.currentText(), "Flight Deck")
         self.assertTrue(other._settings.groups.isVisible())
+        self.assertEqual(other._activation.text(), "DSR paused")
         self.assertEqual(other._selected_keys(), chosen)
         self.assertEqual(power.text(), "Activate")
         self.assertFalse(other._rows[0].check.isEnabled())
@@ -1174,11 +1213,183 @@ class Installer(unittest.TestCase):
         self.assertEqual(gui.read_profile(scripts / "DSR" / (d._key + ".json"))["controls"],
                          d._meta["controls"])
 
-    def test_each_theme_applies_a_distinct_family_to_open_and_new_controls(self):
+    def test_classic_default_and_retired_theme_fallback(self):
+        self.assertNotIn("Classic+", gui.THEMES)
+        prefs = gui.appearance_preferences()
+        prefs.setValue("theme", "Classic+")
         w, _ = self.workspace(["fa18c"])
-        self.assertEqual(gui.DEFAULT_THEME, "Flight Deck")
+        self.assertEqual(w.theme_picker.currentText(), "Classic")
+        self.assertEqual(w.background_percent, 50)
+        self.assertEqual(w.opacity_slider.value(), 50)
+        self.assertFalse(w.appearance.reset.isEnabled())
+        original = w.grab().toImage()
+        w.opacity_slider.setValue(0)
+        self.assertNotEqual(w.grab().toImage(), original)
+        w.appearance.reset.click()
+        self.assertEqual(w.grab().toImage(), original)
+
+    def test_settings_gear_and_status_in_all_themes(self):
+        with patch.object(gui.QApplication.desktop(), "availableGeometry",
+                          return_value=QRect(0, 0, 960, 720)):
+            w, _ = self.workspace(["f5e"])
+        gear = w._header.settings_button
+        label = w._activation
+        self.assertFalse(label.icon.pixmap(32, 32).isNull())
+        for name, theme in gui.THEMES.items():
+            w.theme_picker.setCurrentText(name)
+            self.app.processEvents()
+            with patch.object(gui, "draw_toolbar_icon", wraps=gui.draw_toolbar_icon) as draw:
+                gear.grab()
+                self.assertEqual(draw.call_args.args[1:], ("settings", "#ffffff"), name)
+            for state in ("inactive", "active", "paused", "unknown"):
+                label.set_status(state, theme)
+                label.ensurePolished()
+                self.assertEqual(label.text(), "DSR " + state)
+                self.assertEqual(label.font().pixelSize(), 20, name)
+                self.assertTrue(label.font().bold(), name)
+                self.assertLessEqual(label.fontMetrics().horizontalAdvance(label.text()) + label.indent(),
+                                     label.contentsRect().width(), name)
+
+    def test_apply_colors_follow_profile_and_selection_edits(self):
+        w, _ = self.workspace(["fa18c"])
+        button = w._btn_apply
+
+        def fill():
+            image = button.grab().toImage()
+            return image.pixelColor(image.width() // 2, round(7 * image.devicePixelRatio())).name()
+
+        self.assertEqual(fill(), "#eeefeb")
+        w._settings._cards[0].chk.click()
+        self.assertEqual(fill(), "#ffcf48")
+        for name, theme in gui.THEMES.items():
+            w.theme_picker.setCurrentText(name)
+            self.assertEqual(fill(), "#ffcf48" if name == "Classic" else theme.accent, name)
+        w._btn_discard.click()
+        for name, theme in gui.THEMES.items():
+            w.theme_picker.setCurrentText(name)
+            self.assertEqual(fill(), "#eeefeb" if name == "Classic" else theme.field, name)
+        w.theme_picker.setCurrentText("Classic")
+        w._rows[1].check.click()
+        self.assertEqual(fill(), "#ffcf48")
+        w._rows[1].check.click()
+        self.assertEqual(fill(), "#eeefeb")
+        w._rows[1].check.click()
+        with patch.object(gui, "update_export", side_effect=OSError("test")), patch.object(w, "_err"):
+            self.assertFalse(w._do_apply())
+        self.assertEqual(fill(), "#ffcf48")
+        self.assertTrue(w._do_apply())
+        self.assertEqual(fill(), "#eeefeb")
+        w._header.power_button.click()
+        self.assertFalse(button.isEnabled())
+        self.assertEqual(fill(), w.theme.track)
+
+    def test_restore_classic_keeps_other_opacities_and_edits(self):
+        w, _ = self.workspace(["fa18c"])
+        restore = w.appearance.restore
+        self.assertFalse(restore.isEnabled())
+        w.opacity_slider.setValue(83)
+        w.theme_picker.setCurrentText("Ocean")
+        w.opacity_slider.setValue(34)
+        self.assertFalse(w._btn_discard.isEnabled())
+        w._settings._cards[0].chk.click()
+        restore.click()
+        self.assertEqual(w.theme_picker.currentText(), "Classic")
+        self.assertEqual(w.opacity_slider.value(), 50)
+        self.assertFalse(restore.isEnabled())
+        self.assertFalse(w._preferences.contains("background/Classic"))
+        self.assertTrue(w._settings._dirty)
+        self.assertTrue(w._btn_apply.property("pending"))
+        w.theme_picker.setCurrentText("Ocean")
+        self.assertEqual(w.opacity_slider.value(), 34)
+
+    def test_background_reaches_aircraft_groups_cards_and_footer_in_every_theme(self):
+        w, _ = self.workspace(["fa18c"])
+        panel = w._settings
+        panel.groups_toggle.setChecked(True)
+        slider = w.opacity_slider
+        self.app.processEvents()
+
+        def sample(widget):
+            # Capture the whole window so transparent panels include the photo.
+            region = QRect(widget.mapTo(w, QPoint()), widget.size())
+            return w.grab(region).toImage()
+
+        areas = (w.aircraft_scroll.viewport(), panel.groups.viewport(), panel._cards[0], w._bottom)
+        for name, theme in gui.THEMES.items():
+            w.theme_picker.setCurrentText(name)
+            self.app.processEvents()
+            expected = 60 if name == "Olive" else 50
+            self.assertEqual(slider.value(), expected, name)
+            self.assertFalse(w.appearance.reset.isEnabled())
+            slider.setValue(0)
+            self.app.processEvents()
+            plain = [sample(area) for area in areas]
+            apply = w._btn_apply.grab().toImage()
+            slider.setValue(100)
+            self.app.processEvents()
+            for area, before in zip(areas, plain):
+                self.assertFalse(before.isNull())
+                self.assertNotEqual(sample(area), before, (name, area))
+            self.assertEqual(w._btn_apply.grab().toImage(), apply, name)
+            self.assertFalse(panel._dirty)
+            w.appearance.reset.click()
+            self.assertEqual(slider.value(), expected, name)
+
+    def test_cockpit_panel_covers_window_and_stays_fixed_across_groups(self):
+        w, _ = self.workspace(["fa18c"])
+        w.theme_picker.setCurrentText("Classic")
+        source = w._panel_source
+        self.assertFalse(source.isNull())
+        for width, height in ((1210, 828), (930, 720)):
+            w.setFixedSize(width, height)
+            self.app.processEvents()
+            w.grab()
+            panel = w._panel_scaled
+            target = w.size() * w.devicePixelRatioF()
+            self.assertGreaterEqual(panel.width(), target.width())
+            self.assertGreaterEqual(panel.height(), target.height())
+            self.assertAlmostEqual(panel.width(), panel.height() * source.width() / source.height(), delta=2)
+            key = panel.cacheKey()
+            w._settings.groups_toggle.click()
+            w.opacity_slider.setValue(72)
+            self.app.processEvents()
+            w.grab()
+            self.assertEqual(w._panel_scaled.cacheKey(), key)
+
+    def test_background_per_theme_reopen_reset_and_pending_edits(self):
+        w, scripts = self.workspace(["fa18c"])
+        w._header.settings_button.click()
+        w.theme_picker.setCurrentText("Flight Deck")
+        slider = w.opacity_slider
+        QTest.mouseClick(slider, Qt.LeftButton, pos=slider.rect().center())
+        self.assertAlmostEqual(slider.value(), 50, delta=1)
+        QTest.keyClick(slider, Qt.Key_Right)
+        deck = slider.value()
+        self.assertEqual(w.appearance.value.text(), f"{deck}%")
+        w._settings._cards[0].chk.click()
+        w.theme_picker.setCurrentText("Classic")
+        slider.setValue(83)
+        self.assertTrue(w._settings._dirty)
+        self.assertEqual(w._selected_keys(), {"fa18c"})
+        w.hide()
+        with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
+            other = gui.MainWindow()
+        self.addCleanup(other.hide)
+        self.assertEqual(other.opacity_slider.value(), 83)
+        other.appearance.reset.click()
+        self.assertEqual(other.opacity_slider.value(), 50)
+        other.theme_picker.setCurrentText("Flight Deck")
+        self.assertEqual(other.opacity_slider.value(), deck)
+        other._preferences.setValue("background/Olive", "bad")
+        other.theme_picker.setCurrentText("Olive")
+        self.assertEqual(other.opacity_slider.value(), gui.THEMES["Olive"].opacity_percent)
+
+    def test_theme_fonts_apply_to_open_and_new_controls(self):
+        w, _ = self.workspace(["fa18c"])
+        self.assertEqual(gui.DEFAULT_THEME, "Classic")
         self.assertEqual(w.theme_picker.currentText(), gui.DEFAULT_THEME)
-        self.assertEqual(len({t.family for t in gui.THEMES.values()}), len(gui.THEMES))
+        families = [t.family for t in gui.THEMES.values()]
+        self.assertEqual(len(set(families)), len(families))
         d = w._settings
         for i, (name, theme) in enumerate(gui.THEMES.items()):
             w.theme_picker.setCurrentText(name)
@@ -1314,7 +1525,10 @@ class Installer(unittest.TestCase):
             # Check rendered pixels, not just the requested stylesheet.
             pic = panel._cards[0].grab().toImage()
             color = pic.pixelColor(pic.width() // 2, round(8 * pic.devicePixelRatio()))
-            self.assertEqual(color.name(), theme.card)
+            # Match Qt's premultiplied rounding for translucent cards.
+            swatch = QImage(1, 1, pic.format())
+            swatch.fill(theme.panel_color(window.background_percent))
+            self.assertEqual(color, swatch.pixelColor(0, 0))
             hint = panel.search.palette().color(QPalette.PlaceholderText)
             self.assertEqual(hint.name(), theme.secondary)
             self.assertEqual(panel.scroll.verticalScrollBar().width(), 8)
@@ -1338,16 +1552,19 @@ class Installer(unittest.TestCase):
         with patch.object(gui, "acknowledge_notice", return_value=True):
             installer._do_install()
         self.assertFalse(installer._selected_keys())
-        check_palette(installer, "Flight Deck")
+        check_palette(installer, "Classic")
+        self.assertEqual(installer.opacity_slider.value(), 50)
         self.assertFalse(installer._settings.groups.isVisible())
         installer.hide()
         fresh = open_window()
-        check_palette(fresh, "Flight Deck")
+        check_palette(fresh, "Classic")
+        self.assertEqual(fresh.opacity_slider.value(), 50)
         self.assertFalse(fresh._settings.groups_toggle.isChecked())
         self.assertFalse(fresh._settings.groups.isVisible())
 
     def test_theme_swatches_keep_accent_in_menu_and_field(self):
         w, _ = self.workspace()
+        w._header.settings_button.click()
         picker = w.theme_picker
         menu = picker.menu
         for i, (name, theme) in enumerate(gui.THEMES.items()):
@@ -1368,10 +1585,11 @@ class Installer(unittest.TestCase):
     def test_inline_theme_menu_and_notifications(self):
         w, _ = self.workspace()
         picker = w.theme_picker
-        self.assertEqual(picker.currentText(), "Flight Deck")
+        self.assertEqual(picker.currentText(), "Classic")
         self.assertNotIn("Sand", gui.THEMES)
         self.assertFalse(picker.menu.isWindow())
         w._rows[0].check.click()
+        w._header.settings_button.click()
         for opened in (True, False):
             QTest.mouseClick(picker, Qt.LeftButton, pos=picker.rect().center())
             self.assertEqual(picker.menu.isVisible(), opened)
@@ -1381,7 +1599,7 @@ class Installer(unittest.TestCase):
             QTest.keyClick(picker.menu, Qt.Key_Down)
             QTest.keyClick(picker.menu, Qt.Key_Escape)
             self.assertFalse(picker.menu.isVisible())
-            self.assertEqual(picker.currentText(), "Flight Deck")
+            self.assertEqual(picker.currentText(), "Classic")
         picker.showPopup()
         QTest.keyClick(picker.menu, Qt.Key_End)
         QTest.keyClick(picker.menu, Qt.Key_Return)
@@ -1390,6 +1608,7 @@ class Installer(unittest.TestCase):
         picker.showPopup()
         QTest.mouseClick(w.aircraft_search, Qt.LeftButton)
         self.assertFalse(picker.menu.isVisible())
+        self.assertFalse(w.appearance.isVisible())
         w._notify("Export complete", detail="Backup location")
         self.assertEqual(w.status_lbl.toolTip(), "Backup location")
         picker.setCurrentText("Classic")
@@ -1410,13 +1629,84 @@ class Installer(unittest.TestCase):
                     gui.QTimer.singleShot(10, lambda: QTest.keyClick(box, key))
                     self.assertEqual(box.exec_(), choices[-1] if key == Qt.Key_Return else 0)
 
+    def test_settings_overlay_escape_mouse_and_dismissal(self):
+        w, _ = self.workspace(["fa18c"])
+        gear, panel = w._header.settings_button, w.appearance
+        picker = w.theme_picker
+        self.assertFalse(panel.isWindow())
+        self.assertFalse(panel.isVisible())
+        self.assertTrue(panel.isAncestorOf(picker))
+        self.assertTrue(panel.isAncestorOf(w.opacity_slider))
+        w._settings._cards[0].chk.click()
+        active = w._settings._key
+        QTest.mouseClick(gear, Qt.LeftButton)
+        self.assertTrue(panel.isVisible())
+        self.assertTrue(gear.isChecked())
+        picker.showPopup()
+        self.app.processEvents()
+        index = picker.model().index(picker.findText("Olive"), 0)
+        QTest.mouseClick(picker.menu.viewport(), Qt.LeftButton, pos=picker.menu.visualRect(index).center())
+        self.assertEqual(picker.currentText(), "Olive")
+        self.assertFalse(picker.menu.isVisible())
+        self.assertTrue(panel.isVisible())
+        QTest.keyClick(picker, Qt.Key_Tab)
+        self.assertTrue(w.opacity_slider.hasFocus())
+        QTest.keyClick(w.opacity_slider, Qt.Key_Tab)
+        self.assertTrue(panel.restore.hasFocus())
+        QTest.keyClick(panel.restore, Qt.Key_Tab)
+        self.assertTrue(panel.close_button.hasFocus())
+        QTest.keyClick(panel.close_button, Qt.Key_Tab)
+        self.assertTrue(picker.hasFocus())
+        picker.showPopup()
+        QTest.keyClick(picker.menu, Qt.Key_Escape)
+        self.assertFalse(picker.menu.isVisible())
+        self.assertTrue(panel.isVisible())
+        QTest.keyClick(picker, Qt.Key_Escape)
+        self.assertFalse(panel.isVisible())
+        for target in (panel.close_button, gear, w.aircraft_search):
+            QTest.mouseClick(gear, Qt.LeftButton)
+            self.assertTrue(panel.isVisible())
+            QTest.mouseClick(target, Qt.LeftButton)
+            self.assertFalse(panel.isVisible())
+            self.assertFalse(gear.isChecked())
+        self.assertTrue(w.isVisible())
+        self.assertTrue(w._settings._dirty)
+        self.assertEqual(w._settings._key, active)
+
+    def test_settings_panel_and_footer_fit_workspace(self):
+        w, _ = self.workspace()
+        for width, height in ((800, 500), (1080, 720), (1210, 828)):
+            with patch.object(gui.QApplication.desktop(), "availableGeometry",
+                              return_value=QRect(0, 0, width, height)):
+                w._show_main_screen()
+            self.app.processEvents()
+            panel = w.appearance
+            w._header.settings_button.click()
+            for name in gui.THEMES:
+                w.theme_picker.setCurrentText(name)
+                self.app.processEvents()
+                for button in (w._btn_discard, w._btn_apply):
+                    label = button.text().replace("&&", "&")
+                    metrics = button.fontMetrics()
+                    self.assertGreaterEqual(button.width(), metrics.horizontalAdvance(label) + 16, name)
+                    self.assertGreaterEqual(button.height(), metrics.height() + 10, name)
+                w.theme_picker.showPopup()
+                self.app.processEvents()
+                self.assertTrue(panel.parentWidget().rect().contains(panel.geometry()))
+                self.assertTrue(panel.parentWidget().rect().contains(w.theme_picker.menu.geometry()))
+                self.assertGreater(w.theme_picker.menu.height(), 50)
+                for label in panel.findChildren(QLabel):
+                    self.assertGreaterEqual(label.width(), label.fontMetrics().horizontalAdvance(label.text()), name)
+                w.theme_picker.hidePopup()
+            panel.dismiss()
+
     def test_footer_and_theme_fallback(self):
         base = gui.QStandardPaths.writableLocation(gui.QStandardPaths.GenericDataLocation)
         settings = gui.QSettings(str(Path(base) / "DSR/appearance.ini"), gui.QSettings.IniFormat)
         settings.setValue("theme", "Soft")
         settings.sync()
         w, _ = self.workspace()
-        self.assertEqual(w.theme_picker.currentText(), "Flight Deck")
+        self.assertEqual(w.theme_picker.currentText(), "Classic")
         self.assertEqual(w._footer_divider.mapTo(w, QPoint()).x(), w._divider.mapTo(w, QPoint()).x())
         self.assertFalse(any("probability" in label.text() for label in w._bottom.findChildren(QLabel)))
         w._rows[0].check.click()
@@ -1424,7 +1714,9 @@ class Installer(unittest.TestCase):
             w.theme_picker.setCurrentText(name)
             self.app.processEvents()
             self.assertEqual(w.status_lbl.text(), "1 unsaved change")
-            self.assertLess(w.theme_picker.mapTo(w, QPoint()).x() + w.theme_picker.width(),
+            self.assertFalse(w._bottom.isAncestorOf(w.theme_picker))
+            self.assertFalse(w._bottom.isAncestorOf(w.opacity_slider))
+            self.assertLess(w._activation.mapTo(w, QPoint()).x() + w._activation.width(),
                             w.status_lbl.mapTo(w, QPoint()).x())
             image = w._btn_apply.grab().toImage()
             x = image.width() // 2
@@ -1457,12 +1749,14 @@ class Installer(unittest.TestCase):
         w, _ = self.workspace()
         w.activateWindow()
         self.app.processEvents()
-        image = w.grab().toImage()
-        for x, y in ((0, 25), (25, 0), (image.width()-1, 25), (25, image.height()-1)):
-            self.assertEqual(image.pixelColor(x, y).name(), "#050606")
-        inset = round(2 * image.devicePixelRatio())
-        for x, y in ((inset, 25), (25, inset), (image.width()-1-inset, 25), (25, image.height()-1-inset)):
-            self.assertEqual(image.pixelColor(x, y).name(), "#ffffff")
+        for name, edge in (("Classic", "#78ae80"), ("Flight Deck", "#ffffff")):
+            w.theme_picker.setCurrentText(name)
+            image = w.grab().toImage()
+            for x, y in ((0, 25), (25, 0), (image.width()-1, 25), (25, image.height()-1)):
+                self.assertEqual(image.pixelColor(x, y).name(), "#050606")
+            inset = round(2 * image.devicePixelRatioF())
+            for x, y in ((inset, 25), (25, inset), (image.width()-1-inset, 25), (25, image.height()-1-inset)):
+                self.assertEqual(image.pixelColor(x, y).name(), edge)
         self.assertLessEqual(w.minimumSizeHint().width(), w.width())
         self.assertLessEqual(w.minimumSizeHint().height(), w.height())
 

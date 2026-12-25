@@ -45,10 +45,25 @@ class Theme(NamedTuple):
     bar: str
     track: str
     field: str
-    texture: float
+    fade_start: int
     family: str
     light: bool = False
     deck: bool = False
+    panel_alpha: int = 255
+    opacity_percent: int = 50
+
+    def panel_color(self, percent, *, aircraft=False):
+        """Keep the opacity curve independent of the initial slider position."""
+        color = QColor(self.surface if aircraft else self.card)
+        alpha = 255 if aircraft else self.panel_alpha
+        # The panel is already dark. Light themes need a stronger tint for dark text.
+        minimum = 145 if self.light else 48
+        start = self.fade_start
+        if percent > start:
+            fade = min(1, (percent - start) / max(1, 75 - start))
+            alpha -= round((alpha - minimum) * fade)
+        color.setAlpha(alpha)
+        return color
 
     @property
     def on_accent(self):
@@ -75,22 +90,22 @@ class Theme(NamedTuple):
         return "#606060" if self.deck else self.accent
 
 
-DEFAULT_THEME = "Flight Deck"
+DEFAULT_THEME = "Classic"
 THEMES = {
     "Flight Deck": Theme("#000000", "#111111", "#111111", "#ffffff", "#a0a0a0",
                          "#99ee99", "#90ee90", "#242424", "#000000", 0, "Segoe UI", deck=True),
     "Dim": Theme("#141819", "#15191a", "#1d2223", "#adb8b5", "#99a7a3",
                  "#81ad90", "#6a9179", "#333c39", "#171b1b", 0, "Calibri"),
-    "Classic": Theme("#111111", "#101313", "rgba(25,29,29,234)", "#edf0ef", "#dddddd",
-                     "#9ae69b", "#9ae69b", "#353e3b", "#111111", .18, "Consolas"),
+    "Classic": Theme("#111111", "#101313", "#191d1d", "#edf0ef", "#dddddd",
+                     "#9ae69b", "#9ae69b", "#353e3b", "#111111", 18, "Consolas", panel_alpha=234),
     "Midnight": Theme("#101725", "#121c2c", "#1c283d", "#d6e3f7", "#abbdd7",
-                      "#91bcff", "#79a7ea", "#354661", "#121d30", .035, "Verdana"),
+                      "#91bcff", "#79a7ea", "#354661", "#121d30", 4, "Verdana"),
     "Ocean": Theme("#0c2127", "#0f262e", "#17343c", "#d0e9eb", "#a4c6cb",
-                   "#66d4c9", "#58bdb5", "#30515a", "#102931", .05, "Trebuchet MS"),
+                   "#66d4c9", "#58bdb5", "#30515a", "#102931", 5, "Trebuchet MS"),
     "Ember": Theme("#241b19", "#281f1c", "#352925", "#f1ded1", "#d0b7aa",
-                   "#ffae75", "#e99a62", "#56423a", "#261d1b", .035, "Georgia"),
+                   "#ffae75", "#e99a62", "#56423a", "#261d1b", 4, "Georgia"),
     "Olive": Theme("#1a2019", "#20251d", "#2a3126", "#dce2cf", "#b9c4aa",
-                   "#bed283", "#a7bb72", "#424c39", "#1d231a", .06, "Bahnschrift"),
+                   "#bed283", "#a7bb72", "#424c39", "#1d231a", 6, "Bahnschrift", opacity_percent=60),
     "Amethyst": Theme("#1e1b29", "#24202f", "#302a40", "#e4dff2", "#c5b9da",
                       "#c5a5f2", "#b091db", "#4e435f", "#211e2d", 0, "Candara"),
     "Graphite": Theme("#1c1d20", "#202124", "#2b2d31", "#e1e3e7", "#bec2c9",
@@ -616,22 +631,18 @@ class RepeatButton(QPushButton):
 
 # ── PositionRow ───────────────────────────────────────────────────────────────
 
-class ProbabilityBar(QSlider):
-    """The track always represents 0–100%, even when only a few points remain."""
+class PercentBar(QSlider):
+    """A percentage track with absolute click and drag positioning."""
 
-    def __init__(self, label, automatic):
+    always_show_handle = True
+
+    def __init__(self):
         super().__init__(Qt.Horizontal)
         self.setRange(0, 100)
-        self.setAccessibleName(label + " probability")
         self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.setFixedHeight(27)
         self.setAttribute(Qt.WA_Hover)
-        if automatic:
-            self.setEnabled(False)
-            self.setToolTip("The starred position gets the remaining probability.")
-        else:
-            self.setCursor(Qt.PointingHandCursor)
-            self.setToolTip("Click or drag to set the probability. Use the arrow keys for 1% steps.")
+        self.setCursor(Qt.PointingHandCursor)
 
     def paintEvent(self, event):
         theme = widget_theme(self)
@@ -653,7 +664,7 @@ class ProbabilityBar(QSlider):
         if x:
             track.setWidth(x)
             painter.drawRoundedRect(track, radius, radius)
-        if self.isEnabled() and (self.hasFocus() or self.underMouse() or self.isSliderDown()):
+        if self.isEnabled() and (self.always_show_handle or self.hasFocus() or self.underMouse() or self.isSliderDown()):
             painter.setBrush(QColor(theme.accent))
             painter.drawEllipse(QRectF(max(0, min(self.width()-14, x-7)), (self.height()-14)/2, 14, 14))
 
@@ -679,6 +690,22 @@ class ProbabilityBar(QSlider):
     def wheelEvent(self, event):
         # Let the scroll area handle wheel movement without editing a switch.
         event.ignore()
+
+
+class ProbabilityBar(PercentBar):
+    """The track always represents 0–100%, even when only a few points remain."""
+
+    always_show_handle = False
+
+    def __init__(self, label, automatic):
+        super().__init__()
+        self.setAccessibleName(label + " probability")
+        if automatic:
+            self.setEnabled(False)
+            self.unsetCursor()
+            self.setToolTip("The starred position gets the remaining probability.")
+        else:
+            self.setToolTip("Click or drag to set the probability. Use the arrow keys for 1% steps.")
 
 
 class PositionRow(QWidget):
@@ -991,7 +1018,27 @@ class ControlCheckBox(QCheckBox):
             p.drawRoundedRect(QRectF(0.9, 0.9, 24.2, 24.2), 5, 5)
 
 
-class ControlCard(QFrame):
+class CockpitPanel(QFrame):
+    """Paint the tint without rebuilding the editor stylesheet on every slider step."""
+
+    def paintEvent(self, event):
+        theme = widget_theme(self)
+        percent = getattr(self.window(), "background_percent", theme.opacity_percent)
+        color = theme.panel_color(percent, aircraft=self.objectName() == "aircraftList")
+        painter = QPainter(self)
+        if self.objectName() == "panel":
+            painter.setRenderHint(QPainter.Antialiasing)
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(color)
+            radius = 3 if theme.deck else 9
+            painter.drawRoundedRect(self.rect(), radius, radius)
+        else:
+            painter.fillRect(event.rect(), color)
+        painter.end()
+        super().paintEvent(event)
+
+
+class ControlCard(CockpitPanel):
     PAD_Y = 7
     GAP = 4
     KNOB_HEIGHT = 40 + 2 * PAD_Y + 2
@@ -1304,7 +1351,7 @@ class GroupList(QScrollArea):
         counts = {}
         for card in cards:
             counts[card.group] = counts.get(card.group, 0) + 1
-        body = QWidget()
+        body = CockpitPanel()
         body.setObjectName("groupBody")
         layout = QVBoxLayout(body)
         compact = self.width() < 180
@@ -1335,6 +1382,7 @@ class GroupList(QScrollArea):
         layout.addStretch()
         self.buttons[""].setChecked(True)
         self.setWidget(body)
+        body.setAutoFillBackground(False)
         self._style_heading()
         self.verticalScrollBar().setValue(0)
 
@@ -1349,7 +1397,7 @@ class GroupList(QScrollArea):
             self._style_heading()
         size = 13 if self.width() < 180 else 14
         self.setStyleSheet(scroll_area_style(t.surface, t.scroll_thumb) + f"""
-            QWidget#groupBody {{background:{t.surface}; border-right:1px solid {t.line};}}
+            QWidget#groupBody {{background:transparent; border-right:1px solid {t.line};}}
             QPushButton {{font:{size}px '{t.family}'; text-align:left; padding:0 0 0 8px;
                 color:{t.text}; background:transparent; border:0; border-left:3px solid transparent;}}
             QPushButton:hover, QPushButton:focus {{background:{t.track};}}
@@ -1444,7 +1492,7 @@ class SettingsPanel(QWidget):
         face = f"'{theme.family}'"
         radius = 3 if theme.deck else 9
         self.setStyleSheet(f"""
-            QFrame#panel {{ background:{theme.card}; border:1px solid {theme.line}; border-radius:{radius}px; }}
+            QFrame#panel {{ background:transparent; border:1px solid {theme.line}; border-radius:{radius}px; }}
             QPushButton#groupsToggle {{font:14px '{theme.family}'; color:{theme.text}; background:{theme.field};
                 border:1px solid {theme.line}; border-radius:5px;}}
             QPushButton#groupsToggle:checked {{color:{theme.accent}; background:{theme.selected};}}
@@ -1474,7 +1522,6 @@ class SettingsPanel(QWidget):
             KnobEditor QPushButton:disabled {{color:{theme.secondary}; background:{theme.track};}}
             QLabel#knobValue {{color:{theme.accent}; font:bold 17px {face};}}
         """ + ("""
-            QWidget#editorHeader {background:#111111;}
             QFrame#panel {border:1px solid #191919;}
             QLabel#controlName {font:700 16px 'Segoe UI';}
             QLabel#position {font:bold 13px 'Segoe UI'; text-transform:uppercase; color:#b5b5b5;}

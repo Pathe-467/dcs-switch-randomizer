@@ -56,7 +56,7 @@ jobs:
             --onefile `
             --windowed `
             --hidden-import PyQt5.sip `
-            --icon "DSR\dsricon.ico" `
+            --icon "DSR\taskbar.ico" `
             --name "dcs-switch-randomizer-${{ steps.version.outputs.tag }}" `
             --clean `
             dcs-switch-randomizer-qt.py

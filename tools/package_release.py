@@ -17,8 +17,8 @@ if (ROOT / notes).is_file():
     DOCS.append(notes)
 MODULES = ["dcs-switch-randomizer-qt.py", "aircraft_settings.py",
            "cockpit_policy.py", "installation_files.py"]
-ART = ["dsricon.ico", "dsricon.png", "dsrbanner4.png", "dsrlogo1.png",
-       "left-side-bg.png", "right-side-bg.png"]
+ART = ["taskbar.ico", "dsricon.png", "dsrbanner4.png", "dsrlogo1.png",
+       "cockpit-panel.png"]
 
 
 def notices():
@@ -33,10 +33,10 @@ def notices():
 def source_archive(keys):
     paths = [ROOT / name for name in DOCS + MODULES + ["requirements-build.txt", ".github/workflows/build.yml"]]
     paths.extend(ROOT / "tools" / name for name in
-                 ("package_release.py", "audit_profiles.py", "audit_bios.py", "build_guards.py"))
+                 ("package_release.py", "audit_profiles.py", "audit_bios.py", "build_guards.py", "build_icon.py"))
     paths.extend(ROOT / "tests" / name for name in
                  ("test_controls.py", "test_installation.py", "test_profiles.py"))
-    paths.extend(DSR / name for name in [*ART, "core.lua"])
+    paths.extend(DSR / name for name in [*ART, "taskbar.svg", "core.lua"])
     paths.extend(DSR / (k + ext) for k in keys for ext in (".json", ".lua"))
     buf = BytesIO()
     with ZipFile(buf, "w", ZIP_DEFLATED) as z:

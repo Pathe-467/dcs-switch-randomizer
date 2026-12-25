@@ -116,20 +116,40 @@ DSR protects 115 reviewed controls across 11 profiles.
 together. You can save settings for an unchecked aircraft without activating it.
 When switching aircraft, **Save** stores just the current profile. The aircraft
 selection stays pending until you apply it. When closing the window, **Save**
-applies both. **Cancel** keeps editing.
+applies both. **Cancel** keeps editing. In **Classic**, the button changes from
+off-white to yellow while edits are pending. Other themes highlight it in
+their accent color. Saving or discarding all edits clears the highlight.
 
 Click **Discard** in the bottom bar to undo all unsaved aircraft selections
 and control edits in place. This returns to your last saved settings and keeps
 the current aircraft, search and filters. **Defaults** restores factory values.
-Use **×** or **Esc** to close. Esc clears an active search first.
+Use the window **×** or **Esc** to close DSR. Esc dismisses an open menu
+or panel first, then clears a focused search if it has text.
 Drag the window by an empty area of the top or bottom bar.
 The workspace uses up to 1210 × 828 logical pixels and follows Windows
 display scaling. On smaller screens, hide **Groups** to give the controls
 more room.
 
-Choose a theme beside the DSR status in the bottom left. Each name in the
-menu previews its typeface. **Porcelain** and **Mint** have light backgrounds.
-A fresh **Install** starts with **Flight Deck**, including after **Uninstall**.
+### Appearance
+
+Click the **Settings** gear beside **Minimize** in the upper right. Changes
+appear immediately and save automatically, even while aircraft edits are
+pending. Click the gear again, click outside the panel or use its **×** to
+close it.
+
+Choose **Theme** to preview each theme's typeface in the list.
+**Porcelain** and **Mint** have light backgrounds.
+
+Click or drag **Background opacity** to adjust the cockpit panel
+behind the aircraft list, **Groups**, control cards and the bottom bar. The image stays in place
+when you toggle **Groups**. Use the arrow keys for 1% steps. At 0% the image
+disappears. Text stays on a tinted surface even at 100%.
+DSR remembers each theme's setting automatically. Click **↺** to restore
+the current theme to **60%** for Olive or **50%** for any other theme.
+**Restore Classic · 50%** switches back to
+Classic at 50% and keeps other themes' settings and pending aircraft edits.
+
+A fresh **Install** starts with **Classic** at **50%** background opacity.
 Reopening DSR or choosing **Update** keeps your saved theme and aircraft.
 
 | Theme | Windows font |
@@ -247,7 +267,8 @@ The top bar contains **Import**, **Export**, **Update**, **Defaults**,
 | Activate | The same button restores DSR for the checked aircraft. If you have pending edits, it asks before saving and activating them. |
 | Uninstall | Removes recognized DSR files and the marked block. Leaves unrelated files, nonempty directories and backups in place. |
 
-The aircraft count shows your selection. The footer shows whether DSR is active.
+The aircraft count shows your selection. The footer shows a green check for
+**DSR active** and an amber pause symbol for **DSR paused**.
 While **DSR paused** is visible, you can browse, filter and export profiles.
 Aircraft checkboxes, control edits, Import, Defaults and Save & Apply stay
 disabled across restarts and updates. Click **Activate** to resume editing.
@@ -294,12 +315,14 @@ $python = ".\.venv\Scripts\python.exe"
 & $python -B -m unittest discover -s tests
 $version = (Get-Content -Raw version.txt).Trim()
 $name = "dcs-switch-randomizer-v$version"
-& $python -m PyInstaller --onefile --windowed --hidden-import PyQt5.sip --icon DSR\dsricon.ico --name $name dcs-switch-randomizer-qt.py
+& $python -m PyInstaller --onefile --windowed --hidden-import PyQt5.sip --icon DSR\taskbar.ico --name $name dcs-switch-randomizer-qt.py
 & $python -B tools\package_release.py "dist\$name.exe" "dist\$name.zip"
 ```
 
 Use a fresh output name for repeat builds. To run from source, use
 `python dcs-switch-randomizer-qt.py` in the configured environment.
+If you edit `DSR/taskbar.svg`, run `python tools/build_icon.py` before
+building to refresh the Windows icon at each size.
 
 ## Credits and license
 

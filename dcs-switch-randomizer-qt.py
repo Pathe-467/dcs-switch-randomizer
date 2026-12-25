@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from installation_files import check_path, edit_files
 from aircraft_settings import (ActiveWindowFrame, ControlCheckBox, DragBar, scroll_area_style,
                                SearchField, SettingsPanel, DEFAULT_THEME, THEMES, ThemeCombo,
+                               CockpitPanel, PercentBar,
                                aircraft_label, widget_theme, search_key, SectionHeading,
                                generate_lua, merge_preferences, stage_profile, Prompt)
 from PyQt5.QtWidgets import (
@@ -983,8 +984,63 @@ class Banner(QWidget):
         if self.scaled.width() != width or self.scaled.devicePixelRatioF() != ratio:
             self.scaled = self.source.scaledToWidth(width, Qt.SmoothTransformation)
             self.scaled.setDevicePixelRatio(ratio)
+        self.draw_wordmark(painter, ratio)
+
+    def draw_wordmark(self, painter, ratio):
         y = round((self.height() * ratio - self.scaled.height()) / 2) / ratio
         painter.drawPixmap(QPointF(self.padding, y), self.scaled)
+
+
+class WorkspaceWordmark(Banner):
+    """Extend the script S across the divider without moving the other letters."""
+    OVERHANG = 8
+
+    def __init__(self, workspace, slot):
+        super().__init__(slot.width(), padding=0)
+        self.setParent(workspace)
+        self.setFixedHeight(slot.height() + self.OVERHANG)
+        self.setAttribute(Qt.WA_TransparentForMouseEvents)
+        slot.setToolTip(self.toolTip())
+
+    def draw_wordmark(self, painter, ratio):
+        height = self.height() - self.OVERHANG
+        y = round((height * ratio - self.scaled.height()) / 2) / ratio
+        painter.translate(0, y)
+        if self.source.size() != QSize(2051, 216):
+            painter.drawPixmap(0, 0, self.scaled)
+            return
+
+        # Coordinates follow dsrbanner4.png. Keep the original artwork everywhere
+        # except the bottom loop, which continues into the aircraft heading margin.
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.scale(self.scaled.width() / (ratio * 2051), self.scaled.height() / (ratio * 216))
+        visible = QPainterPath()
+        visible.addRect(QRectF(0, 0, 2051, 216))
+        visible.moveTo(350, 149)
+        visible.lineTo(518, 149)
+        visible.lineTo(484, 216)
+        visible.lineTo(300, 216)
+        visible.closeSubpath()
+        painter.save()
+        painter.setClipPath(visible)
+        painter.drawPixmap(QRectF(0, 0, 2051, 216), self.scaled, QRectF(self.scaled.rect()))
+        painter.restore()
+
+        outline = QPainterPath(QPointF(364, 144))
+        outline.cubicTo(287, 190, 177, 297, 256, 304)
+        outline.cubicTo(325, 311, 493, 193, 524, 143)
+        outline.lineTo(461, 143)
+        outline.cubicTo(406, 190, 338, 224, 310, 237)
+        outline.cubicTo(335, 207, 383, 171, 425, 144)
+        painter.fillPath(outline, QColor("#edece3"))
+
+        loop = QPainterPath(QPointF(403, 140))
+        loop.cubicTo(331, 176, 197, 288, 257, 294)
+        loop.cubicTo(318, 300, 480, 183, 515, 141)
+        loop.lineTo(483, 140)
+        loop.cubicTo(419, 195, 316, 248, 285, 261)
+        loop.cubicTo(300, 231, 372, 173, 416, 140)
+        painter.fillPath(loop, QColor("#020202"))
 
 
 def draw_toolbar_icon(p, name, color):
@@ -999,7 +1055,20 @@ def draw_toolbar_icon(p, name, color):
         p.drawLine(6, 10, 12, 16)
         p.drawLine(18, 10, 12, 16)
         p.drawLine(3, 21, 21, 21)
-    elif name == "update":
+    elif name == "settings":
+        cog = QPainterPath()
+        for tooth in range(8):
+            for offset, radius in ((-18, 8), (-10, 8), (-7, 10.5), (7, 10.5), (10, 8)):
+                angle = radians(tooth * 45 + offset)
+                point = QPointF(12 + radius*cos(angle), 12 + radius*sin(angle))
+                if not cog.elementCount():
+                    cog.moveTo(point)
+                else:
+                    cog.lineTo(point)
+        cog.closeSubpath()
+        p.drawPath(cog)
+        p.drawEllipse(QPointF(12, 12), 3.25, 3.25)
+    elif name in ("update", "resetBackground"):
         p.drawArc(3, 3, 18, 18, 202*16, 318*16)
         p.drawLine(3, 2, 3, 9)
         p.drawLine(3, 9, 10, 9)
@@ -1045,7 +1114,7 @@ class ToolbarAction(QPushButton):
         self.style().drawControl(QStyle.CE_PushButton, option, p, self)
         size = self.symbol_size
         width = self.fontMetrics().horizontalAdvance(self.text())
-        x = (self.width() - width - size - 5) // 2
+        x = (self.width() - width - size - (5 if width else 0)) // 2
         danger = self.objectName() == "uninstall"
         deck = widget_theme(self).deck
         ink = ("#e66b69" if deck else "#d59489") if danger else self.tint
@@ -1077,19 +1146,28 @@ def column_divider():
 class WorkspaceHeader(DragBar):
     SINGLE_ROW_WIDTH = 1080
 
-    def __init__(self, win, ready, compact):
-        super().__init__()
+    def __init__(self, workspace, win, ready, compact):
+        super().__init__(workspace)
         self.setObjectName("workspaceHeader")
         self.setAttribute(Qt.WA_StyledBackground)
         narrow = win.width() < self.SINGLE_ROW_WIDTH
-        self.setFixedHeight(80 if narrow else 70)
+        self.setFixedHeight(76 if narrow else 56)
         self.actions_by_name = {}
+        self.settings_button = ToolbarAction("", 19 if narrow else 21, "#ffffff")
         self.set_theme(win.theme)
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 10, 0)
         lay.setSpacing(0)
-        self.banner = Banner(win._sidebar_width, padding=18)
-        lay.addWidget(self.banner)
+        # The wordmark already has transparent margins on both sides.
+        if narrow:
+            self.banner = Banner(win._sidebar_width, padding=0)
+            lay.addWidget(self.banner)
+        else:
+            # Paint across both panels while the slot keeps the header draggable.
+            slot = QWidget()
+            slot.setFixedSize(win._sidebar_width, self.height())
+            lay.addWidget(slot)
+            self.banner = WorkspaceWordmark(workspace, slot)
         self.divider = column_divider()
         lay.addWidget(self.divider)
         buttons = QGridLayout()
@@ -1134,6 +1212,13 @@ class WorkspaceHeader(DragBar):
                 px = max(10, int(b.font().pixelSize() * (available - 32) / size))
                 b.setStyleSheet(f"font-size:{px}px; padding:0 2px;")
             b.setMinimumWidth(b.fontMetrics().horizontalAdvance(text) + b.symbol_size + 7)
+        self.settings_button.setObjectName("settings")
+        self.settings_button.setAccessibleName("Settings")
+        self.settings_button.setToolTip("Settings · Theme and background opacity")
+        self.settings_button.setFixedSize(31 if narrow else 39, 34 if narrow else 38)
+        self.settings_button.setCheckable(True)
+        self.settings_button.setCursor(Qt.PointingHandCursor)
+        lay.addWidget(self.settings_button)
         for name, text, tip, callback in [("minimize", "—", "Minimize", win.showMinimized),
                                           ("quit", "✕", "Close", win.close)]:
             b = button(name, text, tip, callback)
@@ -1150,6 +1235,7 @@ class WorkspaceHeader(DragBar):
             QPushButton {{font:{'bold 14px' if theme.deck else '14px'} '{theme.family}'; color:{theme.text if theme.deck else '#d4d8db'}; background:transparent;
                          border:1px solid transparent; border-radius:6px; padding:0 5px;}}
             QPushButton:hover, QPushButton:focus {{color:{self.tint}; background:{theme.mix(self.tint, .12, base)};}}
+            QPushButton#settings:checked {{border-color:{self.tint}; background:{theme.mix(self.tint, .14, base)};}}
             QPushButton:disabled {{color:#707672;}}
             QPushButton#quit:hover, QPushButton#uninstall:hover {{color:#ffcbc1; background:#522f2c;}}
         """)
@@ -1177,7 +1263,7 @@ class ThemeDelegate(QStyledItemDelegate):
 
 
 class ThemePicker(ThemeCombo):
-    """Show a child view over the sidebar without creating a native popup."""
+    """Show the theme list below the field, within the workspace."""
 
     text_inset = 29
 
@@ -1211,11 +1297,12 @@ class ThemePicker(ThemeCombo):
         """)
 
     def showPopup(self):
-        if self.menu.isVisible():
+        if not self.isVisible() or self.menu.isVisible():
             return
-        origin = self.mapTo(self.menu.parentWidget(), QPoint())
-        height = min(origin.y() - 12, self.menu.sizeHintForRow(0) * self.count() + 10)
-        self.menu.setGeometry(origin.x(), origin.y() - height - 6, self.width(), height)
+        workspace = self.menu.parentWidget()
+        origin = self.mapTo(workspace, QPoint(0, self.height() + 4))
+        height = min(workspace.height() - origin.y() - 8, self.menu.sizeHintForRow(0) * self.count() + 10)
+        self.menu.setGeometry(origin.x(), origin.y(), self.width(), height)
         self.menu.setCurrentIndex(self.model().index(self.currentIndex(), 0))
         self.menu.raise_()
         self.menu.show()
@@ -1257,7 +1344,231 @@ class ThemePicker(ThemeCombo):
         return False
 
 
+class AppearancePanel(QFrame):
+    """A child of the workspace so changing appearance never opens a second window."""
+
+    def __init__(self, workspace, header):
+        super().__init__(workspace)
+        self.hide()
+        self.setObjectName("appearance")
+        self.setAccessibleName("Settings")
+        self.setFixedWidth(320)
+        self.button = header.settings_button
+        self.button.clicked.connect(self.toggle)
+        self.picker = ThemePicker(workspace)
+        self.picker.setAccessibleName("Color theme")
+        self.picker.setCursor(Qt.PointingHandCursor)
+        self.picker.setFixedSize(176, 36)
+        for name, theme in THEMES.items():
+            self.picker.addItem(name)
+            index = self.picker.count() - 1
+            sample = QFont(theme.family)
+            sample.setPixelSize(14)
+            self.picker.setItemData(index, sample, Qt.FontRole)
+            self.picker.setItemData(index, theme.family, Qt.ToolTipRole)
+            if widget_theme(self) == theme:
+                self.picker.setCurrentText(name)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 12, 18, 14)
+        layout.setSpacing(12)
+        title = QHBoxLayout()
+        heading = QLabel("Settings")
+        heading.setObjectName("settingsTitle")
+        title.addWidget(heading, 1)
+        self.close_button = QPushButton("×")
+        self.close_button.setObjectName("closeSettings")
+        self.close_button.setAccessibleName("Close settings")
+        self.close_button.setToolTip("Close settings (Esc)")
+        self.close_button.setCursor(Qt.PointingHandCursor)
+        self.close_button.setFixedSize(28, 28)
+        self.close_button.clicked.connect(self.dismiss)
+        title.addWidget(self.close_button)
+        layout.addLayout(title)
+        rule = QFrame()
+        rule.setObjectName("settingsRule")
+        rule.setFixedHeight(1)
+        layout.addWidget(rule)
+        theme_row = QHBoxLayout()
+        theme_row.addWidget(QLabel("Theme"), 1)
+        theme_row.addWidget(self.picker)
+        layout.addLayout(theme_row)
+        caption = QHBoxLayout()
+        caption.addWidget(QLabel("Background opacity"), 1)
+        self.value = QLabel()
+        self.value.setObjectName("opacityValue")
+        caption.addWidget(self.value)
+        layout.addLayout(caption)
+        track = QHBoxLayout()
+        track.setSpacing(12)
+        self.slider = PercentBar()
+        self.slider.setAccessibleName("Cockpit background opacity")
+        self.slider.setToolTip("Click or drag to adjust the background. Use the arrow keys for 1% steps.")
+        track.addWidget(self.slider, 1)
+        self.reset = ToolbarAction("", 17, widget_theme(self).accent)
+        self.reset.setObjectName("resetBackground")
+        self.reset.setFixedSize(28, 28)
+        self.reset.setAccessibleName("Reset background opacity")
+        self.reset.setToolTip("Restore this theme's default background opacity.")
+        self.reset.setCursor(Qt.PointingHandCursor)
+        self.reset.clicked.connect(lambda: self.slider.setValue(widget_theme(self).opacity_percent))
+        track.addWidget(self.reset)
+        layout.addLayout(track)
+        default_opacity = THEMES[DEFAULT_THEME].opacity_percent
+        self.restore = QPushButton(f"Restore {DEFAULT_THEME} · {default_opacity}%")
+        self.restore.setObjectName("restoreAppearance")
+        self.restore.setFixedHeight(33)
+        self.restore.setCursor(Qt.PointingHandCursor)
+        self.restore.setToolTip("Restore the default theme and its opacity. Other themes keep their settings.")
+        self.restore.clicked.connect(self.restore_appearance)
+        layout.addWidget(self.restore)
+
+    def restore_appearance(self):
+        self.picker.setCurrentText(DEFAULT_THEME)
+        self.slider.setValue(THEMES[DEFAULT_THEME].opacity_percent)
+
+    def set_theme(self, theme):
+        self.picker.set_theme(theme)
+        self.reset.tint = theme.accent
+        self.setStyleSheet(f"""
+            QFrame#appearance {{background:{theme.surface}; border:1px solid {theme.mix(theme.accent, .58)};
+                               border-radius:8px;}}
+            #settingsRule {{background:{theme.line};}}
+            QLabel {{font:14px '{theme.family}'; color:{theme.text};}}
+            #settingsTitle {{font:bold 19px '{theme.family}';}}
+            #opacityValue {{font:bold 15px '{theme.family}'; color:{theme.accent};}}
+            QPushButton {{color:{theme.secondary}; font:22px 'Segoe UI'; border:0; border-radius:5px;
+                          padding:0; background:transparent;}}
+            QPushButton:hover, QPushButton:focus {{background:{theme.selected}; border:1px solid {theme.line};}}
+            #restoreAppearance {{font:bold 14px '{theme.family}'; color:{theme.text};
+                                 border:1px solid {theme.line};}}
+            #restoreAppearance:hover, #restoreAppearance:focus {{border-color:{theme.accent};}}
+            #restoreAppearance:disabled {{color:{theme.mix(theme.text, .48)};}}
+        """)
+        self.adjustSize()
+
+    def toggle(self, checked):
+        if not checked:
+            self.dismiss()
+            return
+        self.adjustSize()
+        self.move(self.parentWidget().width() - self.width() - 12, self.button.parentWidget().height() + 8)
+        self.raise_()
+        self.show()
+        self.picker.setFocus(Qt.PopupFocusReason)
+        QApplication.instance().installEventFilter(self)
+
+    def dismiss(self):
+        self.hide()
+        self.button.setFocus(Qt.OtherFocusReason)
+
+    def hideEvent(self, event):
+        QApplication.instance().removeEventFilter(self)
+        self.picker.hidePopup()
+        self.button.setChecked(False)
+        super().hideEvent(event)
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.MouseButtonPress:
+            if not any(widget.isVisible() and widget.rect().contains(widget.mapFromGlobal(event.globalPos()))
+                       for widget in (self, self.button, self.picker.menu)):
+                self.hide()
+        elif event.type() == QEvent.KeyPress:
+            if event.key() == Qt.Key_Escape:
+                self.dismiss()
+                return True
+            if event.key() in (Qt.Key_Tab, Qt.Key_Backtab):
+                # Stay inside the overlay instead of tabbing behind it into a cockpit control.
+                if self.picker.menu.isVisible():
+                    self.picker.hidePopup()
+                controls = [self.picker, self.slider, self.reset, self.restore, self.close_button]
+                controls = [control for control in controls if control.isEnabled()]
+                index = controls.index(obj) if obj in controls else 0
+                reverse = event.key() == Qt.Key_Backtab or event.modifiers() & Qt.ShiftModifier
+                controls[(index + (-1 if reverse else 1)) % len(controls)].setFocus(Qt.TabFocusReason)
+                return True
+        elif obj is self.window() and event.type() == QEvent.WindowDeactivate:
+            self.hide()
+        return False
+
+
+class WorkspaceFooter(DragBar):
+    """Tint the shared cockpit image without fading the controls or status."""
+
+    def paintEvent(self, event):
+        theme = widget_theme(self)
+        tint = theme.panel_color(self.window().background_percent, aircraft=True)
+        if theme.deck:
+            tint.setRgb(0, 0, 0, tint.alpha())
+        painter = QPainter(self)
+        painter.fillRect(self.rect().adjusted(0, 1, 0, 0), tint)
+        painter.end()
+        super().paintEvent(event)
+
+
+class ActivationLabel(QLabel):
+    """Use the Windows icon with a separate badge for each hook state."""
+
+    def __init__(self, inset):
+        super().__init__()
+        self.setContentsMargins(inset, 0, inset, 0)
+        self.icon = application_icon()
+        self.setIndent(53)
+        self.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+        self.set_status("inactive", THEMES[DEFAULT_THEME])
+
+    def set_status(self, state, theme):
+        self.state = state
+        self.setText("DSR " + state)
+        self.ink = QColor({
+            "active": "#116a42" if theme.light else "#99ee99",
+            "paused": "#8c5106" if theme.light else "#ffc364",
+            "inactive": theme.secondary,
+            "unknown": "#a02f32" if theme.light else "#ff9986",
+        }[state])
+        self.setStyleSheet(f"font:bold 20px '{theme.family}'; color:{self.ink.name()};")
+        self.update()
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setRenderHint(QPainter.SmoothPixmapTransform)
+        p.translate(self.contentsRect().left(), self.height() / 2)
+        side = round(34 * self.devicePixelRatioF())
+        pix = self.icon.pixmap(side, side)
+        p.drawPixmap(QRectF(0, -17, 34, 34), pix, QRectF(pix.rect()))
+        p.translate(32, 10)
+        surface = QColor(widget_theme(self).surface)
+        p.setPen(QPen(surface, 2))
+        p.setBrush(self.ink)
+        p.drawEllipse(QPointF(), 10, 10)
+        p.setPen(QPen(surface, 2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+        if self.state == "active":
+            check = QPainterPath(QPointF(-5, 0))
+            check.lineTo(-1.5, 3.5)
+            check.lineTo(5.5, -4)
+            p.strokePath(check, p.pen())
+        elif self.state == "paused":
+            p.setPen(QPen(surface, 2.5, Qt.SolidLine, Qt.RoundCap))
+            for x in (-3, 3):
+                p.drawLine(x, -4, x, 4)
+        elif self.state == "inactive":
+            p.drawLine(-4, 0, 4, 0)
+        else:
+            p.drawLine(0, -5, 0, 1)
+            p.drawPoint(0, 5)
+
+
 class ApplyButton(QPushButton):
+    def set_pending(self, pending):
+        if self.property("pending") == pending:
+            return
+        self.setProperty("pending", pending)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        self.update()
+
     def paintEvent(self, event):
         super().paintEvent(event)
         if self.isEnabled() and not widget_theme(self).deck:
@@ -1275,6 +1586,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.setWindowTitle(APP_TITLE)
         self._preferences = appearance_preferences()
         self.theme = preferred_theme(self._preferences)
+        self.background_percent = self.theme.opacity_percent
         self._settings = None
         self._paused = False
         self._sidebar_width = 0
@@ -1283,11 +1595,9 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.setObjectName("main")
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Window)
         self.move(scr.center() - self.rect().center())
-        self._right_bg = QPixmap(os.path.join(LUA_SRC_DIR, "right-side-bg.png"))
-
-        # Arka plan görseli
-        bg_path = os.path.join(THIS_DIR, "DSR", "left-side-bg.png")
-        self._bg_pixmap = QPixmap(bg_path) if os.path.isfile(bg_path) else None
+        self._panel_source = QPixmap(os.path.join(LUA_SRC_DIR, "cockpit-panel.png"))
+        self._panel_scaled = QPixmap()
+        self._panel_size = None
 
         self.scripts_dir = None
         self._rows = []
@@ -1335,21 +1645,48 @@ class MainWindow(ActiveWindowFrame, QWidget):
 
     # ── Helpers ───────────────────────────────────────────────────────────────
 
+    def _draw_cockpit(self, painter, strength):
+        """Anchor one aspect-correct panel to the window across all columns."""
+        if not strength or self._panel_source.isNull():
+            return
+        ratio = self.devicePixelRatioF()
+        size = self.size() * ratio
+        if self._panel_size != size or self._panel_scaled.devicePixelRatioF() != ratio:
+            self._panel_scaled = self._panel_source.scaled(
+                size, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
+            self._panel_scaled.setDevicePixelRatio(ratio)
+            self._panel_size = size
+        x = (size.width() - self._panel_scaled.width()) // 2
+        y = (size.height() - self._panel_scaled.height()) // 2
+        painter.setOpacity(strength)
+        painter.drawPixmap(QPointF(x / ratio, y / ratio), self._panel_scaled)
+
     def paintEvent(self, event):
         painter = QPainter(self)
         # Always erase the prior frame before blending the translucent cockpit.
         # Otherwise scrolled text accumulates on the window backing store.
         painter.fillRect(event.rect(), QColor(self.theme.background if self._sidebar_width else BG))
-        if self._sidebar_width:
-            painter.setOpacity(min(0.10, self.theme.texture))
-            painter.drawPixmap(0, 0, self._sidebar_width, self.height(), self._bg_pixmap)
-            painter.setOpacity(self.theme.texture)
-            x = self._sidebar_width + 1
-            h = round((self.width() - x) * 1.52)
-            painter.drawPixmap(x, (self.height() - h)//2, self.width()-x, h, self._right_bg)
-        elif self._bg_pixmap:
-            painter.setOpacity(0.3)
-            painter.drawPixmap(self.rect(), self._bg_pixmap)
+        if self._sidebar_width and self._settings is not None:
+            strength = self.background_percent / 100
+            if self.theme.light:
+                # Soften the dark gaps between light panels.
+                strength *= .55
+            if self.theme.deck:
+                painter.fillRect(0, 0, self._sidebar_width, self.height(), QColor(self.theme.surface))
+                header = self._settings.editor_header
+                painter.fillRect(header.mapTo(self, QPoint()).x(), 0, header.width(),
+                                 self._settings.scroll.mapTo(self, QPoint()).y(), QColor(self.theme.surface))
+            self._draw_cockpit(painter, strength)
+            # The headings have no panel tint of their own.
+            for side, limit in ((self.aircraft_scroll, .30), (self._settings.scroll, .56)):
+                if self.theme.light:
+                    limit = .28
+                if strength > limit:
+                    origin = side.mapTo(self, QPoint())
+                    painter.setOpacity(1 - limit / strength)
+                    painter.fillRect(origin.x(), 0, side.width(), origin.y(), QColor(self.theme.background))
+        elif not self._sidebar_width:
+            self._draw_cockpit(painter, .3)
         painter.setOpacity(1.0)
         self.draw_active_frame(painter)
         painter.end()
@@ -1578,6 +1915,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
             if self._preferences is not None:
                 self._preferences.remove("theme")
                 self._preferences.remove("groups")
+                self._preferences.remove("background")
                 self._preferences.sync()
             self._show_main_screen()
             self.set_status("Choose aircraft, then click Save & Apply.", GREEN)
@@ -1637,7 +1975,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         main = QVBoxLayout(workspace)
         main.setContentsMargins(0, 0, 0, 0)
         main.setSpacing(0)
-        self._header = WorkspaceHeader(self, self._ready, compact)
+        self._header = WorkspaceHeader(workspace, self, self._ready, compact)
         main.addWidget(self._header)
         columns = QHBoxLayout()
         columns.setSpacing(0)
@@ -1671,7 +2009,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         style = AircraftScrollStyle("Fusion")
         style.setParent(bar)
         bar.setStyle(style)
-        inner = QWidget()
+        inner = CockpitPanel()
         inner.setObjectName("aircraftList")
         items = QVBoxLayout(inner)
         items.setContentsMargins(inset-10, 0, inset-10-2 if compact else 7, 16)
@@ -1687,6 +2025,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         items.addWidget(self.no_aircraft)
         items.addStretch()
         scroll.setWidget(inner)
+        inner.setAutoFillBackground(False)
         left.addWidget(scroll, 1)
         self._divider = column_divider()
         columns.addWidget(self._divider)
@@ -1698,6 +2037,12 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._settings.changed.connect(self._mark_pending)
         self._settings.error.connect(lambda msg: self.set_status(msg, "#ff9986"))
         self._build_footer(main, compact)
+        self._header.banner.raise_()
+        self.appearance = AppearancePanel(workspace, self._header)
+        self.theme_picker = self.appearance.picker
+        self.theme_picker.currentTextChanged.connect(self._apply_theme)
+        self.opacity_slider = self.appearance.slider
+        self.opacity_slider.valueChanged.connect(self._set_background)
         self._apply_theme(self.theme_picker.currentText())
         self._read_activation()
         self._mark_pending()
@@ -1715,38 +2060,17 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._preferences.sync()
 
     def _build_footer(self, layout, compact):
-        self._bottom = DragBar()
+        self._bottom = WorkspaceFooter()
         self._bottom.setAttribute(Qt.WA_StyledBackground)
         self._bottom.setObjectName("footer")
-        self._bottom.setFixedHeight(62 if compact else 70)
+        self._bottom.setFixedHeight(56)
         footer = QHBoxLayout(self._bottom)
         footer.setContentsMargins(0, 0, 0, 0)
         footer.setSpacing(0)
         inset = 11 if compact else 23
-        sidebar = QWidget()
-        sidebar.setFixedWidth(self._sidebar_width)
-        left = QHBoxLayout(sidebar)
-        left.setContentsMargins(inset, 0, inset, 0)
-        left.setSpacing(8)
-        self._activation = QLabel()
-        left.addWidget(self._activation, 1)
-        self.theme_picker = ThemePicker(layout.parentWidget())
-        self.theme_picker.setAccessibleName("Color theme")
-        self.theme_picker.setToolTip("Color theme")
-        self.theme_picker.setCursor(Qt.PointingHandCursor)
-        for name, theme in THEMES.items():
-            self.theme_picker.addItem(name)
-            index = self.theme_picker.count() - 1
-            sample = QFont(theme.family)
-            sample.setPixelSize(14)
-            self.theme_picker.setItemData(index, sample, Qt.FontRole)
-            self.theme_picker.setItemData(index, theme.family, Qt.ToolTipRole)
-            if self.theme == theme:
-                self.theme_picker.setCurrentText(name)
-        self.theme_picker.setFixedSize(134 if compact else 142, 34)
-        self.theme_picker.currentTextChanged.connect(self._apply_theme)
-        left.addWidget(self.theme_picker)
-        footer.addWidget(sidebar)
+        self._activation = ActivationLabel(inset)
+        self._activation.setFixedWidth(self._sidebar_width)
+        footer.addWidget(self._activation)
         self._footer_divider = column_divider()
         footer.addWidget(self._footer_divider)
         right = QHBoxLayout()
@@ -1763,12 +2087,12 @@ class MainWindow(ActiveWindowFrame, QWidget):
         right.addWidget(self.status_lbl, 1)
         discard = self._btn_discard = QPushButton("Discard")
         discard.setObjectName("discard")
-        discard.setFixedSize(100 if compact else 119, 43)
+        discard.setFixedSize(90 if compact else 108, 38)
         discard.setToolTip("Undo unsaved aircraft selections and control changes.")
         discard.clicked.connect(self._discard)
         self._btn_apply = ApplyButton("Save && Apply")
         self._btn_apply.setObjectName("saveAll")
-        self._btn_apply.setFixedSize(150 if compact else 185, 43)
+        self._btn_apply.setFixedSize(140 if compact else 166, 38)
         self._btn_apply.setToolTip("Save this profile and apply the checked aircraft to Export.lua.")
         self._btn_apply.setEnabled(self._ready)
         self._btn_apply.clicked.connect(self._do_apply)
@@ -1777,41 +2101,71 @@ class MainWindow(ActiveWindowFrame, QWidget):
             right.addWidget(button)
         layout.addWidget(self._bottom)
 
+    def _set_background(self, percent, *, save=True):
+        self.background_percent = percent
+        self.appearance.value.setText(f"{percent}%")
+        custom = percent != self.theme.opacity_percent
+        self.appearance.reset.setEnabled(custom)
+        self.appearance.restore.setEnabled(custom or self.theme_picker.currentText() != DEFAULT_THEME)
+        if save and self._preferences is not None:
+            key = "background/" + self.theme_picker.currentText()
+            if custom:
+                self._preferences.setValue(key, percent)
+            else:
+                self._preferences.remove(key)
+        self.update()
+
     def _apply_theme(self, name):
         theme = THEMES[name]
         if theme != self.theme and self._preferences is not None:
             self._preferences.setValue("theme", name)
             self._preferences.sync()
         self.theme = theme
+        percent = theme.opacity_percent
+        if self._preferences is not None:
+            try:
+                saved = int(self._preferences.value("background/" + name, percent))
+                if 0 <= saved <= 100:
+                    percent = saved
+            except (TypeError, ValueError):
+                pass
+        self.opacity_slider.blockSignals(True)
+        self.opacity_slider.setValue(percent)
+        self.opacity_slider.blockSignals(False)
+        self._set_background(percent, save=False)
         self._settings.set_theme(theme)
         self._header.set_theme(theme)
-        self.theme_picker.set_theme(theme)
-        self.aircraft_sidebar.setStyleSheet("QWidget#aircraftSidebar {background:#111111;}" if theme.deck else "")
+        self.appearance.set_theme(theme)
         self.aircraft_search.set_theme(theme)
-        self.aircraft_scroll.widget().setStyleSheet(
-            f"QWidget#aircraftList {{background:{theme.surface};}}")
         self.no_aircraft.setStyleSheet(f"color:{theme.secondary};")
         size = 17 if self._settings.compact else 20 if theme.deck else 22
         self.aircraft_heading.set_theme(theme, size)
         for divider in (self._divider, self._footer_divider):
             divider.setStyleSheet(f"background:{theme.background if theme.deck else theme.line};")
-        apply_fill = theme.field if theme.deck else theme.accent
-        apply_text = theme.accent if theme.deck else theme.on_accent
+        classic = name == "Classic"
+        idle_fill = "#eeefeb" if classic else theme.field
+        idle_text = "#141713" if classic else theme.text
+        idle_border = idle_fill if classic else theme.mix(theme.text, .58)
+        pending_fill = "#ffcf48" if classic else theme.accent
         self._bottom.setStyleSheet(f"""
-            #footer {{background:{theme.surface}; border-top:1px solid {theme.line};}}
+            #footer {{background:transparent; border-top:1px solid {theme.line};}}
             QLabel {{font:14px '{theme.family}'; color:{theme.secondary};}}
             QPushButton {{font:16px '{theme.family}'; color:{theme.text}; border:1px solid {theme.line};
                          background:{theme.field}; border-radius:8px;}}
             QPushButton:hover, QPushButton:focus {{border-color:{theme.accent};}}
             QPushButton#discard:hover:enabled {{background:#522f2c; border-color:#d59489; color:#ffcbc1;}}
             QPushButton#discard:disabled {{color:{theme.mix(theme.text,.4)}; border-color:{theme.line};}}
-            QPushButton#saveAll {{font:bold 16px '{theme.family}'; color:{apply_text};
-                                 border:2px solid {theme.accent}; background:{apply_fill};}}
-            QPushButton#saveAll:hover, QPushButton#saveAll:focus {{background:{theme.mix(theme.on_accent, .10, theme.accent)}; color:{theme.on_accent};}}
-            QPushButton#saveAll:pressed {{background:{theme.bar};}}
+            QPushButton#saveAll {{font:bold 16px '{theme.family}'; color:{idle_text};
+                                 border:2px solid {idle_border}; background:{idle_fill};}}
+            QPushButton#saveAll[pending="true"]:enabled {{background:{pending_fill};
+                                 color:{theme.on_accent}; border-color:{pending_fill};}}
+            QPushButton#saveAll:enabled:hover, QPushButton#saveAll:enabled:focus {{border-color:{theme.accent};}}
+            QPushButton#saveAll[pending="true"]:enabled:hover,
+            QPushButton#saveAll[pending="true"]:enabled:focus {{border-color:{theme.mix(theme.on_accent, .35, pending_fill)};}}
+            QPushButton#saveAll:enabled:pressed {{padding:2px 0 0 0;}}
             QPushButton#saveAll:disabled {{background:{theme.track}; color:{theme.secondary}; border-color:{theme.line};}}
         """ + ("""
-            #footer {background:black; border-top:1px solid #333333;}
+            #footer {border-top:1px solid #333333;}
             QPushButton {font:bold 14px 'Segoe UI'; text-transform:uppercase; border-radius:4px;}
             QPushButton#saveAll {font:700 14px 'Segoe UI'; border-radius:4px;}
         """ if theme.deck else ""))
@@ -1821,7 +2175,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         if remaining >= 0:
             self._notice_timer.start(remaining)
             self._fit_attribution()
-        self._style_activation()
+        self._activation.set_status(self._activation.state, theme)
         for row in self._rows:
             row.highlight(row.current)
         self.update()
@@ -1869,9 +2223,7 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._activation_state = state
         if state == "active":
             self._paused = False
-        self._activation.setText("●  DSR " + ("paused" if self._paused and state == "inactive" else state))
-        self._activation.setProperty("active", state == "active")
-        self._style_activation()
+        self._activation.set_status("paused" if self._paused and state == "inactive" else state, self.theme)
         button = self._header.power_button
         button.setText({"active": "Deactivate", "inactive": "Activate", "unknown": "Unknown"}[state])
         self._sync_power_button(self._selected_keys())
@@ -1901,10 +2253,6 @@ class MainWindow(ActiveWindowFrame, QWidget):
                           (state == "inactive" and self._ready and bool(selected)))
         button.setToolTip(tip)
 
-    def _style_activation(self):
-        ink = self.theme.accent if self._activation.property("active") else self.theme.secondary
-        self._activation.setStyleSheet(f"color:{ink};")
-
     def _selected_keys(self):
         return {row.key for row in self._rows if row._checked}
 
@@ -1913,7 +2261,9 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self.aircraft_count.setText(f"{len(selected)} of {len(self._rows)} selected")
         self._sync_power_button(selected)
         changes = len(selected ^ self._saved_keys) + self._settings.change_count()
-        self._btn_discard.setEnabled(bool(changes) and not self._paused)
+        pending = bool(changes) and not self._paused
+        self._btn_discard.setEnabled(pending)
+        self._btn_apply.set_pending(pending)
         if self._paused:
             self.set_status("Read only · Click Activate to edit.", self.theme.secondary)
         else:
@@ -2232,14 +2582,20 @@ def open_main_window():
     return window
 
 
+def application_icon():
+    # Use the same multi-resolution artwork as the Windows executable.
+    icon = QIcon(os.path.join(LUA_SRC_DIR, "taskbar.ico"))
+    if icon.availableSizes():
+        return icon
+    return QIcon(os.path.join(LUA_SRC_DIR, "dsricon.png"))
+
+
 if __name__ == "__main__":
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication(sys.argv)
     app.setStyleSheet(STYLE)
-    icon_path = os.path.join(THIS_DIR, "DSR", "dsricon.png")
-    if os.path.isfile(icon_path):
-        app.setWindowIcon(QIcon(icon_path))
+    app.setWindowIcon(application_icon())
     win = open_main_window()
     if win is None:
         sys.exit(0)

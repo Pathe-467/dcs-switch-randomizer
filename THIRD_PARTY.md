@@ -19,8 +19,9 @@ or used with permission. The following files also appear in the source ZIP.
 | Artwork | Files in `DSR/` | Use |
 | --- | --- | --- |
 | DSR wordmark | `dsrlogo1.png`, `dsrbanner4.png` | Application header and project branding |
-| DSR icon | `dsricon.png`, `dsricon.ico` | Window and Windows executable |
-| Cockpit panels | `left-side-bg.png`, `right-side-bg.png` | Interface backgrounds |
+| DSR icon | `dsricon.png` | Original artwork and window icon fallback |
+| Windows icon | `taskbar.ico`, `taskbar.svg` (editable source) | Window, taskbar and Windows executable |
+| Cockpit panel | `cockpit-panel.png` | Installer and workspace background |
 
 The software license does not grant additional rights to these images or
 project branding. Existing permissions remain in place. For questions about
