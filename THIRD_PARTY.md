@@ -23,6 +23,9 @@ or used with permission. The following files also appear in the source ZIP.
 | Windows icon | `taskbar.ico`, `taskbar.svg` (editable source) | Window, taskbar and Windows executable |
 | Cockpit panel | `cockpit-panel.png` | Installer and workspace background |
 
+The README screenshots in `docs/screenshots/` show the DSR interface and are
+included in both the Windows and source archives.
+
 The software license does not grant additional rights to these images or
 project branding. Existing permissions remain in place. For questions about
 reuse, contact Onur Karabiber at <dcsswitchrandomizer@gmail.com>.

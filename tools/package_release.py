@@ -12,6 +12,8 @@ from cockpit_policy import is_locked
 
 ROOT = DSR.parent
 DOCS = ["LICENSE", "THIRD_PARTY.md", "README.md", "MAPPINGS.md", "version.txt"]
+DOCS.extend("docs/screenshots/" + image for image in
+            ("hornet-classic.png", "tomcat-lighting.png", "olive-settings.png", "huey-paused.png"))
 notes = "release-notes/v" + (ROOT / "version.txt").read_text(encoding="utf8").strip() + ".md"
 if (ROOT / notes).is_file():
     DOCS.append(notes)

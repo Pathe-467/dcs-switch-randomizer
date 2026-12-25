@@ -4,6 +4,28 @@ All notable changes to DCS Switch Randomizer (DSR) are documented here.
 
 ---
 
+## [v3.1.0] — 2026-12-25
+
+### Added
+
+- 44 selectable profiles covering 62 DCS unit names and 1,987 controls. The
+  29 profiles based on published DCS-BIOS mappings retain their beta labels.
+- A single workspace with aircraft search, control groups, alphabetical
+  filters, editable probability bars and fixed or randomized knob positions.
+- Eleven themes with individual cockpit background settings, a Windows icon
+  and status badges. Classic starts at 50% opacity and Olive at 60%.
+
+### Changed
+
+- Fresh installs start with no aircraft selected. Deactivate pauses editing
+  and Activate restores the saved selection. Discard reverts pending edits.
+- Installation and updates preserve unrelated export hooks. Backup and
+  rollback handling protects existing files during changes.
+- Updated cockpit mappings, command guards and defaults. The final release
+  keeps the profiles and commands from beta 7.
+- The Windows ZIP includes the source, license information, build instructions
+  and README screenshots. DSR software is licensed under GPL-3.0-only.
+
 ## [v3.0.1] — 2026-06-18
 
 ### Added

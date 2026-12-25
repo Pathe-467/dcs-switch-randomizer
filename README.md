@@ -1,12 +1,12 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.7 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0 · Windows · Community utility for DCS World 2.9**
 
 **THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.**
 
 Created by Onur Karabiber · <dcsswitchrandomizer@gmail.com> · [Report a bug](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
 
-[What's new in this beta](release-notes/v3.1.0-beta.7.md) · [Download Windows releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
+[Download the Windows ZIP](https://github.com/Pathe-467/dcs-switch-randomizer/releases/download/v3.1.0/dcs-switch-randomizer-v3.1.0.zip) · [What's new in 3.1.0](release-notes/v3.1.0.md)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -32,8 +32,7 @@ There are **44 selectable profiles** covering **62 DCS unit names**.
 Use **All Controls (A-Z)** to browse an aircraft alphabetically or open
 **Groups** to focus on one system. You can pause and resume DSR without
 reselecting aircraft.
-Beta 3 added 222 controls across 29 profiles, bringing the total to 1,987.
-Of these additions, 162 are enabled within their profiles and 60 are optional.
+The profiles contain **1,987 controls** in total, including optional and locked controls.
 To try the C-130J pull switches or F-100D breakers, choose the **Disabled**
 filter and enable the controls you want. Update keeps your aircraft selection.
 Profiles vary in scope. Some cover most of a cockpit and others cover a few
@@ -68,7 +67,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.7.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows

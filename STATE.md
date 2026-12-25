@@ -10,8 +10,8 @@ Repo: `github.com/Pathe-467/dcs-switch-randomizer`.
 
 ## Development status
 
-The latest stable version is **3.0.1**. The published GitHub preview is
-**3.1.0-beta.7** with 1,987 controls. The maintainer has deferred distribution
+The latest stable version is **3.1.0** with 1,987 controls. It retains the
+beta 7 cockpit mappings. The maintainer has deferred distribution
 through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
 when preparing the next release.
 The application displays an ED independence notice, Pathe and the project mailbox

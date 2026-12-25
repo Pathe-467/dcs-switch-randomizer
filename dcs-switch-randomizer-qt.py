@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.7
+# dcs-switch-randomizer-qt.py v3.1.0
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -32,7 +32,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.7"
+APP_VERSION_FALLBACK = "3.1.0"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),

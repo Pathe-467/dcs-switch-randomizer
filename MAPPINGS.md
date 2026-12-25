@@ -1,6 +1,6 @@
-# Cockpit mappings for 3.1.0-beta.7
+# Cockpit mappings for 3.1.0
 
-Beta 7 retains the beta 6 profiles and commands. Alphabetical sorting and
+Version 3.1.0 retains the beta 7 profiles and commands. Alphabetical sorting and
 control groups change only the display order. Lua commands retain their
 original profile order.
 
@@ -230,7 +230,7 @@ argument numbers with different controls.
 - Compare the [DCS-BIOS module catalog](https://github.com/DCS-Skunkworks/dcs-bios/tree/main/Scripts/DCS-BIOS/lib/modules/aircraft_modules)
   and [Tomcat mappings](https://github.com/dcs-bios/module-f-14b/blob/master/F-14B.lua).
   The local UH-1H counter gives 3021 + 74 = 3095. This supersedes the 30295
-  value from 3.0.1 for this test build.
+  value from 3.0.1.
 - The [ARC-210 discussion](https://forum.dcs.world/topic/351376-how-to-control-arc-210-function-dial-using-performclickableaction/)
   and [direct command reports](https://forum.dcs.world/topic/386372-device-functionality-when-using-direct-commands/)
   illustrate why a matching ID cannot guarantee a working setting.
