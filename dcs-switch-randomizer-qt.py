@@ -1,4 +1,4 @@
-# dcs-switch-randomizer-qt.py v3.1.0-beta.6
+# dcs-switch-randomizer-qt.py v3.1.0-beta.7
 # PyQt5 port of DCS Switch Randomizer (DSR)
 # Place this file next to the DSR\ folder.
 
@@ -32,7 +32,7 @@ except Exception:
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 APP_TITLE            = "DCS Switch Randomizer"
-APP_VERSION_FALLBACK = "3.1.0-beta.6"
+APP_VERSION_FALLBACK = "3.1.0-beta.7"
 
 AIRCRAFT = [
     ("F/A-18C Hornet",     "fa18c"),
@@ -671,7 +671,7 @@ class TitleBar(DragBar):
 NOTICE_REVISION = "1"  # Attribution does not change what users acknowledge.
 ED_NOTICE = "THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA."
 PROJECT_CONTACT = "dcsswitchrandomizer@gmail.com"
-CREATOR = "Onur Karabiber"
+CREATOR = "Pathe"
 CREATOR_LINE = f"{CREATOR}  ·  {PROJECT_CONTACT}"
 
 

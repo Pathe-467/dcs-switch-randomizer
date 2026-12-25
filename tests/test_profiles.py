@@ -1461,6 +1461,7 @@ class Installer(unittest.TestCase):
                 normal = gui.open_main_window()
                 self.addCleanup(normal.hide)
                 self.assertIn(gui.ED_NOTICE, normal.status_lbl.text())
+                self.assertIn("Pathe", normal.status_lbl.text())
                 self.assertIn(gui.PROJECT_CONTACT, normal.status_lbl.text())
                 self.assertIn(gui.PROJECT_CONTACT, normal.status_lbl.toolTip())
                 self.assertTrue(normal._notice_timer.isActive())

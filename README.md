@@ -1,12 +1,12 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0-beta.6 · Windows · Community beta for DCS World 2.9**
+**DSR 3.1.0-beta.7 · Windows · Community beta for DCS World 2.9**
 
 **THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.**
 
 Created by Onur Karabiber · <dcsswitchrandomizer@gmail.com> · [Report a bug](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
 
-[What's new in this beta](release-notes/v3.1.0-beta.6.md) · [Download Windows releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
+[What's new in this beta](release-notes/v3.1.0-beta.7.md) · [Download Windows releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -53,7 +53,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0-beta.6.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.0-beta.7.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows
@@ -312,6 +312,7 @@ mocked DCS functions in Lua 5.1.
 py -3.11 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r requirements-build.txt
+$env:QT_QPA_FONTDIR = Join-Path $env:WINDIR 'Fonts'
 & $python -B -m unittest discover -s tests
 $version = (Get-Content -Raw version.txt).Trim()
 $name = "dcs-switch-randomizer-v$version"

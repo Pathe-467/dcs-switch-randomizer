@@ -1,6 +1,6 @@
-# Cockpit mappings for 3.1.0-beta.6
+# Cockpit mappings for 3.1.0-beta.7
 
-Beta 6 retains the beta 5 profiles and commands. Alphabetical sorting and
+Beta 7 retains the beta 6 profiles and commands. Alphabetical sorting and
 control groups change only the display order. Lua commands retain their
 original profile order.
 

@@ -45,8 +45,7 @@ class StartupTests(unittest.TestCase):
                 try:
                     self.assertEqual(dialog.findChild(gui.QLabel, "independent").text(), gui.ED_NOTICE)
                     creator = dialog.findChild(gui.QLabel, "creator").text()
-                    self.assertIn(gui.CREATOR, creator)
-                    self.assertIn(gui.PROJECT_CONTACT, creator)
+                    self.assertEqual(creator, f"Pathe  ·  {gui.PROJECT_CONTACT}")
                     for label in dialog.findChildren(gui.QLabel):
                         if label.wordWrap():
                             self.assertGreaterEqual(label.height(), label.heightForWidth(label.width()))

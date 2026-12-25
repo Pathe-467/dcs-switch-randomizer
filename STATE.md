@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-12-24 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
+> Last updated: 2026-12-25 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
 
 ## What this project is
 
@@ -11,12 +11,12 @@ Repo: `github.com/Pathe-467/dcs-switch-randomizer`.
 ## Development status
 
 The latest stable version is **3.0.1**. The published GitHub preview is
-**3.1.0-beta.6** with 1,987 controls. The maintainer has deferred distribution
+**3.1.0-beta.7** with 1,987 controls. The maintainer has deferred distribution
 through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
 when preparing the next release.
-The working tree adds an ED independence notice and the project mailbox
+The application displays an ED independence notice, Pathe and the project mailbox
 <dcsswitchrandomizer@gmail.com>. Keep GitHub Issues for bug reports.
-The acknowledgement terms are unchanged. The published beta.6 ZIP is unchanged.
+The acknowledgement terms are unchanged from beta.6.
 Before submitting to User Files, check the contact requirement and artwork
 evidence with ED. See `release-notes/ED-UPLOAD.md`.
 The 222 additions across 29 profiles include 60 opt-in controls. A new or
