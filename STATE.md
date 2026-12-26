@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-12-25 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
+> Last updated: 2026-12-26 — this file is a snapshot, not a history. Update it when work starts/ends on something; don't let it drift from reality. The append-only record of what shipped lives in `CHANGELOG.md` — this file should not duplicate that.
 
 ## What this project is
 
@@ -10,7 +10,7 @@ Repo: `github.com/Pathe-467/dcs-switch-randomizer`.
 
 ## Development status
 
-The latest stable version is **3.1.0** with 1,987 controls. It retains the
+The latest stable version is **3.1.1** with 1,987 controls. It retains the
 beta 7 cockpit mappings. The maintainer has deferred distribution
 through DCS User Files. Follow the [versioning policy](skills/release_process.md#choosing-a-version)
 when preparing the next release.

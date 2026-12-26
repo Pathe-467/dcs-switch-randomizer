@@ -4,6 +4,19 @@ All notable changes to DCS Switch Randomizer (DSR) are documented here.
 
 ---
 
+## [v3.1.1] — 2026-12-26
+
+### Changed
+
+- **Groups** opens by default on fresh installs and reinstalls. Click an
+  aircraft name to see its groups without enabling it. Updates preserve
+  the saved layout.
+- Olive Classic uses Consolas and Olive Flight Deck uses Segoe UI. Midnight
+  now uses Arial.
+- Classic and Flight Deck default to 100% background opacity, Olive Classic
+  to 70%, and Olive and Olive Flight Deck to 60%. Each theme remembers its
+  own setting.
+
 ## [v3.1.0] — 2026-12-25
 
 ### Added

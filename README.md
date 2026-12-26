@@ -1,12 +1,12 @@
 # DCS Switch Randomizer
 
-**DSR 3.1.0 · Windows · Community utility for DCS World 2.9**
+**DSR 3.1.1 · Windows · Community utility for DCS World 2.9**
 
 **THIS MATERIAL IS NOT MADE OR SUPPORTED BY EAGLE DYNAMICS SA.**
 
 Created by Onur Karabiber · <dcsswitchrandomizer@gmail.com> · [Report a bug](https://github.com/Pathe-467/dcs-switch-randomizer/issues)
 
-[Download the Windows ZIP](https://github.com/Pathe-467/dcs-switch-randomizer/releases/download/v3.1.0/dcs-switch-randomizer-v3.1.0.zip) · [What's new in 3.1.0](release-notes/v3.1.0.md)
+[Download the Windows ZIP](https://github.com/Pathe-467/dcs-switch-randomizer/releases/download/v3.1.1/dcs-switch-randomizer-v3.1.1.zip) · [What's new in 3.1.1](release-notes/v3.1.1.md)
 
 Start a cold mission and check the cockpit before you reach for the battery.
 A light may still be on, a radio dial may need adjusting, or a switch may be
@@ -67,7 +67,7 @@ installing or updating.**
 1. Close DCS. Extract the entire Windows ZIP into its own folder outside DCS
    and Saved Games. Keep the EXE, `version.txt` and `DSR` together. Leave
    `DSR-source.zip` compressed unless you want to build from source.
-2. Run `dcs-switch-randomizer-v3.1.0.exe`. On first launch, read
+2. Run `dcs-switch-randomizer-v3.1.1.exe`. On first launch, read
    **Before you continue**. **View License** opens the included license
    offline. Check the box and click **Continue**, or **Exit** to quit
    before DSR looks for DCS. DSR remembers this notice for your Windows

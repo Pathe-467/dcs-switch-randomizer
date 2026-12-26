@@ -1,6 +1,6 @@
-# Cockpit mappings for 3.1.0
+# Cockpit mappings for 3.1.1
 
-Version 3.1.0 retains the beta 7 profiles and commands. Alphabetical sorting and
+Version 3.1.1 retains the profiles and commands from 3.1.0. Alphabetical sorting and
 control groups change only the display order. Lua commands retain their
 original profile order.
 
