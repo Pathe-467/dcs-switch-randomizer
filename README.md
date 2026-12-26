@@ -13,6 +13,14 @@ A light may still be on, a radio dial may need adjusting, or a switch may be
 in a position you didn't expect. DSR lets you decide which controls can
 change and how often.
 
+## Video tutorial
+
+[![Watch the DCS Switch Randomizer v3.1.1 tutorial on YouTube](https://i.ytimg.com/vi/xZsQWS-UKdg/mqdefault.jpg)](https://youtu.be/xZsQWS-UKdg)
+
+[Watch the installation and setup guide on YouTube](https://youtu.be/xZsQWS-UKdg).
+Follow along in the F/A-18C Hornet to give Anti Skid a 10% chance of starting
+OFF and set the AMPCD brightness input to a fixed 65%.
+
 ## Screenshots
 
 [![F/A-18C Hornet in Classic with six aircraft selected, control groups open and switch probabilities visible](docs/screenshots/hornet-classic.png)](docs/screenshots/hornet-classic.png)
