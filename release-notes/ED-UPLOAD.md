@@ -13,10 +13,19 @@ eğitim videosunun bağlantısını kontrol et.
 | Unit | Other |
 | Map | Any map |
 | File | dcs-switch-randomizer-v3.1.1.zip |
-| Picture | [picture.png](picture.png) |
-| Screenshots | [01-aircraft.png](01-aircraft.png), [02-hornet.png](02-hornet.png), [03-apache.png](03-apache.png), [04-viper.png](04-viper.png), [05-notice.png](05-notice.png) |
+| Picture | [picture.png](picture.png) · DSR uygulama simgesi |
+| Screenshots | Aşağıdaki altı PNG dosyasını sırayla seç. |
 
-ZIP dosyasını olduğu gibi seç. İçindeki kaynak arşivini ayrıca yüklemen gerekmiyor. Beşinci görsel ilk açılış uyarısını gösteriyor. Altıncı kutu boş kalabilir.
+ZIP dosyasını olduğu gibi seç. İçindeki kaynak arşivini ayrıca yüklemen gerekmiyor.
+
+| Sıra | Dosya | Görüntü |
+| --- | --- | --- |
+| 1 | [01-aircraft.png](01-aircraft.png) | Classic · Videodaki Hornet örneğiyle Anti Skid OFF %10 ve AMPCD parlaklık girdisi %65 |
+| 2 | [02-hornet.png](02-hornet.png) | Olive Classic · Hornet profilinde HUD araması ve Switches filtresi |
+| 3 | [03-apache.png](03-apache.png) | Flight Deck · AH-64D aydınlatma ayarları, DSR paused ve Activate |
+| 4 | [04-viper.png](04-viper.png) | Olive Flight Deck · F-16C profilinde Settings paneli ve %60 arka plan opaklığı |
+| 5 | [05-notice.png](05-notice.png) | İlk açılıştaki yedekleme ve sorumluluk uyarısı |
+| 6 | [06-tomcat.png](06-tomcat.png) | Mint · F-14A/B aydınlatma grubunda sabit ve rastgele düğme ayarları |
 
 [GitHub releases](https://github.com/Pathe-467/dcs-switch-randomizer/releases)
 
