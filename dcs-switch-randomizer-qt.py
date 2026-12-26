@@ -2030,9 +2030,12 @@ class MainWindow(ActiveWindowFrame, QWidget):
         self._divider = column_divider()
         columns.addWidget(self._divider)
         self._settings = SettingsPanel(None, self.scripts_dir, width < 1134, theme=self.theme)
-        if self._preferences is not None:
-            self._settings.groups_toggle.setChecked(self._preferences.value("groups", False, type=bool))
-            self._settings.groups_toggle.toggled.connect(self._save_layout)
+        groups_toggle = self._settings.groups_toggle
+        groups_toggle.setVisible(self._ready)
+        if self._ready:
+            groups_toggle.setChecked(self._preferences is None or self._preferences.value("groups", True, type=bool))
+            if self._preferences is not None:
+                groups_toggle.toggled.connect(self._save_layout)
         columns.addWidget(self._settings, 1)
         self._settings.changed.connect(self._mark_pending)
         self._settings.error.connect(lambda msg: self.set_status(msg, "#ff9986"))

@@ -91,21 +91,27 @@ class Theme(NamedTuple):
 
 
 DEFAULT_THEME = "Classic"
+_CLASSIC = Theme("#111111", "#101313", "#191d1d", "#edf0ef", "#dddddd",
+                 "#9ae69b", "#9ae69b", "#353e3b", "#111111", 18, "Consolas", panel_alpha=234, opacity_percent=100)
+_FLIGHT_DECK = Theme("#000000", "#111111", "#111111", "#ffffff", "#a0a0a0",
+                     "#99ee99", "#90ee90", "#242424", "#000000", 0, "Segoe UI", deck=True, opacity_percent=100)
+_OLIVE = Theme("#1a2019", "#20251d", "#2a3126", "#dce2cf", "#b9c4aa",
+               "#bed283", "#a7bb72", "#424c39", "#1d231a", 6, "Bahnschrift", opacity_percent=60)
+
 THEMES = {
-    "Flight Deck": Theme("#000000", "#111111", "#111111", "#ffffff", "#a0a0a0",
-                         "#99ee99", "#90ee90", "#242424", "#000000", 0, "Segoe UI", deck=True),
+    "Flight Deck": _FLIGHT_DECK,
     "Dim": Theme("#141819", "#15191a", "#1d2223", "#adb8b5", "#99a7a3",
                  "#81ad90", "#6a9179", "#333c39", "#171b1b", 0, "Calibri"),
-    "Classic": Theme("#111111", "#101313", "#191d1d", "#edf0ef", "#dddddd",
-                     "#9ae69b", "#9ae69b", "#353e3b", "#111111", 18, "Consolas", panel_alpha=234),
+    "Classic": _CLASSIC,
     "Midnight": Theme("#101725", "#121c2c", "#1c283d", "#d6e3f7", "#abbdd7",
-                      "#91bcff", "#79a7ea", "#354661", "#121d30", 4, "Verdana"),
+                      "#91bcff", "#79a7ea", "#354661", "#121d30", 4, "Arial"),
     "Ocean": Theme("#0c2127", "#0f262e", "#17343c", "#d0e9eb", "#a4c6cb",
                    "#66d4c9", "#58bdb5", "#30515a", "#102931", 5, "Trebuchet MS"),
     "Ember": Theme("#241b19", "#281f1c", "#352925", "#f1ded1", "#d0b7aa",
                    "#ffae75", "#e99a62", "#56423a", "#261d1b", 4, "Georgia"),
-    "Olive": Theme("#1a2019", "#20251d", "#2a3126", "#dce2cf", "#b9c4aa",
-                   "#bed283", "#a7bb72", "#424c39", "#1d231a", 6, "Bahnschrift", opacity_percent=60),
+    "Olive": _OLIVE,
+    "Olive Classic": _OLIVE._replace(family=_CLASSIC.family, opacity_percent=70),
+    "Olive Flight Deck": _OLIVE._replace(family=_FLIGHT_DECK.family),
     "Amethyst": Theme("#1e1b29", "#24202f", "#302a40", "#e4dff2", "#c5b9da",
                       "#c5a5f2", "#b091db", "#4e435f", "#211e2d", 0, "Candara"),
     "Graphite": Theme("#1c1d20", "#202124", "#2b2d31", "#e1e3e7", "#bec2c9",
@@ -1361,7 +1367,12 @@ class GroupList(QScrollArea):
         layout.addWidget(self.heading)
         layout.addSpacing(7)
         self.buttons = {}
-        for name in ["", *sorted(counts)]:
+        if not cards:
+            hint = QLabel("Choose an aircraft to see its groups.")
+            hint.setObjectName("groupHint")
+            hint.setWordWrap(True)
+            layout.addWidget(hint)
+        for name in (["", *sorted(counts)] if cards else []):
             label = name or "All groups"
             count = counts.get(name, len(cards))
             button = QPushButton(label.replace("&", "&&"))
@@ -1380,7 +1391,8 @@ class GroupList(QScrollArea):
             layout.addWidget(button)
             self.buttons[name] = button
         layout.addStretch()
-        self.buttons[""].setChecked(True)
+        if cards:
+            self.buttons[""].setChecked(True)
         self.setWidget(body)
         body.setAutoFillBackground(False)
         self._style_heading()
@@ -1398,6 +1410,7 @@ class GroupList(QScrollArea):
         size = 13 if self.width() < 180 else 14
         self.setStyleSheet(scroll_area_style(t.surface, t.scroll_thumb) + f"""
             QWidget#groupBody {{background:transparent; border-right:1px solid {t.line};}}
+            QLabel#groupHint {{font:{size}px '{t.family}'; color:{t.secondary}; padding:6px;}}
             QPushButton {{font:{size}px '{t.family}'; text-align:left; padding:0 0 0 8px;
                 color:{t.text}; background:transparent; border:0; border-left:3px solid transparent;}}
             QPushButton:hover, QPushButton:focus {{background:{t.track};}}
@@ -1460,7 +1473,7 @@ class SettingsPanel(QWidget):
         self.groups_toggle.setCheckable(True)
         self.groups_toggle.setFixedSize(72 if compact else 90, 38)
         self.groups_toggle.toggled.connect(self._toggle_groups)
-        tools.addWidget(self.groups_toggle)
+        tools.addWidget(self.groups_toggle, 0, Qt.AlignLeft)
         self.search = SearchField("Find a switch or knob")
         tools.addWidget(self.search, 1)
         self.filter = ThemeCombo()
@@ -1583,7 +1596,7 @@ class SettingsPanel(QWidget):
             self.scroll.widget().setEnabled(not paused)
 
     def _toggle_groups(self, visible):
-        self.groups.setVisible(bool(self._key) and visible)
+        self.groups.setVisible(visible)
         if not visible and self._group:
             self.groups.buttons[""].setChecked(True)
             self._select_group("")
@@ -1646,8 +1659,8 @@ class SettingsPanel(QWidget):
         self._dirty = False
         self._group = ""
         self.groups.populate(cards)
-        self.groups.setVisible(bool(key) and self.groups_toggle.isChecked())
-        for widget in (self.groups_toggle, self.search, self.filter):
+        self.groups.setVisible(self.groups_toggle.isChecked())
+        for widget in (self.search, self.filter):
             widget.setVisible(bool(key))
         self._update_title()
         old = self.scroll.takeWidget()

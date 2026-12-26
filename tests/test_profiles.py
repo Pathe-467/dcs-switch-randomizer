@@ -14,7 +14,7 @@ from lupa.lua51 import LuaRuntime
 from PyQt5.QtWidgets import QStyle, QStyleOptionComboBox, QStyleOptionSlider, QLabel, QToolTip
 from PyQt5.QtCore import QEvent, QPoint, QRect, Qt
 from PyQt5.QtGui import QImage, QMouseEvent, QPalette
-from PyQt5.QtTest import QTest
+from PyQt5.QtTest import QSignalSpy, QTest
 from cockpit_policy import LOCKED, is_locked
 from tools.build_guards import guards
 from tools import audit_bios
@@ -667,11 +667,19 @@ class Installer(unittest.TestCase):
         self.assertFalse(any(row.current for row in w._rows))
         self.assertIsNone(w._settings._key)
         self.assertTrue(w._settings.empty.isVisible())
+        self.assertTrue(w._settings.groups_toggle.isVisible())
+        self.assertTrue(w._settings.groups.isVisible())
+        self.assertFalse(w._settings.groups.buttons)
+        w._settings.groups_toggle.click()
+        self.assertFalse(w._settings.groups.isVisible())
+        w._settings.groups_toggle.click()
         self.assertFalse(w._header.power_button.isEnabled())
         self.assertFalse(w._btn_discard.isEnabled())
         self.assertFalse((scripts / "Export.lua").exists())
         w._rows[2].check.click()
         self.assertEqual(w._settings._key, "f5e")
+        self.assertTrue(w._settings.groups.isVisible())
+        self.assertIn("", w._settings.groups.buttons)
         self.assertEqual(w._selected_keys(), {"f5e"})
         w._btn_discard.click()
         self.assertFalse(w._selected_keys())
@@ -1219,8 +1227,9 @@ class Installer(unittest.TestCase):
         prefs.setValue("theme", "Classic+")
         w, _ = self.workspace(["fa18c"])
         self.assertEqual(w.theme_picker.currentText(), "Classic")
-        self.assertEqual(w.background_percent, 50)
-        self.assertEqual(w.opacity_slider.value(), 50)
+        self.assertEqual(w.background_percent, 100)
+        self.assertEqual(w.opacity_slider.value(), 100)
+        self.assertEqual(w.appearance.restore.text(), "Restore Classic · 100%")
         self.assertFalse(w.appearance.reset.isEnabled())
         original = w.grab().toImage()
         w.opacity_slider.setValue(0)
@@ -1294,7 +1303,7 @@ class Installer(unittest.TestCase):
         w._settings._cards[0].chk.click()
         restore.click()
         self.assertEqual(w.theme_picker.currentText(), "Classic")
-        self.assertEqual(w.opacity_slider.value(), 50)
+        self.assertEqual(w.opacity_slider.value(), 100)
         self.assertFalse(restore.isEnabled())
         self.assertFalse(w._preferences.contains("background/Classic"))
         self.assertTrue(w._settings._dirty)
@@ -1318,7 +1327,8 @@ class Installer(unittest.TestCase):
         for name, theme in gui.THEMES.items():
             w.theme_picker.setCurrentText(name)
             self.app.processEvents()
-            expected = 60 if name == "Olive" else 50
+            expected = {"Classic": 100, "Flight Deck": 100, "Olive": 60,
+                        "Olive Classic": 70, "Olive Flight Deck": 60}.get(name, 50)
             self.assertEqual(slider.value(), expected, name)
             self.assertFalse(w.appearance.reset.isEnabled())
             slider.setValue(0)
@@ -1377,18 +1387,56 @@ class Installer(unittest.TestCase):
         self.addCleanup(other.hide)
         self.assertEqual(other.opacity_slider.value(), 83)
         other.appearance.reset.click()
-        self.assertEqual(other.opacity_slider.value(), 50)
+        self.assertEqual(other.opacity_slider.value(), 100)
         other.theme_picker.setCurrentText("Flight Deck")
         self.assertEqual(other.opacity_slider.value(), deck)
+        other.appearance.reset.click()
+        self.assertEqual(other.opacity_slider.value(), 100)
+        self.assertFalse(other._preferences.contains("background/Flight Deck"))
         other._preferences.setValue("background/Olive", "bad")
         other.theme_picker.setCurrentText("Olive")
         self.assertEqual(other.opacity_slider.value(), gui.THEMES["Olive"].opacity_percent)
+
+    def test_olive_variants_share_palette_and_remember_independent_opacity(self):
+        w, scripts = self.workspace(["fa18c"])
+        picker = w.theme_picker
+        w._header.settings_button.click()
+        base = gui.THEMES["Olive"]
+        self.assertEqual(base.family, "Bahnschrift")
+        choices = [("Olive", "Olive", 35), ("Olive Classic", "Classic", 45),
+                   ("Olive Flight Deck", "Flight Deck", 70)]
+        for name, source, percent in choices:
+            picker.showPopup()
+            self.app.processEvents()
+            index = picker.model().index(picker.findText(name), 0)
+            self.assertTrue(index.isValid())
+            picker.menu.scrollTo(index)
+            QTest.mouseClick(picker.menu.viewport(), Qt.LeftButton,
+                             pos=picker.menu.visualRect(index).center())
+            self.app.processEvents()
+            self.assertEqual(picker.currentText(), name)
+            default = 70 if name == "Olive Classic" else 60
+            self.assertEqual(w.theme, base._replace(family=gui.THEMES[source].family, opacity_percent=default))
+            self.assertEqual(w.opacity_slider.value(), default)
+            opt = QStyleOptionComboBox()
+            picker.initStyleOption(opt)
+            field = picker.style().subControlRect(QStyle.CC_ComboBox, opt, QStyle.SC_ComboBoxEditField, picker)
+            self.assertGreaterEqual(field.width(), picker.fontMetrics().horizontalAdvance(name), name)
+            w.opacity_slider.setValue(percent)
+        w.hide()
+        with patch.object(gui, "find_dcs_scripts_dirs", return_value=[str(scripts)]):
+            reopened = gui.MainWindow()
+        self.addCleanup(reopened.hide)
+        self.assertEqual(reopened.theme_picker.currentText(), "Olive Flight Deck")
+        for name, _, percent in choices:
+            reopened.theme_picker.setCurrentText(name)
+            self.assertEqual(reopened.opacity_slider.value(), percent)
 
     def test_theme_fonts_apply_to_open_and_new_controls(self):
         w, _ = self.workspace(["fa18c"])
         self.assertEqual(gui.DEFAULT_THEME, "Classic")
         self.assertEqual(w.theme_picker.currentText(), gui.DEFAULT_THEME)
-        families = [t.family for t in gui.THEMES.values()]
+        families = [t.family for name, t in gui.THEMES.items() if name not in ("Olive Classic", "Olive Flight Deck")]
         self.assertEqual(len(set(families)), len(families))
         d = w._settings
         for i, (name, theme) in enumerate(gui.THEMES.items()):
@@ -1500,10 +1548,10 @@ class Installer(unittest.TestCase):
         desktop.start()
         self.addCleanup(desktop.stop)
         w, scripts = self.workspace(["fa18c"])
-        self.assertFalse(w._settings.groups_toggle.isChecked())
-        self.assertFalse(w._settings.groups.isVisible())
-        w._settings.groups_toggle.click()
+        self.assertTrue(w._settings.groups_toggle.isChecked())
         self.assertTrue(w._settings.groups.isVisible())
+        w._settings.groups_toggle.click()
+        self.assertFalse(w._settings.groups.isVisible())
         w.theme_picker.setCurrentText("Mint")
         w.hide()
 
@@ -1541,10 +1589,10 @@ class Installer(unittest.TestCase):
 
         reopened = open_window()
         check_palette(reopened, "Mint")
-        self.assertTrue(reopened._settings.groups.isVisible())
+        self.assertFalse(reopened._settings.groups.isVisible())
         reopened._do_update()
         check_palette(reopened, "Mint")
-        self.assertTrue(reopened._settings.groups.isVisible())
+        self.assertFalse(reopened._settings.groups.isVisible())
         with patch.object(reopened, "_info"), patch.object(reopened, "_err") as error:
             reopened._do_uninstall()
             error.assert_not_called()
@@ -1552,16 +1600,19 @@ class Installer(unittest.TestCase):
         self.assertIsNone(installer._settings)
         with patch.object(gui, "acknowledge_notice", return_value=True):
             installer._do_install()
+        self.app.processEvents()
         self.assertFalse(installer._selected_keys())
+        self.assertIsNone(installer._settings._key)
+        self.assertTrue(installer._settings.groups.isVisible())
         check_palette(installer, "Classic")
-        self.assertEqual(installer.opacity_slider.value(), 50)
-        self.assertFalse(installer._settings.groups.isVisible())
+        self.assertEqual(installer.opacity_slider.value(), 100)
+        self.assertTrue(installer._settings.groups.isVisible())
         installer.hide()
         fresh = open_window()
         check_palette(fresh, "Classic")
-        self.assertEqual(fresh.opacity_slider.value(), 50)
-        self.assertFalse(fresh._settings.groups_toggle.isChecked())
-        self.assertFalse(fresh._settings.groups.isVisible())
+        self.assertEqual(fresh.opacity_slider.value(), 100)
+        self.assertTrue(fresh._settings.groups_toggle.isChecked())
+        self.assertTrue(fresh._settings.groups.isVisible())
 
     def test_theme_swatches_keep_accent_in_menu_and_field(self):
         w, _ = self.workspace()
@@ -1615,8 +1666,9 @@ class Installer(unittest.TestCase):
         picker.setCurrentText("Classic")
         self.assertTrue(w._notice_timer.isActive())
         self.assertEqual(w.status_lbl.text(), "Export complete")
+        expired = QSignalSpy(w._notice_timer.timeout)
         w._notice_timer.start(1)
-        QTest.qWait(30)
+        self.assertTrue(expired.wait(1000))
         self.assertEqual(w.status_lbl.text(), "1 unsaved change")
 
     def test_confirm_and_unsaved_dialog_safe_defaults(self):

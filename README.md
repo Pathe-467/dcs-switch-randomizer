@@ -97,7 +97,8 @@ profile on the right. You can also tab to the row and press **Enter** or
 **Space**. The highlighted row shows the open profile.
 The checkbox on the left controls whether DSR runs for that aircraft.
 
-Fresh installs start with **Groups** closed, including after a reinstall.
+**Groups** opens by default on installation and reinstallation. The column
+lists the control groups when you click an aircraft name.
 Click **Groups** to show or hide the middle column. DSR remembers your
 choice when you reopen or update the app.
 Choose a group such as **Lighting** to narrow the list. Counts beside group
@@ -152,18 +153,22 @@ pending. Click the gear again, click outside the panel or use its **×** to
 close it.
 
 Choose **Theme** to preview each theme's typeface in the list.
+**Olive Classic** and **Olive Flight Deck** keep Olive's colors and layout
+and use the fonts from Classic and Flight Deck respectively.
 **Porcelain** and **Mint** have light backgrounds.
 
 Click or drag **Background opacity** to adjust the cockpit panel
 behind the aircraft list, **Groups**, control cards and the bottom bar. The image stays in place
 when you toggle **Groups**. Use the arrow keys for 1% steps. At 0% the image
 disappears. Text stays on a tinted surface even at 100%.
-DSR remembers each theme's setting automatically. Click **↺** to restore
-the current theme to **60%** for Olive or **50%** for any other theme.
-**Restore Classic · 50%** switches back to
-Classic at 50% and keeps other themes' settings and pending aircraft edits.
+DSR remembers each theme's setting automatically. Click **↺** to restore the
+current theme's default opacity. Classic and Flight Deck use **100%**.
+Olive Classic uses **70%**, Olive and Olive Flight Deck use **60%**,
+and the remaining themes use **50%**.
+**Restore Classic · 100%** switches back to Classic at full opacity and keeps
+other themes' settings and pending aircraft edits.
 
-A fresh **Install** starts with **Classic** at **50%** background opacity.
+A fresh **Install** starts with **Classic** at **100%** background opacity.
 Reopening DSR or choosing **Update** keeps your saved theme and aircraft.
 
 | Theme | Windows font |
@@ -171,10 +176,12 @@ Reopening DSR or choosing **Update** keeps your saved theme and aircraft.
 | Flight Deck | Segoe UI |
 | Dim | Calibri |
 | Classic | Consolas |
-| Midnight | Verdana |
+| Midnight | Arial |
 | Ocean | Trebuchet MS |
 | Ember | Georgia |
 | Olive | Bahnschrift |
+| Olive Classic | Consolas |
+| Olive Flight Deck | Segoe UI |
 | Amethyst | Candara |
 | Graphite | Tahoma |
 | Porcelain | Cambria |
